@@ -3,29 +3,26 @@ import { useMeQuery } from '@/services/auth/queries'
 import { ActivitySection } from './components/activity-section'
 import { ErrorState } from './components/error-state'
 import { LoadingState } from './components/loading-state'
-import { UserInfoCard } from './components/user-info-card'
+import { ProfileHeader } from './components/profile-header'
 
 export default function UserProfile() {
-  const { data: user, isError, isFetching, isPending, refetch } = useMeQuery()
-
-  if (isPending) {
-    return <LoadingState />
-  }
-
-  if (isError || !user) {
-    return (
-      <ErrorState
-        isFetching={isFetching}
-        onRetry={() => refetch()}
-      />
-    )
-  }
+  const { data: user, isFetching, isPending, refetch } = useMeQuery()
 
   return (
-    <section className="pt-8 pb-14 sm:pt-12 sm:pb-18 lg:pb-24">
+    <section className="min-h-page section-spacing">
       <div className="base-container">
-        <UserInfoCard user={user} />
-        <ActivitySection />
+        <div className="min-w-0">
+          {isPending
+            ? <LoadingState />
+            : !user
+                ? <ErrorState isFetching={isFetching} onRetry={() => refetch()} />
+                : (
+                    <>
+                      <ProfileHeader user={user} />
+                      <ActivitySection />
+                    </>
+                  )}
+        </div>
       </div>
     </section>
   )

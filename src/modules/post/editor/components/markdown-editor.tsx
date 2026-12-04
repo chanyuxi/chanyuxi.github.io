@@ -1,7 +1,7 @@
 import type { Extension } from '@codemirror/state'
 
 import { markdown } from '@codemirror/lang-markdown'
-import { Annotation, Compartment, EditorState } from '@codemirror/state'
+import { Annotation, Compartment, EditorState, Prec } from '@codemirror/state'
 import { oneDark } from '@codemirror/theme-one-dark'
 import { EditorView, placeholder } from '@codemirror/view'
 import { MAX_POST_CONTENT_LENGTH } from '@shared/constants/posts'
@@ -110,7 +110,7 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
 
   return (
     <div
-      className="h-full min-h-0 overflow-hidden [&_.cm-editor]:h-full [&_.cm-scroller]:overflow-auto"
+      className="min-w-0 max-sm:[&_.cm-gutters]:hidden!"
       ref={containerRef}
     />
   )
@@ -119,29 +119,33 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
 function editorTheme(isDark: boolean): Extension {
   const base = EditorView.theme({
     '.cm-activeLine': {
-      backgroundColor: 'color-mix(in oklab, var(--color-muted) 55%, transparent)',
+      backgroundColor: 'transparent',
     },
     '.cm-activeLineGutter': {
       backgroundColor: 'transparent',
-      color: 'var(--color-ink)',
+      color: 'var(--color-foreground)',
     },
     '.cm-content': {
-      caretColor: 'var(--color-ink)',
+      caretColor: 'var(--color-foreground)',
       fontFamily: 'var(--font-mono)',
-      lineHeight: '1.75',
-      padding: '20px 0',
+      lineHeight: '1.8',
+      minHeight: '24rem',
+      padding: '16px 0 32px',
+    },
+    '.cm-cursor, .cm-dropCursor': {
+      borderLeftColor: 'var(--color-foreground)',
     },
     '.cm-gutters': {
       backgroundColor: 'transparent',
       border: 'none',
-      color: 'var(--color-muted-soft)',
-      paddingLeft: '6px',
+      color: 'color-mix(in srgb, var(--color-foreground) 80%, var(--color-background))',
+      paddingRight: '12px',
     },
     '.cm-line': {
-      padding: '0 20px',
+      padding: '0',
     },
-    '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection': {
-      backgroundColor: 'color-mix(in oklab, var(--color-hairline-strong) 65%, transparent)',
+    '.cm-placeholder': {
+      color: 'color-mix(in srgb, var(--color-foreground) 80%, var(--color-background))',
     },
     '.cm-tooltip': {
       backgroundColor: 'var(--color-popover)',
@@ -151,12 +155,15 @@ function editorTheme(isDark: boolean): Extension {
     '&': {
       backgroundColor: 'transparent',
       color: 'var(--color-foreground)',
-      fontSize: '14px',
+      fontSize: '0.9375rem',
     },
     '&.cm-focused': {
       outline: 'none',
     },
+    '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
+      backgroundColor: 'color-mix(in oklab, var(--color-hairline-strong) 65%, transparent)',
+    },
   })
 
-  return isDark ? [oneDark, base] : [base]
+  return isDark ? [Prec.high(base), oneDark] : [base]
 }

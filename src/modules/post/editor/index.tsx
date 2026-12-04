@@ -1,14 +1,15 @@
 import { MAX_POST_TITLE_LENGTH } from '@shared/constants/posts'
 import { PostErrorCode } from '@shared/contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
-import Send from '~icons/lucide/send'
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 
 import { ApiError } from '@/api'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Textarea } from '@/components/ui/textarea'
+import { useMinBreakpoint } from '@/hooks/use-breakpoint'
 
 import { DeletePostDialog } from './components/delete-post-dialog'
 import { LeaveWithoutSavingDialog } from './components/leave-without-saving-dialog'
@@ -17,14 +18,24 @@ import { PostEditorWorkspace } from './components/post-editor-workspace'
 import { PublishPostDialog } from './components/publish-post-dialog'
 import { usePostEditorController } from './controller'
 
+const editorFrame = 'min-h-page pt-8 pb-12 sm:pt-10 lg:pt-12'
+const editorColumns = 'grid min-w-0 gap-10 lg:grid-cols-[minmax(0,48rem)_minmax(15rem,1fr)]'
+const EditorStats = lazy(async () => {
+  const module = await import('./components/editor-stats')
+
+  return { default: module.EditorStats }
+})
+
 export default function PostEditorPage() {
   const controller = usePostEditorController()
+  const showStats = useMinBreakpoint('lg')
 
   const {
     authStatus,
     blocker,
     deleteOpen,
     detailsOpen,
+    dirty,
     draft,
     errorMessage,
     handleDelete,
@@ -59,124 +70,103 @@ export default function PostEditorPage() {
         || postQuery.error.code === PostErrorCode.NotFound)
 
     return (
-      <section className="min-h-page section-spacing">
-        <div className="base-container max-w-2xl text-center">
-          <p className="section-eyebrow">Post editor</p>
-          <h1 className="display-heading mt-4">
-            {isUnavailable
-              ? 'This post is unavailable.'
-              : 'This post could not be loaded.'}
-          </h1>
-          <p className="section-body mt-4">
-            {isUnavailable
-              ? 'It may have been removed, or you may not have permission to edit it.'
-              : 'Check your connection and try again.'}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button render={<Link to="/post/mine" />} variant="outline">
-              <ArrowLeft className="size-4" />
-              My posts
-            </Button>
-            {!isUnavailable
-              ? <Button onClick={() => postQuery.refetch()}>Try again</Button>
-              : null}
+      <section className={editorFrame}>
+        <div className="base-container">
+          <div className={editorColumns}>
+            <div className="max-w-3xl min-w-0">
+              <MyPostsLink />
+              <h1 className="mt-4 font-serif text-3xl leading-tight tracking-section text-ink sm:text-4xl dark:text-stone-50">
+                {isUnavailable ? 'Post unavailable' : 'Could not load this post'}
+              </h1>
+              <p className="mt-3 text-foreground">
+                {isUnavailable
+                  ? 'It may have been removed, or you may not have permission to edit it.'
+                  : 'Check your connection and try again.'}
+              </p>
+              {!isUnavailable && (
+                <Button className="mt-5" onClick={() => postQuery.refetch()} variant="outline">
+                  Try again
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       </section>
     )
   }
 
-  const publishOptionsLabel = status === 'published'
-    ? 'Save or update post'
-    : 'Save or publish post'
-
   return (
     <>
-      <section className="min-h-page section-spacing">
+      <section className={editorFrame}>
         <div className="base-container">
-          <header>
-            <div className="flex items-center gap-2 sm:gap-3">
-              <Input
-                aria-label="Post title"
-                autoComplete="off"
-                className="flex-1"
-                maxLength={MAX_POST_TITLE_LENGTH}
-                onChange={event => updateTitle(event.target.value)}
-                placeholder="Untitled post"
-                value={draft.title}
-                variant="title"
-              />
+          <div className={editorColumns}>
+            <div className="max-w-3xl min-w-0">
+              <header>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <MyPostsLink />
+                  <div className="ml-auto flex items-center gap-2">
+                    <p className="text-sm text-foreground/80" role="status">
+                      {dirty ? 'Unsaved changes' : status === 'published' ? 'Published' : 'Draft'}
+                    </p>
+                    <PostDetailsPopover
+                      description={draft.description}
+                      isNew={isNew}
+                      onDescriptionChange={value => updateDraft({ description: value })}
+                      onOpenChange={setDetailsOpen}
+                      onRequestDelete={() => {
+                        setDetailsOpen(false)
+                        setDeleteOpen(true)
+                      }}
+                      onSlugChange={updateSlug}
+                      onTagsChange={value => updateDraft({ tags: value })}
+                      open={detailsOpen}
+                      slug={draft.slug}
+                      status={status}
+                      tags={draft.tags}
+                    />
+                  </div>
+                </div>
 
-              <div
-                aria-label="Post actions"
-                className="flex shrink-0 items-center gap-1"
-                role="toolbar"
-              >
-                <Button
-                  aria-label="Back to my posts"
-                  render={<Link to="/post/mine" />}
-                  size="icon"
-                  title="Back to my posts"
-                  variant="ghost"
-                >
-                  <ArrowLeft className="size-4" />
-                </Button>
-
-                <PostDetailsPopover
-                  description={draft.description}
-                  isNew={isNew}
-                  onDescriptionChange={value => updateDraft({ description: value })}
-                  onOpenChange={setDetailsOpen}
-                  onRequestDelete={() => {
-                    setDetailsOpen(false)
-                    setDeleteOpen(true)
+                <Textarea
+                  aria-label="Post title"
+                  autoComplete="off"
+                  className="mt-5"
+                  maxLength={MAX_POST_TITLE_LENGTH}
+                  onChange={event => updateTitle(event.target.value.replace(/[\r\n]+/g, ' '))}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' && !event.nativeEvent.isComposing) event.preventDefault()
                   }}
-                  onSlugChange={updateSlug}
-                  onTagsChange={value => updateDraft({ tags: value })}
-                  open={detailsOpen}
-                  slug={draft.slug}
-                  status={status}
-                  tags={draft.tags}
+                  placeholder="Untitled post"
+                  rows={1}
+                  value={draft.title}
+                  variant="title"
                 />
+              </header>
 
-                <Button
-                  aria-label={publishOptionsLabel}
-                  onClick={() => setPublishOpen(true)}
-                  size="icon"
-                  title={publishOptionsLabel}
-                >
-                  <Send className="size-4" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="mt-4 border-b border-hairline" />
-          </header>
-
-          {errorMessage
-            ? (
+              {errorMessage && (
                 <Alert className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <span>{errorMessage}</span>
-                  {hasConflict
-                    ? (
-                        <Button
-                          onClick={() => loadLatest()}
-                          size="sm"
-                          variant="outline"
-                        >
-                          Load latest, discard local edits
-                        </Button>
-                      )
-                    : null}
+                  {hasConflict && (
+                    <Button onClick={() => loadLatest()} size="sm" variant="outline">
+                      Load latest, discard local edits
+                    </Button>
+                  )}
                 </Alert>
-              )
-            : null}
+              )}
 
-          <div className="mt-6 min-w-0">
-            <PostEditorWorkspace
-              onChange={contentMd => updateDraft({ contentMd })}
-              value={draft.contentMd}
-            />
+              <div className="mt-4 min-w-0 sm:mt-5">
+                <PostEditorWorkspace
+                  onChange={contentMd => updateDraft({ contentMd })}
+                  onOpenSave={() => setPublishOpen(true)}
+                  value={draft.contentMd}
+                />
+              </div>
+            </div>
+            {showStats && (
+              <Suspense fallback={<Skeleton className="sticky top-24 h-76 self-start rounded-2xl" />}>
+                <EditorStats className="sticky top-24 self-start" contentMd={draft.contentMd} />
+              </Suspense>
+            )}
           </div>
         </div>
       </section>
@@ -205,12 +195,40 @@ export default function PostEditorPage() {
 
 function EditorLoading() {
   return (
-    <section className="min-h-page section-spacing">
+    <section className={editorFrame}>
       <div className="base-container">
-        <Skeleton className="h-10 w-2/3" />
-        <Skeleton className="mt-4 h-px" />
-        <Skeleton className="mt-9 h-96" />
+        <div aria-hidden="true" className={editorColumns}>
+          <div className="max-w-3xl min-w-0">
+            <div className="flex h-10 items-center justify-between">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-8 w-36" />
+            </div>
+            <Skeleton className="mt-5 h-10 w-2/3 sm:h-14" />
+            <div className="mt-4 border-b border-hairline py-3 sm:mt-5">
+              <Skeleton className="h-5 w-32" />
+            </div>
+            <div className="mt-5 space-y-3">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-11/12" />
+              <Skeleton className="h-4 w-3/4" />
+            </div>
+          </div>
+          <Skeleton className="hidden h-76 self-start rounded-2xl lg:block" />
+        </div>
+        <p className="sr-only" role="status">Loading post editor</p>
       </div>
     </section>
+  )
+}
+
+function MyPostsLink() {
+  return (
+    <Link
+      className="inline-flex min-h-10 items-center gap-2 text-sm whitespace-nowrap text-foreground/80 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground"
+      to="/post/mine"
+    >
+      <ArrowLeft aria-hidden="true" className="size-4" />
+      My posts
+    </Link>
   )
 }

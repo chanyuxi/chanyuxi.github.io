@@ -75,6 +75,10 @@ Never make the editorial display style bold. Use weight and spacing contrast in 
 - Keep hero and CTA bands spacious, with approximately `96px` vertical padding on wide screens and smaller responsive values on mobile.
 - Keep content cards 16px to 24px apart; use whitespace between sections rather than decorative separators.
 - Poetry reading content remains narrow and text-led. Do not stretch prose to marketing-page widths.
+- The shared `base-container` owns the site alignment. Page headings, tabs, lists, and editor frames start at its left content edge; do not add independently centered narrow wrappers inside it.
+- Archive rows place primary text first. At `lg`, dates, authors, and status use a compact right-hand column; below `lg`, metadata joins the single-column reading flow.
+- Editors use a left-aligned document column capped at `48rem`, with a right-hand statistics panel at `lg` and above. Hide the statistics panel on smaller screens.
+- Article prose and editor previews keep a reading measure around `65ch` to `75ch`, anchored to the same left content edge. Local reading limits must not reposition the page frame.
 
 ## Shape, Depth, and Borders
 

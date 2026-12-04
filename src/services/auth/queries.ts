@@ -18,6 +18,9 @@ export function useMeQuery(options?: { enabled?: boolean }) {
     // doomed 401s. The axios interceptor still retries once when a fresh
     // token actually differs (the sign-out-in-another-tab case).
     retry: false,
+    // The profile page also observes this query beneath ProfileGate.
+    // Retrying a failed query on mount would repeatedly remount that page.
+    retryOnMount: false,
     staleTime: 30_000,
   })
 }

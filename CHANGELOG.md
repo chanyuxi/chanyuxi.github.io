@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.1 - 2026-12-04
+
+### Added
+
+- Writing stats. Every word counts. Literally.
+
+### Changed
+
+- Tidier posts, profiles, and editor. More room to write.
+
+### Fixed
+
+- Search, tables, and profile loading behave now.
+
 ## 0.10.0 - 2026-10-22
 
 ### Added

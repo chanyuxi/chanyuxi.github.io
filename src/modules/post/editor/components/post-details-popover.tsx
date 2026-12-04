@@ -4,16 +4,14 @@ import {
   MAX_POST_DESCRIPTION_LENGTH,
   POST_SLUG_MAX_LENGTH,
 } from '@shared/constants/posts'
-import Eye from '~icons/lucide/eye'
-import Settings2 from '~icons/lucide/settings-2'
-import Trash2 from '~icons/lucide/trash-2'
 import { Link } from 'react-router'
 
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
   Popover,
   PopoverContent,
+  PopoverTitle,
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
@@ -51,24 +49,24 @@ export function PostDetailsPopover({
       <PopoverTrigger
         render={(
           <Button
-            aria-label="Edit post details"
-            size="icon"
-            title="Edit post details"
+            shape="compact"
+            size="sm"
             variant="ghost"
           />
         )}
       >
-        <Settings2 className="size-4" />
+        Details
       </PopoverTrigger>
       <PopoverContent
-        align="start"
-        className="w-[min(28rem,calc(100vw-2rem))] gap-4 p-4"
-        side="left"
-        sideOffset={12}
+        align="end"
+        className="w-[min(26rem,calc(100vw-2.5rem))] gap-4 p-4"
+        side="bottom"
+        sideOffset={8}
       >
+        <PopoverTitle className="sr-only">Post details</PopoverTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1.5">
-            <span className="text-xs font-medium tracking-label text-muted-foreground uppercase">
+            <span className="text-sm font-medium text-foreground">
               Slug
             </span>
             <Input
@@ -82,7 +80,7 @@ export function PostDetailsPopover({
           </label>
 
           <label className="grid gap-1.5">
-            <span className="text-xs font-medium tracking-label text-muted-foreground uppercase">
+            <span className="text-sm font-medium text-foreground">
               Tags
             </span>
             <Input
@@ -95,9 +93,9 @@ export function PostDetailsPopover({
           </label>
 
           <label className="grid gap-1.5 sm:col-span-2">
-            <span className="flex items-baseline justify-between text-xs font-medium tracking-label text-muted-foreground uppercase">
+            <span className="flex items-baseline justify-between text-sm font-medium text-foreground">
               Description
-              <span className="text-muted-soft">
+              <span className="font-normal text-muted-foreground tabular-nums">
                 {`${description.length}/${MAX_POST_DESCRIPTION_LENGTH}`}
               </span>
             </span>
@@ -114,30 +112,26 @@ export function PostDetailsPopover({
 
         {(status === 'published' && slug) || !isNew
           ? (
-              <div className="flex justify-end gap-1 pt-1">
+              <div className="flex flex-wrap justify-end gap-2 border-t border-hairline pt-3">
                 {status === 'published' && slug
                   ? (
-                      <Button
-                        aria-label="View published post"
-                        render={<Link to={`/post/${slug}`} />}
-                        size="icon-sm"
-                        title="View published post"
-                        variant="ghost"
+                      <Link
+                        className={buttonVariants({ shape: 'compact', size: 'sm', variant: 'ghost' })}
+                        to={`/post/${slug}`}
                       >
-                        <Eye className="size-4" />
-                      </Button>
+                        View published post
+                      </Link>
                     )
                   : null}
                 {!isNew
                   ? (
                       <Button
-                        aria-label="Delete post"
                         onClick={onRequestDelete}
-                        size="icon-sm"
-                        title="Delete post"
-                        variant="ghost"
+                        shape="compact"
+                        size="sm"
+                        variant="destructive"
                       >
-                        <Trash2 className="size-4" />
+                        Delete post
                       </Button>
                     )
                   : null}

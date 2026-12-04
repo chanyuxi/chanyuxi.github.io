@@ -1,8 +1,7 @@
 import type { EditorView } from '@codemirror/view'
 
-import Eye from '~icons/lucide/eye'
-import PencilLine from '~icons/lucide/pencil-line'
-import { lazy, Suspense, useEffect, useId, useState } from 'react'
+import { Tabs } from '@base-ui/react/tabs'
+import { lazy, Suspense, useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -20,23 +19,22 @@ const MarkdownPreview = lazy(async () => {
 
 type EditorMode = 'preview' | 'write'
 
+const tabClass = 'inline-flex min-h-11 cursor-pointer items-center border-b-2 border-transparent px-1 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted-foreground data-active:border-primary data-active:font-medium data-active:text-primary'
+
 interface PostEditorWorkspaceProps {
   onChange: (value: string) => void
+  onOpenSave: () => void
   value: string
 }
 
 export function PostEditorWorkspace({
   onChange,
+  onOpenSave,
   value,
 }: PostEditorWorkspaceProps) {
   const [editorView, setEditorView] = useState<EditorView | null>(null)
   const [mode, setMode] = useState<EditorMode>('write')
   const [previewOpened, setPreviewOpened] = useState(false)
-  const id = useId()
-  const previewPanelId = `${id}-preview-panel`
-  const previewTabId = `${id}-preview-tab`
-  const writePanelId = `${id}-write-panel`
-  const writeTabId = `${id}-write-tab`
 
   useEffect(() => {
     if (mode !== 'write' || !editorView) return
@@ -51,96 +49,63 @@ export function PostEditorWorkspace({
   }, [editorView, mode])
 
   return (
-    <section
-      aria-label="Post content"
-      className="surface-card overflow-hidden rounded-xl"
-    >
-      <div className="flex items-center justify-between gap-4 border-b border-hairline bg-card px-3 py-2.5 sm:px-4">
-        <div
-          aria-label="Editor view"
-          className="inline-flex items-center gap-1 rounded-full bg-muted p-1"
-          role="tablist"
-        >
-          <Button
-            aria-controls={writePanelId}
-            aria-selected={mode === 'write'}
-            id={writeTabId}
-            onClick={() => setMode('write')}
-            role="tab"
-            size="sm"
-            type="button"
-            variant={mode === 'write' ? 'secondary' : 'ghost'}
-          >
-            <PencilLine className="size-3.5" />
-            Write
-          </Button>
-          <Button
-            aria-controls={previewPanelId}
-            aria-selected={mode === 'preview'}
-            id={previewTabId}
-            onClick={() => {
-              setMode('preview')
-              setPreviewOpened(true)
-            }}
-            role="tab"
-            size="sm"
-            type="button"
-            variant={mode === 'preview' ? 'secondary' : 'ghost'}
-          >
-            <Eye className="size-3.5" />
-            Preview
+    <section aria-label="Post content">
+      <Tabs.Root
+        onValueChange={(nextMode) => {
+          if (nextMode !== 'write' && nextMode !== 'preview') return
+
+          setMode(nextMode)
+          if (nextMode === 'preview') setPreviewOpened(true)
+        }}
+        value={mode}
+      >
+        <div className="sticky top-18 z-1 flex flex-wrap items-center gap-x-5 border-b border-hairline bg-background">
+          <Tabs.List activateOnFocus aria-label="Editor view" className="flex shrink-0 items-center gap-4">
+            <Tabs.Tab className={tabClass} value="write">Write</Tabs.Tab>
+            <Tabs.Tab className={tabClass} value="preview">Preview</Tabs.Tab>
+          </Tabs.List>
+
+          {mode === 'write' && (
+            <EditorToolbar
+              disabled={!editorView}
+              onCommand={(command) => {
+                if (editorView) runMarkdownCommand(editorView, command)
+              }}
+            />
+          )}
+
+          <Button aria-haspopup="dialog" className="ml-auto" onClick={onOpenSave} size="sm">
+            Save…
           </Button>
         </div>
 
-        <span className="hidden text-xs text-muted-foreground sm:inline">
-          {mode === 'write' ? 'Markdown source' : 'Published appearance'}
-        </span>
-      </div>
-
-      <div
-        aria-labelledby={writeTabId}
-        hidden={mode !== 'write'}
-        id={writePanelId}
-        role="tabpanel"
-      >
-        <EditorToolbar
-          disabled={!editorView}
-          onCommand={(command) => {
-            if (editorView) runMarkdownCommand(editorView, command)
-          }}
-        />
-        <div className="h-[calc(100svh-16rem)] max-h-192 min-h-96">
+        <Tabs.Panel className="min-w-0 focus-visible:outline-2 focus-visible:outline-muted-foreground" keepMounted value="write">
           <MarkdownEditor
             onChange={onChange}
             onReady={setEditorView}
             value={value}
           />
-        </div>
-      </div>
+        </Tabs.Panel>
 
-      <div
-        aria-labelledby={previewTabId}
-        hidden={mode !== 'preview'}
-        id={previewPanelId}
-        role="tabpanel"
-      >
-        <div className="min-h-[calc(100svh-16rem)] px-5 py-8 sm:px-8 lg:px-12">
-          {previewOpened
-            ? (
-                <Suspense fallback={<PreviewLoading />}>
-                  <MarkdownPreview active={mode === 'preview'} contentMd={value} />
-                </Suspense>
-              )
-            : null}
-        </div>
-      </div>
+        <Tabs.Panel
+          className="min-h-96 max-w-[70ch] min-w-0 py-6 focus-visible:outline-2 focus-visible:outline-muted-foreground sm:py-8"
+          keepMounted
+          value="preview"
+        >
+          {previewOpened && (
+            <Suspense fallback={<PreviewLoading />}>
+              <MarkdownPreview active={mode === 'preview'} contentMd={value} />
+            </Suspense>
+          )}
+        </Tabs.Panel>
+      </Tabs.Root>
     </section>
   )
 }
 
 function PreviewLoading() {
   return (
-    <div className="space-y-4 py-8">
+    <div aria-hidden="true" className="space-y-4">
       <Skeleton className="h-8 w-2/3" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-11/12" />

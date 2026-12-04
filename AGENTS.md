@@ -20,7 +20,8 @@
 ## Changelog
 
 - Prefix each changeset summary with `added:`, `changed:`, `fixed:`, or `removed:`; without a prefix it falls back to `### Changed`.
-- Never edit `CHANGELOG.md` by hand; `pnpm changeset:version` writes it.
+- Generate version entries with `pnpm changeset:version`; do not create release entries by hand.
+- After generation, the agent must manually review and polish the new `CHANGELOG.md` entries to match the existing brief, lightly humorous English style. This editorial pass is the exception to the generated-file rule: preserve version numbers, dates, section headings, factual meaning, and all previous releases. Remove leaked changeset prefixes and repetitive or overly technical prose.
 
 ## Temporary Rule
 

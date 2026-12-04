@@ -68,21 +68,17 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
 
   if (isEmpty) {
     return (
-      <div className="flex h-full items-center justify-center p-8 text-sm text-muted-foreground">
-        Nothing to preview yet.
-      </div>
+      <p className="text-sm text-foreground/80">Write something to preview your post.</p>
     )
   }
 
   if (error) {
     return (
-      <Alert className="m-6">
-        {error}
-      </Alert>
+      <Alert>{error}</Alert>
     )
   }
 
-  const showSkeleton = isCompiling && content.length === 0
+  const showSkeleton = compiledSource !== contentMd && content.length === 0
 
   return (
     <div className="relative min-h-full">
@@ -96,7 +92,7 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
         : null}
       {showSkeleton
         ? (
-            <div className="space-y-4 py-8">
+            <div aria-hidden="true" className="space-y-4">
               <Skeleton className="h-8 w-2/3" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-11/12" />

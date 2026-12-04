@@ -235,6 +235,7 @@ export function usePostEditorController() {
     blocker,
     deleteOpen,
     detailsOpen,
+    dirty,
     draft,
     errorMessage,
     handleDelete,

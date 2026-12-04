@@ -37,8 +37,8 @@ export function EditorToolbar({ disabled, onCommand }: EditorToolbarProps) {
   return (
     <div
       aria-label="Markdown formatting"
-      className="flex flex-wrap items-center gap-1 border-b border-hairline bg-muted/40 px-2 py-1.5"
-      role="toolbar"
+      className="order-last flex basis-full flex-wrap items-center gap-0.5 pb-1 sm:order-0 sm:basis-auto sm:border-l sm:border-hairline sm:pb-0 sm:pl-4"
+      role="group"
     >
       {tools.map(({ command, icon: Icon, label }) => (
         <Button
@@ -52,7 +52,7 @@ export function EditorToolbar({ disabled, onCommand }: EditorToolbarProps) {
           type="button"
           variant="ghost"
         >
-          <Icon className="size-4" />
+          <Icon aria-hidden="true" className="size-4" />
         </Button>
       ))}
     </div>

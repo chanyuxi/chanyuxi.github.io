@@ -1,14 +1,13 @@
 import { MAX_POST_SEARCH_LENGTH } from '@shared/constants/posts'
 import Search from '~icons/lucide/search'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { InfiniteScrollTrigger } from '@/components/common/infinite-scroll-trigger'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { usePostsInfiniteQuery } from '@/services/posts/queries'
 
-import { PostListItem } from '../components/post-list-item'
-import { PostListSkeleton } from '../components/post-list-skeleton'
+import { PostArchive, PostArchiveSkeleton } from '../components/post-archive'
 
 export default function PostEntrance() {
   // Decision record: the public feed stays ordered by publish date (the
@@ -16,83 +15,112 @@ export default function PostEntrance() {
   // the list outgrows pagination.
   const [search, setSearch] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
+  const searchInput = useRef<HTMLInputElement>(null)
+  const normalizedSearch = search.trim().toLowerCase()
   const posts = usePostsInfiniteQuery(searchQuery)
   const items = posts.data?.pages.flatMap(page => page.items) ?? []
+  const isDebouncing = normalizedSearch !== searchQuery
+  const isWaiting = isDebouncing || posts.isPending
+  const showListMessage = !isWaiting && items.length === 0
+  let message = ''
+
+  if (isWaiting) {
+    message = normalizedSearch ? 'Searching posts' : 'Loading posts'
+  }
+  else if (showListMessage) {
+    message = posts.isError
+      ? 'The post list could not be loaded.'
+      : searchQuery ? 'No posts match your search.' : 'No posts yet.'
+  }
+  else if (searchQuery) {
+    const count = `${items.length} ${items.length === 1 ? 'post' : 'posts'}`
+    message = posts.hasNextPage ? `${count} loaded` : `${count} found`
+  }
 
   useEffect(() => {
+    if (!isDebouncing) return
+
     const timer = window.setTimeout(() => {
-      setSearchQuery(search.trim().toLowerCase())
+      setSearchQuery(normalizedSearch)
     }, 300)
 
     return () => window.clearTimeout(timer)
-  }, [search])
+  }, [isDebouncing, normalizedSearch])
+
+  function clearSearch() {
+    setSearch('')
+    setSearchQuery('')
+    searchInput.current?.focus()
+  }
 
   return (
     <section className="min-h-page section-spacing">
       <div className="base-container">
-        <div className="relative mb-8 max-w-xl">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            aria-label="Search posts"
-            autoComplete="off"
-            className="pl-10"
-            maxLength={MAX_POST_SEARCH_LENGTH}
-            onChange={event => setSearch(event.target.value)}
-            placeholder="Search posts"
-            type="search"
-            value={search}
-          />
-        </div>
+        <div className="min-w-0">
+          <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <h1 className="font-serif text-4xl leading-tight tracking-section text-ink sm:text-5xl dark:text-stone-50">
+              Posts
+            </h1>
 
-        <div>
-          {posts.isPending
-            ? (
-                <PostListSkeleton />
-              )
-            : posts.isError && items.length === 0
-              ? (
-                  <div className="border-y border-hairline py-16 text-center">
-                    <p className="text-sm text-muted-foreground">
-                      The post list could not be loaded.
-                    </p>
-                    <Button
-                      className="mt-4"
-                      onClick={() => posts.refetch()}
-                      variant="outline"
-                    >
-                      Try again
-                    </Button>
-                  </div>
-                )
-              : items.length > 0
-                ? (
-                    <>
-                      <div className="flex flex-col gap-4 sm:gap-5">
-                        {items.map(post => (
-                          <PostListItem key={post.id} post={post} />
-                        ))}
-                      </div>
-                      <InfiniteScrollTrigger
-                        errorMessage="Could not continue loading posts."
-                        hasNextPage={Boolean(posts.hasNextPage)}
-                        isError={posts.isFetchNextPageError}
-                        isFetching={posts.isFetchingNextPage}
-                        onLoadMore={() => {
-                          void posts.fetchNextPage()
-                        }}
-                      />
-                    </>
-                  )
-                : (
-                    <div className="border-y border-hairline py-20 text-center">
-                      <p className="text-sm text-muted-foreground">
-                        {searchQuery ? 'No posts match your search.' : 'No posts yet.'}
-                      </p>
-                    </div>
-                  )}
+            <div aria-label="Posts" className="relative sm:w-68" role="search">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                aria-label="Search posts"
+                autoComplete="off"
+                maxLength={MAX_POST_SEARCH_LENGTH}
+                onChange={event => setSearch(event.target.value)}
+                placeholder="Search posts"
+                ref={searchInput}
+                type="search"
+                value={search}
+                variant="search"
+              />
+              {search && (
+                <Button
+                  aria-label="Clear search"
+                  className="absolute inset-y-0 right-1.5 my-auto"
+                  onClick={clearSearch}
+                  shape="compact"
+                  size="sm"
+                  variant="ghost"
+                >
+                  Clear
+                </Button>
+              )}
+            </div>
+          </header>
+
+          <p className={showListMessage ? 'border-t border-hairline pt-6 text-sm text-foreground' : 'sr-only'} role="status">
+            {message}
+          </p>
+
+          {showListMessage && posts.isError && (
+            <Button className="mt-4" onClick={() => posts.refetch()} variant="outline">
+              Try again
+            </Button>
+          )}
+
+          {isWaiting && items.length === 0 && <PostArchiveSkeleton />}
+
+          {items.length > 0 && (
+            <>
+              <PostArchive posts={items} />
+              {!isDebouncing && (
+                <InfiniteScrollTrigger
+                  errorMessage="Could not continue loading posts."
+                  hasNextPage={Boolean(posts.hasNextPage)}
+                  isError={posts.isFetchNextPageError}
+                  isFetching={posts.isFetchingNextPage}
+                  onLoadMore={() => {
+                    void posts.fetchNextPage()
+                  }}
+                />
+              )}
+            </>
+          )}
         </div>
       </div>
     </section>
