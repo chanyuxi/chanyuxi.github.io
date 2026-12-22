@@ -2,9 +2,11 @@ import { MAX_POST_TITLE_LENGTH } from '@shared/constants/posts'
 import { PostErrorCode } from '@shared/contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { ApiError } from '@/api'
+import { ErrorMessage } from '@/components/common/error-message'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -27,6 +29,7 @@ const EditorStats = lazy(async () => {
 })
 
 export default function PostEditorPage() {
+  const { t } = useTranslation()
   const controller = usePostEditorController()
   const showStats = useMinBreakpoint('lg')
 
@@ -76,16 +79,16 @@ export default function PostEditorPage() {
             <div className="max-w-3xl min-w-0">
               <MyPostsLink />
               <h1 className="mt-4 font-serif text-3xl leading-tight tracking-section text-ink sm:text-4xl dark:text-stone-50">
-                {isUnavailable ? 'Post unavailable' : 'Could not load this post'}
+                {isUnavailable ? t('editor.unavailable') : t('posts.loadFailed')}
               </h1>
               <p className="mt-3 text-foreground">
                 {isUnavailable
-                  ? 'It may have been removed, or you may not have permission to edit it.'
-                  : 'Check your connection and try again.'}
+                  ? t('editor.unavailableHint')
+                  : t('common.connection')}
               </p>
               {!isUnavailable && (
                 <Button className="mt-5" onClick={() => postQuery.refetch()} variant="outline">
-                  Try again
+                  {t('common.retry')}
                 </Button>
               )}
             </div>
@@ -106,7 +109,7 @@ export default function PostEditorPage() {
                   <MyPostsLink />
                   <div className="ml-auto flex items-center gap-2">
                     <p className="text-sm text-foreground/80" role="status">
-                      {dirty ? 'Unsaved changes' : status === 'published' ? 'Published' : 'Draft'}
+                      {dirty ? t('editor.unsaved') : status === 'published' ? t('posts.published') : t('posts.draft')}
                     </p>
                     <PostDetailsPopover
                       description={draft.description}
@@ -128,7 +131,7 @@ export default function PostEditorPage() {
                 </div>
 
                 <Textarea
-                  aria-label="Post title"
+                  aria-label={t('editor.title')}
                   autoComplete="off"
                   className="mt-5"
                   maxLength={MAX_POST_TITLE_LENGTH}
@@ -136,7 +139,7 @@ export default function PostEditorPage() {
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' && !event.nativeEvent.isComposing) event.preventDefault()
                   }}
-                  placeholder="Untitled post"
+                  placeholder={t('editor.untitled')}
                   rows={1}
                   value={draft.title}
                   variant="title"
@@ -145,10 +148,10 @@ export default function PostEditorPage() {
 
               {errorMessage && (
                 <Alert className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                  <span>{errorMessage}</span>
+                  <span><ErrorMessage message={errorMessage} /></span>
                   {hasConflict && (
                     <Button onClick={() => loadLatest()} size="sm" variant="outline">
-                      Load latest, discard local edits
+                      {t('editor.reload')}
                     </Button>
                   )}
                 </Alert>
@@ -194,6 +197,7 @@ export default function PostEditorPage() {
 }
 
 function EditorLoading() {
+  const { t } = useTranslation()
   return (
     <section className={editorFrame}>
       <div className="base-container">
@@ -215,20 +219,21 @@ function EditorLoading() {
           </div>
           <Skeleton className="hidden h-76 self-start rounded-2xl lg:block" />
         </div>
-        <p className="sr-only" role="status">Loading post editor</p>
+        <p className="sr-only" role="status">{t('editor.loading')}</p>
       </div>
     </section>
   )
 }
 
 function MyPostsLink() {
+  const { t } = useTranslation()
   return (
     <Link
       className="inline-flex min-h-10 items-center gap-2 text-sm whitespace-nowrap text-foreground/80 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground"
       to="/post/mine"
     >
       <ArrowLeft aria-hidden="true" className="size-4" />
-      My posts
+      {t('posts.mine')}
     </Link>
   )
 }

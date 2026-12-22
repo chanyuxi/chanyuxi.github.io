@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next'
+
 import { ChatInput } from './components/chat-input'
 import { ChatMessageList } from './components/chat-message-list'
 import { useAIChat } from './hooks/use-ai-chat'
 
 export default function AIChat() {
+  const { t } = useTranslation()
   const { error, handleSubmit, input, inputRef, loading, messages, setInput } = useAIChat()
 
   return (
@@ -10,10 +13,10 @@ export default function AIChat() {
       <div className="base-container">
         <div className="mb-8 space-y-4">
           <h1 className="display-heading">
-            Talking
+            {t('chat.title')}
           </h1>
           <p className="section-body">
-            Ask something, then follow your curiosity. Each reply builds on your conversation.
+            {t('chat.description')}
           </p>
         </div>
 

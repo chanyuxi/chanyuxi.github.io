@@ -3,12 +3,11 @@ import type { CSSProperties } from 'react'
 import Heart from '~icons/lucide/heart'
 import LoaderCircle from '~icons/lucide/loader-circle'
 import { useCallback, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 
 import { useSiteLikes } from './use-site-likes'
-
-const LIKE_COUNT_FORMATTER = new Intl.NumberFormat('en-US')
 
 interface FlyingHeart {
   duration: number
@@ -24,6 +23,8 @@ interface FlyingHeartsProps {
 }
 
 export function SiteLikeButton() {
+  const { i18n, t } = useTranslation()
+  const locale = i18n.language
   const {
     count,
     hasLikedToday,
@@ -33,7 +34,7 @@ export function SiteLikeButton() {
   } = useSiteLikes()
   const [hearts, setHearts] = useState<FlyingHeart[]>([])
   const nextHeartIdRef = useRef(0)
-  const formattedCount = LIKE_COUNT_FORMATTER.format(count ?? 0)
+  const formattedCount = (count ?? 0).toLocaleString(locale)
 
   const handleClick = () => {
     nextHeartIdRef.current += 1
@@ -57,7 +58,7 @@ export function SiteLikeButton() {
   return (
     <Button
       aria-busy={isLoading || isSubmitting}
-      aria-label={`Like this site. Current count: ${isLoading ? 'loading' : formattedCount}`}
+      aria-label={t('home.likes', { value: isLoading ? t('home.loading') : formattedCount })}
       aria-pressed={hasLikedToday}
       className="relative"
       onClick={handleClick}

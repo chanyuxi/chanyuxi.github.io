@@ -81,7 +81,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const { error } = await authClient.signIn.email(credentials)
 
     if (error) {
-      throw new Error(error.message || 'Unable to sign in. Please try again.')
+      throw new Error(error.message || 'signInFailed')
     }
 
     resetAccessToken()
@@ -89,7 +89,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const sessionUser = await loadSessionUser()
 
     if (!sessionUser) {
-      throw new Error('Unable to verify the new session. Please try again.')
+      throw new Error('sessionFailed')
     }
 
     setUser(sessionUser)
@@ -103,7 +103,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const { data, error } = await authClient.signUp.email(credentials)
 
     if (error) {
-      throw new Error(error.message || 'Unable to create your account. Please try again.')
+      throw new Error(error.message || 'signUpFailed')
     }
 
     // Email verification may be enforced, in which case no session is issued.
@@ -116,7 +116,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const sessionUser = await loadSessionUser()
 
     if (!sessionUser) {
-      throw new Error('Unable to verify the new session. Please try again.')
+      throw new Error('sessionFailed')
     }
 
     setUser(sessionUser)

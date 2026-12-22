@@ -2,6 +2,7 @@ import { PostErrorCode } from '@shared/contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import PenLine from '~icons/lucide/pen-line'
 import { type ReactNode, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 
 import { ApiError } from '@/api'
@@ -12,11 +13,13 @@ import { useMeQuery } from '@/services/auth/queries'
 import { usePostQuery } from '@/services/posts/queries'
 
 import { PostContent } from '../components/post-content'
-import { formatPostDate, postAuthorName } from '../utils'
+import { formatPostDate } from '../utils'
 
 const postActionClass = 'inline-flex min-h-10 items-center gap-2 text-sm text-foreground/80 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground'
 
 export default function PostDetail() {
+  const { i18n, t } = useTranslation()
+  const locale = i18n.language
   const { slug = '' } = useParams<{ slug: string }>()
   const postQuery = usePostQuery(slug)
   const { status, user } = useAuth()
@@ -32,7 +35,7 @@ export default function PostDetail() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute('content', post.description ?? post.title)
-  }, [post])
+  }, [post, locale])
 
   const { isError, isPending } = postQuery
   const canEdit = post && !isError && status === 'authenticated'
@@ -51,16 +54,16 @@ export default function PostDetail() {
     content = (
       <div className="border-t border-hairline pt-6">
         <h1 className="font-serif text-3xl leading-tight tracking-section text-ink sm:text-4xl dark:text-stone-50">
-          {isMissing ? 'Post not found' : 'Could not load this post'}
+          {isMissing ? t('posts.notFound') : t('posts.loadFailed')}
         </h1>
         <p className="mt-3 text-foreground">
           {isMissing
-            ? 'The link may be broken or the post may have been unpublished.'
-            : 'Check your connection and try again.'}
+            ? t('posts.missing')
+            : t('common.connection')}
         </p>
         {!isMissing && (
           <Button className="mt-5" onClick={() => postQuery.refetch()} variant="outline">
-            Try again
+            {t('common.retry')}
           </Button>
         )}
       </div>
@@ -81,8 +84,8 @@ export default function PostDetail() {
             </p>
           )}
           <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-foreground/80">
-            <span className="font-medium text-foreground">{postAuthorName(post)}</span>
-            <time className="tabular-nums" dateTime={date}>{formatPostDate(date)}</time>
+            <span className="font-medium text-foreground">{post.author.displayName?.trim() || t('posts.member')}</span>
+            <time className="tabular-nums" dateTime={date}>{formatPostDate(date, locale)}</time>
           </p>
           {post.tags.length > 0 && (
             <p className="mt-2 text-sm text-foreground/80">{post.tags.join(' · ')}</p>
@@ -101,12 +104,12 @@ export default function PostDetail() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 sm:mb-5">
             <Link className={postActionClass} to="/post">
               <ArrowLeft aria-hidden="true" className="size-4" />
-              All posts
+              {t('posts.all')}
             </Link>
             {canEdit && (
               <Link className={postActionClass} to={`/post/editor/${post.id}`}>
                 <PenLine aria-hidden="true" className="size-4" />
-                Edit post
+                {t('posts.edit')}
               </Link>
             )}
           </div>
@@ -118,9 +121,10 @@ export default function PostDetail() {
 }
 
 function PostDetailLoading() {
+  const { t } = useTranslation()
   return (
     <>
-      <p className="sr-only" role="status">Loading post</p>
+      <p className="sr-only" role="status">{t('posts.postLoading')}</p>
       <div aria-hidden="true">
         <div className="border-b border-hairline pb-6 sm:pb-8">
           <Skeleton className="h-9 w-3/4 sm:h-12" />

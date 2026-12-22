@@ -1,5 +1,9 @@
+import type { TFunction } from 'i18next'
+
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import LanguagePicker from '@/components/common/language-picker'
 import { APP_VERSION } from '@/constants/app'
 import { EXTERNAL_LINKS } from '@/constants/external-links'
 
@@ -18,80 +22,9 @@ interface FooterItem {
 
 type QrCodeKey = keyof typeof EXTERNAL_LINKS.qrCodes
 
-const footerGroups: FooterGroup[] = [
-  {
-    items: [
-      {
-        label: 'Postsop (paused)',
-        link: EXTERNAL_LINKS.projects.postsop,
-      },
-      {
-        label: 'eslint-waltz',
-        link: EXTERNAL_LINKS.projects.eslintWaltz,
-      },
-      {
-        label: 'form',
-        link: EXTERNAL_LINKS.projects.form,
-      },
-    ],
-    title: 'LABORATORY',
-  },
-  {
-    items: [
-      { label: 'Poetries', link: '/poetries/entrance' },
-      { label: 'Blog' },
-    ],
-    title: 'CREATION',
-  },
-  {
-    items: [
-      {
-        label: 'GitHub',
-        link: EXTERNAL_LINKS.social.github,
-      },
-      {
-        label: 'QQ',
-        qrcode: 'qq',
-      },
-      {
-        label: 'Wechat',
-        qrcode: 'wechat',
-      },
-      {
-        label: 'Telegram',
-        link: EXTERNAL_LINKS.social.telegram,
-      },
-      {
-        label: 'WhatsApp',
-        qrcode: 'whatsapp',
-      },
-    ],
-    title: 'FIND ME',
-  },
-  {
-    items: [
-      {
-        label: 'Introduction',
-        link: '/introduction',
-      },
-      {
-        label: 'Posts',
-        link: '/post',
-      },
-      {
-        label: 'About this project',
-        link: EXTERNAL_LINKS.projects['chanyuxi.github.io'],
-      },
-      {
-        label: 'Changelog',
-        link: '/changelog',
-      },
-    ],
-    title: 'EXPLORE MORE',
-  },
-]
-
 export default function Footer() {
+  const { t } = useTranslation()
+  const footerGroups = getFooterGroups(t)
   const currentYear = new Date().getFullYear()
 
   return (
@@ -115,17 +48,93 @@ export default function Footer() {
           <p className="text-lg font-semibold tracking-label text-ink dark:text-stone-100">
             CHANYUXI
           </p>
-          <p className="text-xs text-muted-foreground dark:text-stone-400">
-            {`Version ${APP_VERSION}`}
-          </p>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground dark:text-stone-400">
+            {t('footer.version', { version: APP_VERSION })}
+            <LanguagePicker placement="footer" />
+          </div>
         </div>
 
         <p className="text-center text-xs text-muted-foreground dark:text-stone-400">
-          {`Copyright ${currentYear} CHANYUXI. All rights reserved.`}
+          {t('footer.copyright', { year: currentYear })}
         </p>
       </div>
     </footer>
   )
+}
+
+function getFooterGroups(t: TFunction): FooterGroup[] {
+  return [
+    {
+      items: [
+        {
+          label: t('footer.paused'),
+          link: EXTERNAL_LINKS.projects.postsop,
+        },
+        {
+          label: 'eslint-waltz',
+          link: EXTERNAL_LINKS.projects.eslintWaltz,
+        },
+        {
+          label: 'form',
+          link: EXTERNAL_LINKS.projects.form,
+        },
+      ],
+      title: t('footer.lab'),
+    },
+    {
+      items: [
+        { label: t('footer.poetry'), link: '/poetries/entrance' },
+        { label: t('footer.blog') },
+      ],
+      title: t('footer.creation'),
+    },
+    {
+      items: [
+        {
+          label: 'GitHub',
+          link: EXTERNAL_LINKS.social.github,
+        },
+        {
+          label: 'QQ',
+          qrcode: 'qq',
+        },
+        {
+          label: t('footer.wechat'),
+          qrcode: 'wechat',
+        },
+        {
+          label: 'Telegram',
+          link: EXTERNAL_LINKS.social.telegram,
+        },
+        {
+          label: 'WhatsApp',
+          qrcode: 'whatsapp',
+        },
+      ],
+      title: t('footer.contact'),
+    },
+    {
+      items: [
+        {
+          label: t('nav.intro'),
+          link: '/introduction',
+        },
+        {
+          label: t('posts.title'),
+          link: '/post',
+        },
+        {
+          label: t('footer.project'),
+          link: EXTERNAL_LINKS.projects['chanyuxi.github.io'],
+        },
+        {
+          label: t('footer.changelog'),
+          link: '/changelog',
+        },
+      ],
+      title: t('footer.explore'),
+    },
+  ]
 }
 
 function renderLink(

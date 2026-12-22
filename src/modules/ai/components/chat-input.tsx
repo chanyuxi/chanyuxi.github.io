@@ -2,6 +2,7 @@ import type { RefObject, SubmitEvent } from 'react'
 
 import { MAX_CHAT_MESSAGE_LENGTH } from '@shared/constants/chat'
 import ArrowUp from '~icons/lucide/arrow-up'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { useAutoResizeTextarea } from '@/hooks/use-auto-resize-textarea'
@@ -15,6 +16,7 @@ type ChatInputProps = {
 }
 
 export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: ChatInputProps) {
+  const { t } = useTranslation()
   useAutoResizeTextarea(inputRef, input)
 
   return (
@@ -22,7 +24,7 @@ export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: Chat
       <div className="relative">
         <textarea
           aria-describedby="ai-input-hint"
-          aria-label="Your message"
+          aria-label={t('chat.input')}
           className="block field-sizing-content min-h-12 w-full resize-none overflow-hidden rounded-2xl border-0 bg-card py-4 pr-16 pl-5 text-base leading-7 shadow-soft transition-shadow duration-300 placeholder:text-muted-foreground read-only:opacity-60 focus-visible:shadow-ink/10 focus-visible:outline-none dark:focus-visible:shadow-black/40"
           id="ai-message"
           maxLength={MAX_CHAT_MESSAGE_LENGTH}
@@ -38,14 +40,14 @@ export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: Chat
               event.currentTarget.form?.requestSubmit()
             }
           }}
-          placeholder="Ask something…"
+          placeholder={t('chat.placeholder')}
           readOnly={loading}
           ref={inputRef}
           rows={1}
           value={input}
         />
         <Button
-          aria-label="Send message"
+          aria-label={t('chat.send')}
           className="absolute right-2.5 bottom-2.5"
           disabled={!input.trim() || loading}
           size="icon"

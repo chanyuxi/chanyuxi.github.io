@@ -3,6 +3,7 @@ import { MAX_PROFILE_BIO_LENGTH } from '@shared/constants/user-profiles'
 import { useEffect, useState } from 'react'
 import { useAvatarEditor } from 'react-avatar-editor'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
+import { errorKey } from '@/libs/error-key'
 import { useCompleteProfileSetupMutation } from '@/services/auth/mutations'
 
 import {
@@ -36,6 +38,7 @@ interface SetupFormProps {
 }
 
 export function SetupForm({ returnTo }: SetupFormProps) {
+  const { t } = useTranslation()
   const editor = useAvatarEditor()
   const navigate = useNavigate()
   const mutation = useCompleteProfileSetupMutation()
@@ -89,9 +92,7 @@ export function SetupForm({ returnTo }: SetupFormProps) {
     mutation.mutate({ avatar, bio: values.bio }, {
       onError: (error) => {
         setError('root.server', {
-          message: error instanceof Error && error.message
-            ? error.message
-            : 'Unable to save your profile. Please try again.',
+          message: errorKey(error, 'profileSaveFailed'),
         })
       },
       onSuccess: () => {
@@ -115,7 +116,7 @@ export function SetupForm({ returnTo }: SetupFormProps) {
 
         <FieldGroup>
           <Field data-invalid={Boolean(errors.bio)}>
-            <FieldLabel className="text-center" htmlFor="setup-bio">Bio</FieldLabel>
+            <FieldLabel className="text-center" htmlFor="setup-bio">{t('profile.bio')}</FieldLabel>
             <Textarea
               {...register('bio')}
               aria-describedby={errors.bio ? 'setup-bio-error' : undefined}
@@ -123,7 +124,7 @@ export function SetupForm({ returnTo }: SetupFormProps) {
               disabled={mutation.isPending}
               id="setup-bio"
               maxLength={MAX_PROFILE_BIO_LENGTH}
-              placeholder="Introduce yourself in a few sentences…"
+              placeholder={t('profile.bioHint')}
             />
             <FieldError
               className="text-center"
@@ -144,7 +145,7 @@ export function SetupForm({ returnTo }: SetupFormProps) {
           size="lg"
           type="submit"
         >
-          Complete setup
+          {t('profile.finish')}
         </Button>
       </div>
     </form>

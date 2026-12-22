@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -21,21 +23,22 @@ export function DeletePostDialog({
   onOpenChange,
   open,
 }: DeletePostDialogProps) {
+  const { t } = useTranslation()
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete this post?</DialogTitle>
+          <DialogTitle>{t('editor.confirmDelete')}</DialogTitle>
           <DialogDescription>
-            This action cannot be undone. Published links will stop working.
+            {t('editor.deleteWarning')}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button onClick={() => onOpenChange(false)} variant="outline">
-            Cancel
+            {t('editor.cancel')}
           </Button>
           <Button loading={isDeleting} onClick={onDelete} variant="destructive">
-            Delete post
+            {t('editor.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>

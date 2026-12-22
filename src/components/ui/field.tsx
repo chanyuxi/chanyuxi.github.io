@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { useMemo } from 'react'
 
+import { ErrorMessage } from '@/components/common/error-message'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/libs/utils'
@@ -133,13 +134,14 @@ function FieldError({
     ]
 
     if (uniqueErrors.length === 1) {
-      return uniqueErrors[0]?.message
+      const message = uniqueErrors[0]?.message
+      return message && <ErrorMessage message={message} />
     }
 
     return (
       <ul className="ml-4 flex list-disc flex-col gap-1">
         {uniqueErrors.map(error => (
-          error?.message && <li key={error.message}>{error.message}</li>
+          error?.message && <li key={error.message}><ErrorMessage message={error.message} /></li>
         ))}
       </ul>
     )

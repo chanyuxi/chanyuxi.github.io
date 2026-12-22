@@ -4,6 +4,7 @@ import {
   MAX_POST_DESCRIPTION_LENGTH,
   POST_SLUG_MAX_LENGTH,
 } from '@shared/constants/posts'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -44,6 +45,7 @@ export function PostDetailsPopover({
   status,
   tags,
 }: PostDetailsPopoverProps) {
+  const { t } = useTranslation()
   return (
     <Popover onOpenChange={onOpenChange} open={open}>
       <PopoverTrigger
@@ -55,7 +57,7 @@ export function PostDetailsPopover({
           />
         )}
       >
-        Details
+        {t('editor.details')}
       </PopoverTrigger>
       <PopoverContent
         align="end"
@@ -63,14 +65,14 @@ export function PostDetailsPopover({
         side="bottom"
         sideOffset={8}
       >
-        <PopoverTitle className="sr-only">Post details</PopoverTitle>
+        <PopoverTitle className="sr-only">{t('editor.metadata')}</PopoverTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1.5">
             <span className="text-sm font-medium text-foreground">
-              Slug
+              {t('editor.slug')}
             </span>
             <Input
-              aria-label="Post slug"
+              aria-label={t('editor.postSlug')}
               autoComplete="off"
               maxLength={POST_SLUG_MAX_LENGTH}
               onChange={event => onSlugChange(event.target.value)}
@@ -81,30 +83,30 @@ export function PostDetailsPopover({
 
           <label className="grid gap-1.5">
             <span className="text-sm font-medium text-foreground">
-              Tags
+              {t('editor.tags')}
             </span>
             <Input
-              aria-label="Post tags"
+              aria-label={t('editor.postTags')}
               autoComplete="off"
               onChange={event => onTagsChange(event.target.value)}
-              placeholder="Separate with commas"
+              placeholder={t('editor.separate')}
               value={tags}
             />
           </label>
 
           <label className="grid gap-1.5 sm:col-span-2">
             <span className="flex items-baseline justify-between text-sm font-medium text-foreground">
-              Description
+              {t('editor.description')}
               <span className="font-normal text-muted-foreground tabular-nums">
                 {`${description.length}/${MAX_POST_DESCRIPTION_LENGTH}`}
               </span>
             </span>
             <Textarea
-              aria-label="Post description"
+              aria-label={t('editor.postDescription')}
               className="min-h-20"
               maxLength={MAX_POST_DESCRIPTION_LENGTH}
               onChange={event => onDescriptionChange(event.target.value)}
-              placeholder="A short description for the list and search engines."
+              placeholder={t('editor.summary')}
               value={description}
             />
           </label>
@@ -119,7 +121,7 @@ export function PostDetailsPopover({
                         className={buttonVariants({ shape: 'compact', size: 'sm', variant: 'ghost' })}
                         to={`/post/${slug}`}
                       >
-                        View published post
+                        {t('editor.view')}
                       </Link>
                     )
                   : null}
@@ -131,7 +133,7 @@ export function PostDetailsPopover({
                         size="sm"
                         variant="destructive"
                       >
-                        Delete post
+                        {t('editor.delete')}
                       </Button>
                     )
                   : null}

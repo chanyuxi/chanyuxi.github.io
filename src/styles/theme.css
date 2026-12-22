@@ -33,8 +33,9 @@
 }
 
 @theme {
-  --font-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Marcellus', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
+  --font-sans: 'Google Sans', var(--font-zh), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Marcellus', Georgia, 'Times New Roman', var(--font-zh), serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --tracking-display: -0.04em;
@@ -87,6 +88,10 @@
   --skill-badge-foreground: #292524;
   --hairline: #e7e5e4;
   --hairline-strong: #d6d3d1;
+}
+
+:root:lang(zh) {
+  --tracking-section: 0.025em;
 }
 
 .dark {

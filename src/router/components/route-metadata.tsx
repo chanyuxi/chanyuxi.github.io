@@ -1,14 +1,23 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useMatches } from 'react-router'
 
+import en from '@/locales/en.json'
+
 export interface PageMetadata {
-  description: string
   /** Hides the site footer for this route and every nested child route. */
   hideFooter?: boolean
-  title: string
+  page: keyof typeof en.translation.titles
 }
 
 export function RouteMetadata() {
+  const { i18n, t } = useTranslation()
+  const language = i18n.resolvedLanguage ?? i18n.language
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language
+  }, [language])
+
   const matches = useMatches()
   let metadata: PageMetadata | undefined
 
@@ -24,11 +33,11 @@ export function RouteMetadata() {
   useEffect(() => {
     if (!metadata) return
 
-    document.title = metadata.title
+    document.title = t(`titles.${metadata.page}`)
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute('content', metadata.description)
-  }, [metadata])
+      ?.setAttribute('content', t(`descriptions.${metadata.page}`))
+  }, [metadata, t])
 
   return null
 }
@@ -47,6 +56,5 @@ function isPageMetadata(value: unknown): value is PageMetadata {
 
   const candidate = value as Partial<PageMetadata>
 
-  return typeof candidate.description === 'string'
-    && typeof candidate.title === 'string'
+  return typeof candidate.page === 'string' && Object.hasOwn(en.translation.titles, candidate.page)
 }

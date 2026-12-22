@@ -1,11 +1,14 @@
 import type { CSSProperties } from 'react'
 
+import { useTranslation } from 'react-i18next'
+
 interface HeroImageCardProps {
   animate: { rotate: number, translateX: number }
   src: string
   srcSet: string
 }
 export function HeroImageCard(props: HeroImageCardProps) {
+  const { t } = useTranslation()
   const { animate, src, srcSet } = props
   const style = {
     '--hero-card-rotate': `${animate.rotate}deg`,
@@ -18,7 +21,7 @@ export function HeroImageCard(props: HeroImageCardProps) {
       style={style}
     >
       <img
-        alt="Profile illustration"
+        alt={t('home.illustration')}
         className="size-full rounded-xl object-cover"
         decoding="async"
         fetchPriority="high"

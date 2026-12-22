@@ -2,6 +2,7 @@ import Power from '~icons/lucide/power'
 import Settings from '~icons/lucide/settings'
 import UserRound from '~icons/lucide/user-round'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import MenuItem from '@/components/common/menu-item'
@@ -16,6 +17,7 @@ import { toast } from '@/libs/toast'
 import { useMeQuery } from '@/services/auth/queries'
 
 export default function AvatarControl() {
+  const { t } = useTranslation()
   const { isSigningOut, signOut, status, user } = useAuth()
   const [open, setOpen] = useState(false)
 
@@ -29,7 +31,7 @@ export default function AvatarControl() {
       await signOut()
     }
     catch {
-      toast('Unable to sign out. Please try again.', { immediately: true })
+      toast('signOutFailed', { immediately: true })
     }
   }
 
@@ -40,7 +42,7 @@ export default function AvatarControl() {
   return (
     <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger
-        aria-label="Open account menu"
+        aria-label={t('nav.account')}
         className="rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
       >
         <Avatar size="lg">
@@ -61,20 +63,20 @@ export default function AvatarControl() {
       >
         <div className="flex flex-col gap-1 p-1.5 sm:flex-row">
           <MenuItem
-            aria-label="Profile"
+            aria-label={t('nav.profile')}
             icon={<UserRound aria-hidden="true" />}
             onClick={() => setOpen(false)}
             render={<Link to="/user/profile" />}
             size="icon"
           />
           <MenuItem
-            aria-label="Settings"
+            aria-label={t('nav.settings')}
             disabled
             icon={<Settings aria-hidden="true" />}
             size="icon"
           />
           <MenuItem
-            aria-label="Sign out"
+            aria-label={t('nav.logout')}
             destructive
             disabled={isSigningOut}
             icon={isSigningOut ? undefined : <Power aria-hidden="true" />}

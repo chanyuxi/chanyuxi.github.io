@@ -1,6 +1,7 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import XIcon from '~icons/lucide/x'
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/libs/utils'
@@ -23,6 +24,7 @@ function DialogContent({
   showCloseButton?: boolean
   variant?: 'default' | 'image'
 } & DialogPrimitive.Popup.Props) {
+  const { t } = useTranslation()
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -42,7 +44,7 @@ function DialogContent({
             data-slot="dialog-close"
             render={(
               <Button
-                aria-label="Close"
+                aria-label={t('common.close')}
                 className="absolute top-4 right-4"
                 size="icon-sm"
                 variant="muted"
@@ -81,6 +83,7 @@ function DialogFooter({
 }: {
   showCloseButton?: boolean
 } & React.ComponentProps<'div'>) {
+  const { t } = useTranslation()
   return (
     <div
       className={cn(
@@ -93,7 +96,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
-          Close
+          {t('common.close')}
         </DialogPrimitive.Close>
       )}
     </div>

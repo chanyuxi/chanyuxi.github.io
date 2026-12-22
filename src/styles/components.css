@@ -9,14 +9,26 @@
 
   .section-heading {
     @apply mt-3 text-3xl font-normal tracking-section;
+
+    &:lang(zh) {
+      @apply font-serif leading-tight;
+    }
   }
 
   .section-body {
     @apply text-base leading-7 text-muted-foreground;
+
+    &:lang(zh) {
+      @apply text-pretty tracking-wide text-foreground;
+    }
   }
 
   .display-heading {
     @apply font-serif text-4xl font-light tracking-display sm:text-5xl;
+
+    &:lang(zh) {
+      @apply leading-tight tracking-section;
+    }
   }
 
   .surface-card {

@@ -31,9 +31,6 @@ export default function PoetryCatalog() {
           className="my-8 border-b border-hairline pb-8 text-center"
           variants={itemVariants}
         >
-          <p className="mb-3 text-xs font-medium tracking-poetry text-zinc-400 uppercase dark:text-zinc-500">
-            {poetryCatalog.subtitle}
-          </p>
           <h1 className="font-mashanzheng text-3xl tracking-wide sm:text-4xl">
             {poetryCatalog.title}
           </h1>
@@ -80,7 +77,7 @@ export default function PoetryCatalog() {
                 className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400"
                 variants={itemVariants}
               >
-                No poems yet.
+                暂无诗词。
               </motion.div>
             )}
       </div>

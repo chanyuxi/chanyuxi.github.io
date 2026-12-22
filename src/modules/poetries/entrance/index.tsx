@@ -37,7 +37,7 @@ export default function PoetryEntrance() {
                   to={`/poetries/${catalog.slug}`}
                 >
                   <motion.img
-                    alt={catalog.alt}
+                    alt=""
                     className="group-hover:scale-1.035 absolute inset-0 size-full object-cover transition duration-700 ease-out"
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
@@ -50,13 +50,10 @@ export default function PoetryEntrance() {
                   <div className="absolute inset-0 bg-linear-to-br from-black/40 via-black/15 to-black/45 transition duration-700 group-hover:from-black/30 group-hover:via-black/8 group-hover:to-black/30" />
                   <div className="absolute inset-0 bg-white/0 transition duration-700 group-hover:bg-white/5" />
 
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-white">
+                  <div className="absolute inset-0 flex items-center justify-center px-6 text-white">
                     <h2 className="font-mashanzheng text-3xl tracking-wide sm:text-4xl md:text-5xl">
                       {catalog.title}
                     </h2>
-                    <p className="text-xs font-medium tracking-wider text-white/80 uppercase sm:text-xs">
-                      {catalog.subtitle}
-                    </p>
                   </div>
                 </Link>
               </motion.div>

@@ -1,4 +1,5 @@
 import ArrowLeft from '~icons/lucide/arrow-left'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { buttonVariants } from '@/components/ui/button'
@@ -10,6 +11,7 @@ interface StatusPageProps {
 }
 
 export function StatusPage(props: StatusPageProps) {
+  const { t } = useTranslation()
   const { description, label, title } = props
 
   return (
@@ -28,7 +30,7 @@ export function StatusPage(props: StatusPageProps) {
           <div className="mt-8 flex justify-center">
             <Link className={buttonVariants({ size: 'lg' })} to="/">
               <ArrowLeft data-icon="inline-start" />
-              Back home
+              {t('status.home')}
             </Link>
           </div>
         </div>

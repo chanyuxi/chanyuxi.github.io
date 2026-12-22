@@ -2,7 +2,9 @@ import type { ChatMessage } from '../type'
 
 import MessageCircleMore from '~icons/lucide/message-circle-more'
 import { memo } from 'react'
+import { useTranslation } from 'react-i18next'
 
+import { ErrorMessage } from '@/components/common/error-message'
 import { Alert } from '@/components/ui/alert'
 
 import { ChatBubble } from './chat-bubble'
@@ -18,12 +20,13 @@ type ChatMessageListProps = {
 export const ChatMessageList = memo(function ChatMessageList(
   { error, loading, messages }: ChatMessageListProps,
 ) {
+  const { t } = useTranslation()
   const lastMessageId = messages.at(-1)?.id
 
   return (
     <div
       aria-busy={loading}
-      aria-label="Conversation"
+      aria-label={t('chat.conversation')}
       aria-relevant="additions text"
       className="min-h-64 space-y-4 px-2 py-5 sm:py-6"
       role="log"
@@ -46,7 +49,7 @@ export const ChatMessageList = memo(function ChatMessageList(
       ))}
 
       {error && (
-        <Alert>{error}</Alert>
+        <Alert><ErrorMessage message={error} /></Alert>
       )}
     </div>
   )

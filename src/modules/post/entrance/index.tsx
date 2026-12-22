@@ -1,6 +1,7 @@
 import { MAX_POST_SEARCH_LENGTH } from '@shared/constants/posts'
 import Search from '~icons/lucide/search'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { InfiniteScrollTrigger } from '@/components/common/infinite-scroll-trigger'
 import { Button } from '@/components/ui/button'
@@ -10,6 +11,7 @@ import { usePostsInfiniteQuery } from '@/services/posts/queries'
 import { PostArchive, PostArchiveSkeleton } from '../components/post-archive'
 
 export default function PostEntrance() {
+  const { t } = useTranslation()
   // Decision record: the public feed stays ordered by publish date (the
   // server default). Ranking or recommendation work is out of scope until
   // the list outgrows pagination.
@@ -25,16 +27,15 @@ export default function PostEntrance() {
   let message = ''
 
   if (isWaiting) {
-    message = normalizedSearch ? 'Searching posts' : 'Loading posts'
+    message = normalizedSearch ? t('posts.searching') : t('posts.loading')
   }
   else if (showListMessage) {
     message = posts.isError
-      ? 'The post list could not be loaded.'
-      : searchQuery ? 'No posts match your search.' : 'No posts yet.'
+      ? t('posts.failed')
+      : searchQuery ? t('posts.none') : t('posts.empty')
   }
   else if (searchQuery) {
-    const count = `${items.length} ${items.length === 1 ? 'post' : 'posts'}`
-    message = posts.hasNextPage ? `${count} loaded` : `${count} found`
+    message = t(posts.hasNextPage ? 'posts.loaded' : 'posts.found', { count: items.length })
   }
 
   useEffect(() => {
@@ -59,20 +60,20 @@ export default function PostEntrance() {
         <div className="min-w-0">
           <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h1 className="font-serif text-4xl leading-tight tracking-section text-ink sm:text-5xl dark:text-stone-50">
-              Posts
+              {t('posts.title')}
             </h1>
 
-            <div aria-label="Posts" className="relative sm:w-68" role="search">
+            <div aria-label={t('posts.title')} className="relative sm:w-68" role="search">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
               />
               <Input
-                aria-label="Search posts"
+                aria-label={t('posts.search')}
                 autoComplete="off"
                 maxLength={MAX_POST_SEARCH_LENGTH}
                 onChange={event => setSearch(event.target.value)}
-                placeholder="Search posts"
+                placeholder={t('posts.search')}
                 ref={searchInput}
                 type="search"
                 value={search}
@@ -80,14 +81,14 @@ export default function PostEntrance() {
               />
               {search && (
                 <Button
-                  aria-label="Clear search"
+                  aria-label={t('posts.clearSearch')}
                   className="absolute inset-y-0 right-1.5 my-auto"
                   onClick={clearSearch}
                   shape="compact"
                   size="sm"
                   variant="ghost"
                 >
-                  Clear
+                  {t('posts.clear')}
                 </Button>
               )}
             </div>
@@ -99,7 +100,7 @@ export default function PostEntrance() {
 
           {showListMessage && posts.isError && (
             <Button className="mt-4" onClick={() => posts.refetch()} variant="outline">
-              Try again
+              {t('common.retry')}
             </Button>
           )}
 
@@ -110,7 +111,7 @@ export default function PostEntrance() {
               <PostArchive posts={items} />
               {!isDebouncing && (
                 <InfiniteScrollTrigger
-                  errorMessage="Could not continue loading posts."
+                  errorMessage={t('posts.moreFailed')}
                   hasNextPage={Boolean(posts.hasNextPage)}
                   isError={posts.isFetchNextPageError}
                   isFetching={posts.isFetchingNextPage}

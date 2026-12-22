@@ -1,12 +1,10 @@
 import type { CompiledMarkdownNode } from '@/components/common/compiled-markdown'
 
 export interface PoetryCatalog {
-  alt: string
   image: string
   imageSrcSet: string
   order: number
   slug: string
-  subtitle: string
   title: string
 }
 

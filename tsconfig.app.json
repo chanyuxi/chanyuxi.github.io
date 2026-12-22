@@ -9,6 +9,7 @@
       "@/*": ["./src/*"],
       "@shared/*": ["./shared/*"]
     },
+    "resolveJsonModule": true,
     "types": ["node"],
     "declaration": true,
     "emitDeclarationOnly": true,
@@ -19,6 +20,7 @@
     "server",
     "shared",
     "src",
+    "src/locales/*.json",
     "node_modules/vite/client.d.ts",
     "src/vite.env.d.ts"
   ]

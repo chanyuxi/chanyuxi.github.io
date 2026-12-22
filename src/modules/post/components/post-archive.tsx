@@ -1,12 +1,13 @@
 import type { PostSummary } from '@shared/contracts/posts'
 
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/libs/utils'
 
-import { formatPostDate, postAuthorName } from '../utils'
+import { formatPostDate } from '../utils'
 
 const archiveClass = 'divide-y divide-hairline border-y border-hairline'
 const rowClass = 'grid gap-y-2 py-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
@@ -55,6 +56,8 @@ function PostArchiveItem({
   showStatus: boolean
   truncateDescription: boolean
 }) {
+  const { i18n, t } = useTranslation()
+  const locale = i18n.language
   const titleId = useId()
   const statusId = `${titleId}-status`
   const isPublished = post.status === 'published'
@@ -100,16 +103,16 @@ function PostArchiveItem({
             id={statusId}
           >
             <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
-            {isPublished ? 'Published' : 'Draft'}
+            {isPublished ? t('posts.published') : t('posts.draft')}
           </span>
         )}
-        <time className="tabular-nums" dateTime={date}>{formatPostDate(date)}</time>
-        {!showStatus && <span>{postAuthorName(post)}</span>}
+        <time className="tabular-nums" dateTime={date}>{formatPostDate(date, locale)}</time>
+        {!showStatus && <span>{post.author.displayName?.trim() || t('posts.member')}</span>}
       </div>
       {visibleTags.length > 0 && (
         <p className="text-sm text-foreground/80 lg:col-start-1">
           {visibleTags.join(' · ')}
-          {remainingTags > 0 && ` and ${remainingTags} more`}
+          {remainingTags > 0 && t('posts.moreTags', { count: remainingTags })}
         </p>
       )}
     </Link>

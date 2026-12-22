@@ -1,5 +1,6 @@
 import LoaderCircle from '~icons/lucide/loader-circle'
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 
@@ -12,12 +13,13 @@ interface InfiniteScrollTriggerProps {
 }
 
 export function InfiniteScrollTrigger({
-  errorMessage = 'Could not continue loading items.',
+  errorMessage,
   hasNextPage,
   isError,
   isFetching,
   onLoadMore,
 }: InfiniteScrollTriggerProps) {
+  const { t } = useTranslation()
   const triggerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,9 +45,9 @@ export function InfiniteScrollTrigger({
   if (isError && !isFetching) {
     return (
       <div className="flex flex-wrap items-center justify-center gap-3 py-8">
-        <p className="text-sm text-muted-foreground">{errorMessage}</p>
+        <p className="text-sm text-muted-foreground">{errorMessage ?? t('common.loadMoreError')}</p>
         <Button onClick={onLoadMore} size="sm" variant="outline">
-          Try again
+          {t('common.retry')}
         </Button>
       </div>
     )
@@ -60,7 +62,7 @@ export function InfiniteScrollTrigger({
     >
       {isFetching
         ? (
-            <div aria-label="Loading more items" role="status">
+            <div aria-label={t('common.loadingMore')} role="status">
               <LoaderCircle
                 aria-hidden="true"
                 className="size-5 text-muted-foreground motion-safe:animate-spin"

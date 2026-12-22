@@ -1,10 +1,13 @@
+import { useTranslation } from 'react-i18next'
+
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostArchiveSkeleton } from '@/modules/post/components/post-archive'
 
 export function LoadingState() {
+  const { t } = useTranslation()
   return (
     <>
-      <p className="sr-only" role="status">Loading profile</p>
+      <p className="sr-only" role="status">{t('profile.loading')}</p>
       <div aria-hidden="true">
         <div className="flex items-start justify-between gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">

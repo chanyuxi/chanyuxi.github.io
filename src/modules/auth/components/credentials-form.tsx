@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -12,6 +13,7 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useAuth } from '@/contexts/auth'
+import { errorKey } from '@/libs/error-key'
 
 import { MIN_PASSWORD_LENGTH } from '../constants'
 import {
@@ -29,6 +31,7 @@ interface CredentialsFormProps {
 }
 
 export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
+  const { t } = useTranslation()
   const { signIn, signUp } = useAuth()
   const shouldReduceMotion = useReducedMotion()
   const [accountCreated, setAccountCreated] = useState(false)
@@ -68,9 +71,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
     }
     catch (error) {
       setError('root.server', {
-        message: error instanceof Error && error.message
-          ? error.message
-          : 'Unable to reach the authentication service. Please try again.',
+        message: errorKey(error, 'authUnavailable'),
       })
     }
   }
@@ -99,7 +100,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
                 swallows it instead of leaving a ghost gap behind. */}
             <div className="pb-5">
               <Field data-invalid={Boolean(errors.name)}>
-                <FieldLabel htmlFor="auth-name">Name</FieldLabel>
+                <FieldLabel htmlFor="auth-name">{t('auth.name')}</FieldLabel>
                 <Input
                   {...register('name')}
                   aria-describedby={errors.name ? 'auth-name-error' : undefined}
@@ -107,7 +108,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
                   autoComplete="name"
                   disabled={isSubmitting}
                   id="auth-name"
-                  placeholder="Your name"
+                  placeholder={t('auth.yourName')}
                   type="text"
                 />
                 <FieldError errors={[errors.name]} id="auth-name-error" />
@@ -119,7 +120,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
 
       <FieldGroup>
         <Field data-invalid={Boolean(errors.email)}>
-          <FieldLabel htmlFor="auth-email">Email</FieldLabel>
+          <FieldLabel htmlFor="auth-email">{t('auth.email')}</FieldLabel>
           <Input
             {...register('email')}
             aria-describedby={errors.email ? 'auth-email-error' : undefined}
@@ -135,7 +136,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
         </Field>
 
         <Field data-invalid={Boolean(errors.password)}>
-          <FieldLabel htmlFor="auth-password">Password</FieldLabel>
+          <FieldLabel htmlFor="auth-password">{t('auth.password')}</FieldLabel>
           <Input
             {...register('password')}
             aria-describedby={errors.password ? 'auth-password-error' : undefined}
@@ -143,7 +144,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
             autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
             disabled={isSubmitting}
             id="auth-password"
-            placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
+            placeholder={t('auth.minLength', { min: MIN_PASSWORD_LENGTH })}
             type="password"
           />
           <FieldError errors={[errors.password]} id="auth-password-error" />
@@ -152,7 +153,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
 
       {accountCreated && (
         <p className="mt-4 text-sm leading-6 text-muted-foreground" role="status">
-          Account created. Check your email to verify your address, then sign in.
+          {t('auth.verify')}
         </p>
       )}
 
@@ -162,20 +163,20 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
       />
 
       <Button className="mt-6 w-full" loading={isSubmitting} size="lg" type="submit">
-        {mode === 'sign-up' ? 'Create account' : 'Sign in'}
+        {mode === 'sign-up' ? t('auth.create') : t('nav.login')}
       </Button>
 
       <SocialLogins />
 
       <p className="mt-6 text-sm leading-6 text-muted-foreground">
-        {`${mode === 'sign-up' ? 'Already have an account?' : 'New here?'} `}
+        {`${mode === 'sign-up' ? t('auth.haveAccount') : t('auth.newUser')} `}
         <Button
           disabled={isSubmitting}
           onClick={handleToggleMode}
           type="button"
           variant="link"
         >
-          {mode === 'sign-up' ? 'Sign in' : 'Create an account'}
+          {mode === 'sign-up' ? t('nav.login') : t('auth.signup')}
         </Button>
       </p>
     </form>

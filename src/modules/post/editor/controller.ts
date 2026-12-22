@@ -7,6 +7,7 @@ import { useBlocker, useNavigate, useParams } from 'react-router'
 
 import { ApiError } from '@/api'
 import { useAuth } from '@/contexts/auth'
+import { errorKey } from '@/libs/error-key'
 import {
   useCreatePostMutation,
   useDeletePostMutation,
@@ -109,7 +110,7 @@ export function usePostEditorController() {
 
     if (!draft.title.trim()) {
       dispatch({
-        message: 'Add a title before saving.',
+        message: 'titleRequired',
         type: 'set-error',
       })
       return null
@@ -141,9 +142,7 @@ export function usePostEditorController() {
       dispatch({
         conflict: error instanceof ApiError
           && error.code === PostErrorCode.Conflict,
-        message: error instanceof Error
-          ? error.message
-          : 'Unable to save this post. Please try again.',
+        message: errorKey(error, 'saveFailed'),
         type: 'set-error',
       })
       return null
@@ -174,9 +173,7 @@ export function usePostEditorController() {
     }
     catch (error) {
       dispatch({
-        message: error instanceof Error
-          ? error.message
-          : 'Unable to publish this post. Please try again.',
+        message: errorKey(error, 'publishFailed'),
         type: 'set-error',
       })
     }
@@ -204,9 +201,7 @@ export function usePostEditorController() {
     }
     catch (error) {
       dispatch({
-        message: error instanceof Error
-          ? error.message
-          : 'Unable to delete this post. Please try again.',
+        message: errorKey(error, 'deleteFailed'),
         type: 'set-error',
       })
     }
@@ -224,7 +219,7 @@ export function usePostEditorController() {
       // Keep the local draft and the conflict notice; stale cached data
       // must not masquerade as "the latest" after a failed refresh.
       dispatch({
-        message: 'Could not load the latest version. Check your connection and try again.',
+        message: 'reloadFailed',
         type: 'set-error',
       })
     }

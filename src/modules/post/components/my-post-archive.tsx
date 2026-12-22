@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { InfiniteScrollTrigger } from '@/components/common/infinite-scroll-trigger'
@@ -13,13 +14,14 @@ export function MyPostArchive({
   showWriteAction?: boolean
   truncateDescriptions?: boolean
 }) {
+  const { t } = useTranslation()
   const posts = useMyPostsInfiniteQuery()
   const items = posts.data?.pages.flatMap(page => page.items) ?? []
 
   if (posts.isPending) {
     return (
       <>
-        <p className="sr-only" role="status">Loading your posts</p>
+        <p className="sr-only" role="status">{t('posts.mineLoading')}</p>
         <PostArchiveSkeleton count={2} showStatus />
       </>
     )
@@ -30,21 +32,21 @@ export function MyPostArchive({
       <div className="space-y-4 border-t border-hairline py-6">
         <div role="status">
           <h2 className="font-serif text-xl text-ink dark:text-stone-50">
-            {posts.isError ? 'Your posts could not be loaded' : 'No posts yet'}
+            {posts.isError ? t('posts.mineFailed') : t('posts.emptyTitle')}
           </h2>
           <p className="mt-2 text-sm text-foreground/80">
-            {posts.isError ? 'Check your connection and try again.' : 'Your drafts and published posts will appear here.'}
+            {posts.isError ? t('common.connection') : t('posts.hint')}
           </p>
         </div>
         {posts.isError
           ? (
               <Button loading={posts.isFetching} onClick={() => posts.refetch()} size="sm" variant="outline">
-                Try again
+                {t('common.retry')}
               </Button>
             )
           : showWriteAction && (
             <Link className={buttonVariants({ size: 'sm', variant: 'outline' })} to="/post/editor">
-              Write your first post
+              {t('posts.first')}
             </Link>
           )}
       </div>
@@ -55,7 +57,7 @@ export function MyPostArchive({
     <>
       <PostArchive posts={items} showStatus truncateDescriptions={truncateDescriptions} />
       <InfiniteScrollTrigger
-        errorMessage="Could not continue loading posts."
+        errorMessage={t('posts.moreFailed')}
         hasNextPage={Boolean(posts.hasNextPage)}
         isError={posts.isFetchNextPageError}
         isFetching={posts.isFetchingNextPage}

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import ThemeToggle from '@/components/common/theme-toggle'
@@ -10,12 +11,13 @@ import Menu from './components/menu'
 const AvatarControl = lazy(() => import('./components/avatar-control'))
 
 export default function Header() {
+  const { t } = useTranslation()
   const items = [
-    { name: 'Introduction', path: '/introduction' },
-    { name: 'product', path: '/product' },
-    { name: 'Post', path: '/post' },
+    { name: t('nav.intro'), path: '/introduction' },
+    { name: t('nav.product'), path: '/product' },
+    { name: t('nav.post'), path: '/post' },
     { name: 'AI', path: '/ai' },
-    { name: 'life', path: '/life' },
+    { name: t('nav.life'), path: '/life' },
   ]
 
   return (
@@ -44,6 +46,7 @@ export default function Header() {
 // The account slot: a quiet sign-in entry for anonymous visitors that swaps
 // in the avatar popover once authenticated.
 function AccountControl() {
+  const { t } = useTranslation()
   const { status } = useAuth()
 
   // The deferred session check renders nothing to avoid a sign-in flicker.
@@ -61,7 +64,7 @@ function AccountControl() {
 
   return (
     <Button render={<Link to="/auth" />} variant="outline">
-      Sign in
+      {t('nav.login')}
     </Button>
   )
 }

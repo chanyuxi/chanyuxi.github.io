@@ -1,11 +1,14 @@
 import XIcon from '~icons/lucide/x'
 import { useSyncExternalStore } from 'react'
+import { useTranslation } from 'react-i18next'
 
+import { ErrorMessage } from '@/components/common/error-message'
 import { Button } from '@/components/ui/button'
 
 import { toastStore } from './store'
 
 export function Toaster() {
+  const { t } = useTranslation()
   const snapshot = useSyncExternalStore(
     toastStore.subscribe,
     toastStore.getSnapshot,
@@ -26,10 +29,10 @@ export function Toaster() {
             className="min-w-0 flex-1 truncate"
             role="status"
           >
-            {current.message}
+            <ErrorMessage message={current.message} />
           </span>
           <Button
-            aria-label="Dismiss notification"
+            aria-label={t('common.dismiss')}
             onClick={() => toastStore.dismiss(current.id)}
             size="icon"
             type="button"

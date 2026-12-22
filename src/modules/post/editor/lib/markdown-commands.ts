@@ -1,4 +1,5 @@
 import type { EditorView } from '@codemirror/view'
+import type { TFunction } from 'i18next'
 
 /**
  * Toolbar commands for the post editor. Each command takes the current
@@ -19,28 +20,29 @@ export type MarkdownCommand
 export function runMarkdownCommand(
   view: EditorView,
   command: MarkdownCommand,
+  t: TFunction,
 ) {
   switch (command) {
     case 'bold':
-      wrapSelection(view, '**', '**', 'bold text')
+      wrapSelection(view, '**', '**', t('format.boldText'))
       break
     case 'bullet-list':
       prefixLines(view, () => '- ')
       break
     case 'code':
-      toggleCode(view)
+      toggleCode(view, t('format.codeText'))
       break
     case 'heading':
       prefixLines(view, () => '## ')
       break
     case 'image':
-      insertLink(view, true)
+      insertLink(view, true, t('format.altText'))
       break
     case 'italic':
-      wrapSelection(view, '_', '_', 'italic text')
+      wrapSelection(view, '_', '_', t('format.italicText'))
       break
     case 'link':
-      insertLink(view, false)
+      insertLink(view, false, t('format.linkText'))
       break
     case 'ordered-list':
       prefixLines(view, index => `${index + 1}. `)
@@ -55,9 +57,9 @@ export function runMarkdownCommand(
  * Wraps the selection in a Markdown link or image, selecting the
  * placeholder URL so typing replaces it immediately.
  */
-function insertLink(view: EditorView, image: boolean) {
+function insertLink(view: EditorView, image: boolean, placeholder: string) {
   const { from, to } = view.state.selection.main
-  const selected = view.state.sliceDoc(from, to) || (image ? 'alt text' : 'link text')
+  const selected = view.state.sliceDoc(from, to) || placeholder
   const prefix = image ? '![' : '['
   const insert = `${prefix}${selected}](https://)`
   const urlStart = from + prefix.length + selected.length + 2
@@ -102,7 +104,7 @@ function prefixLines(
  * Toggles inline code for a single-line selection and a fenced block for
  * multiline selections; the code body stays selected in both cases.
  */
-function toggleCode(view: EditorView) {
+function toggleCode(view: EditorView, placeholder: string) {
   const { from, to } = view.state.selection.main
   const selected = view.state.sliceDoc(from, to)
 
@@ -118,7 +120,7 @@ function toggleCode(view: EditorView) {
     })
   }
   else {
-    wrapSelection(view, '`', '`', 'code')
+    wrapSelection(view, '`', '`', placeholder)
   }
 
   view.focus()

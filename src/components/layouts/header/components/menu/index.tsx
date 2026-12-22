@@ -1,8 +1,11 @@
 import MenuIcon from '~icons/lucide/menu'
 import { lazy, Suspense, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import LanguagePicker from '@/components/common/language-picker'
 import { Button } from '@/components/ui/button'
+import { useIsFooterHidden } from '@/router/components/route-metadata'
 
 interface MenuProps {
   items: { name: string, path: string }[]
@@ -11,6 +14,8 @@ interface MenuProps {
 const MobileMenu = lazy(() => import('./mobile-menu'))
 
 export default function Menu({ items }: MenuProps) {
+  const { t } = useTranslation()
+  const showLanguage = useIsFooterHidden()
   const [mobileMenuRequested, setMobileMenuRequested] = useState(false)
 
   return (
@@ -27,6 +32,7 @@ export default function Menu({ items }: MenuProps) {
               {item.name}
             </Button>
           ))}
+          {showLanguage && <LanguagePicker placement="header" />}
         </div>
 
         {mobileMenuRequested
@@ -36,7 +42,7 @@ export default function Menu({ items }: MenuProps) {
                   <Button
                     aria-busy="true"
                     aria-haspopup="dialog"
-                    aria-label="Loading navigation"
+                    aria-label={t('nav.loading')}
                     className="lg:hidden"
                     disabled
                     size="icon"
@@ -46,13 +52,13 @@ export default function Menu({ items }: MenuProps) {
                   </Button>
                 )}
               >
-                <MobileMenu items={items} />
+                <MobileMenu items={items} showLanguage={showLanguage} />
               </Suspense>
             )
           : (
               <Button
                 aria-haspopup="dialog"
-                aria-label="Toggle navigation"
+                aria-label={t('nav.menu')}
                 className="lg:hidden"
                 onClick={() => setMobileMenuRequested(true)}
                 size="icon"

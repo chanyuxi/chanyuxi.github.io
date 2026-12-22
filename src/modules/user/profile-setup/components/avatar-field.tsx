@@ -5,6 +5,7 @@ import RotateCw from '~icons/lucide/rotate-cw'
 import Trash2 from '~icons/lucide/trash-2'
 import { useRef } from 'react'
 import AvatarEditor, { type AvatarEditorRef } from 'react-avatar-editor'
+import { useTranslation } from 'react-i18next'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -40,6 +41,7 @@ export function AvatarField({
   rotate,
   scale,
 }: AvatarFieldProps) {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -57,13 +59,13 @@ export function AvatarField({
     }
 
     if (!AVATAR_SOURCE_MIME_TYPES.includes(file.type as typeof AVATAR_SOURCE_MIME_TYPES[number])) {
-      toast('Please choose a JPEG, PNG, or WebP image.', { immediately: true })
+      toast('avatarFormat', { immediately: true })
 
       return
     }
 
     if (file.size > MAX_AVATAR_SOURCE_BYTES) {
-      toast('That image is larger than 8 MB. Please choose a smaller one.', { immediately: true })
+      toast('avatarTooLarge', { immediately: true })
 
       return
     }
@@ -84,7 +86,7 @@ export function AvatarField({
               image={image}
               onLoadFailure={() => {
                 onImageChange(null)
-                toast('Unable to load that image. Please try another one.', { immediately: true })
+                toast('avatarLoadFailed', { immediately: true })
               }}
               ref={editorRef}
               rotate={rotate}
@@ -102,7 +104,7 @@ export function AvatarField({
 
       <input
         accept={AVATAR_SOURCE_MIME_TYPES.join(',')}
-        aria-label="Upload a profile photo"
+        aria-label={t('profile.photo')}
         className="hidden"
         id="avatar-source"
         onChange={handleFileChange}
@@ -115,7 +117,7 @@ export function AvatarField({
             <div className="flex w-full flex-col items-center gap-4">
               <div className="flex w-48 items-center gap-3">
                 <Slider
-                  aria-label="Zoom level"
+                  aria-label={t('profile.zoom')}
                   max={AVATAR_MAX_SCALE}
                   min={AVATAR_MIN_SCALE}
                   onValueChange={onScaleChange}
@@ -132,10 +134,10 @@ export function AvatarField({
                   variant="outline"
                 >
                   <ImagePlus aria-hidden="true" data-icon="inline-start" />
-                  Replace
+                  {t('profile.replace')}
                 </Button>
                 <Button
-                  aria-label="Rotate left"
+                  aria-label={t('profile.rotateLeft')}
                   onClick={() => onRotateChange(rotate - 90)}
                   size="icon-sm"
                   type="button"
@@ -144,7 +146,7 @@ export function AvatarField({
                   <RotateCcw aria-hidden="true" />
                 </Button>
                 <Button
-                  aria-label="Rotate right"
+                  aria-label={t('profile.rotateRight')}
                   onClick={() => onRotateChange(rotate + 90)}
                   size="icon-sm"
                   type="button"
@@ -153,7 +155,7 @@ export function AvatarField({
                   <RotateCw aria-hidden="true" />
                 </Button>
                 <Button
-                  aria-label="Remove photo"
+                  aria-label={t('profile.remove')}
                   onClick={() => onImageChange(null)}
                   size="icon-sm"
                   type="button"
@@ -171,7 +173,7 @@ export function AvatarField({
               variant="outline"
             >
               <Camera aria-hidden="true" data-icon="inline-start" />
-              Upload a photo
+              {t('profile.upload')}
             </Button>
           )}
     </div>

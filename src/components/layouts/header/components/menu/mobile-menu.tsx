@@ -1,6 +1,8 @@
 import MenuIcon from '~icons/lucide/menu'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import LanguagePicker from '@/components/common/language-picker'
 import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
@@ -13,15 +15,17 @@ import {
 
 interface MobileMenuProps {
   items: { name: string, path: string }[]
+  showLanguage: boolean
 }
 
-export default function MobileMenu({ items }: MobileMenuProps) {
+export default function MobileMenu({ items, showLanguage }: MobileMenuProps) {
+  const { t } = useTranslation()
   return (
     <Sheet defaultOpen>
       <SheetTrigger
         render={(
           <Button
-            aria-label="Toggle navigation"
+            aria-label={t('nav.menu')}
             className="lg:hidden"
             size="icon"
             variant="outline"
@@ -56,6 +60,7 @@ export default function MobileMenu({ items }: MobileMenuProps) {
               {item.name}
             </SheetClose>
           ))}
+          {showLanguage && <LanguagePicker placement="menu" />}
         </div>
       </SheetContent>
     </Sheet>

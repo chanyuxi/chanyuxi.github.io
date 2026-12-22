@@ -1,11 +1,14 @@
+import { useTranslation } from 'react-i18next'
+
 import { StatusPage } from '../components/status-page'
 
 export default function NotFound() {
+  const { t } = useTranslation()
   return (
     <StatusPage
-      description="The page you're looking for doesn't exist."
+      description={t('status.broken')}
       label="404"
-      title="Page not found"
+      title={t('status.missing')}
     />
   )
 }

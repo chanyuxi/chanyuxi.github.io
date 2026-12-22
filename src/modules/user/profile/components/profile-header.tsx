@@ -1,8 +1,11 @@
 import type { Me } from '@shared/contracts/auth'
 
+import { useTranslation } from 'react-i18next'
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 export function ProfileHeader({ user }: { user: Me }) {
+  const { t } = useTranslation()
   const displayName = user.profile.displayName?.trim() || user.name
   const initials = getInitials(displayName, user.email)
 
@@ -14,7 +17,7 @@ export function ProfileHeader({ user }: { user: Me }) {
         </h1>
         <p className="mt-1 text-sm text-foreground/80">{user.email}</p>
         <p className="mt-4 max-w-[65ch] leading-7 whitespace-pre-line text-foreground">
-          {user.profile.bio?.trim() || 'No bio added yet.'}
+          {user.profile.bio?.trim() || t('profile.noBio')}
         </p>
       </div>
       <Avatar aria-hidden="true" className="mt-1 sm:mt-2" size="lg">

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - 2026-12-22
+
+### Added
+
+- Switch between English and Chinese. Poetry stays in Chinese.
+
 ## 0.10.1 - 2026-12-04
 
 ### Added

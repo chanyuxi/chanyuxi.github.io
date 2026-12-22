@@ -2,6 +2,7 @@ import type { PostStatus } from '@shared/constants/posts'
 
 import Save from '~icons/lucide/save'
 import Send from '~icons/lucide/send'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -32,19 +33,20 @@ export function PublishPostDialog({
   open,
   status,
 }: PublishPostDialogProps) {
+  const { t } = useTranslation()
   const published = status === 'published'
-  const publishLabel = published ? 'Update published post' : 'Publish post'
-  const saveLabel = published ? 'Save changes' : 'Save draft'
+  const publishLabel = published ? t('editor.update') : t('editor.publish')
+  const saveLabel = published ? t('editor.save') : t('editor.saveDraft')
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{published ? 'Update this post?' : 'Publish this post?'}</DialogTitle>
+          <DialogTitle>{published ? t('editor.confirmUpdate') : t('editor.confirmPublish')}</DialogTitle>
           <DialogDescription>
             {published
-              ? 'Save your latest changes, or update the public post now.'
-              : 'Keep this post as a draft, or make it publicly available now.'}
+              ? t('editor.updateHint')
+              : t('editor.publishHint')}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

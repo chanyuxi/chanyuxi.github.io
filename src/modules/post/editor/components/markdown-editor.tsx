@@ -7,6 +7,7 @@ import { EditorView, placeholder } from '@codemirror/view'
 import { MAX_POST_CONTENT_LENGTH } from '@shared/constants/posts'
 import { basicSetup } from 'codemirror'
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useTheme } from '@/contexts/theme'
 
@@ -19,6 +20,7 @@ interface MarkdownEditorProps {
 }
 
 export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps) {
+  const { t } = useTranslation()
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -27,6 +29,7 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
   const onReadyRef = useRef(onReady)
   const initialThemeRef = useRef(isDark)
   const initialValueRef = useRef(value)
+  const languageCompartment = useRef(new Compartment()).current
   const themeCompartment = useRef(new Compartment()).current
 
   useEffect(() => {
@@ -53,11 +56,7 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
           EditorState.changeFilter.of(transaction =>
             transaction.newDoc.length <= MAX_POST_CONTENT_LENGTH,
           ),
-          EditorView.contentAttributes.of({
-            'aria-label': 'Markdown editor',
-            'spellcheck': 'false',
-          }),
-          placeholder('Write your post in Markdown…'),
+          languageCompartment.of([]),
           themeCompartment.of(editorTheme(initialThemeRef.current)),
           EditorView.updateListener.of((update) => {
             if (
@@ -81,7 +80,20 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
       view.destroy()
       viewRef.current = null
     }
-  }, [themeCompartment])
+  }, [languageCompartment, themeCompartment])
+
+  useEffect(() => {
+    viewRef.current?.dispatch({
+      effects: languageCompartment.reconfigure([
+        EditorView.contentAttributes.of({
+          'aria-label': t('editor.markdown'),
+          'spellcheck': 'false',
+        }),
+        placeholder(t('editor.placeholder')),
+        EditorState.phrases.of(t('codemirror', { returnObjects: true })),
+      ]),
+    })
+  }, [languageCompartment, t])
 
   useEffect(() => {
     const view = viewRef.current

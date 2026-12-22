@@ -7,6 +7,8 @@ import {
 import { apiErrorResponseSchema } from '@shared/contracts/api'
 import { type SubmitEvent, useEffect, useRef, useState } from 'react'
 
+import { errorKey } from '@/libs/error-key'
+
 // Stream deltas are batched into ~16 state updates per second so the token
 // rate never dictates the render rate. The completion and error updates
 // below always commit the final content, so no tail is lost to the throttle.
@@ -31,7 +33,7 @@ export function useAIChat() {
 
     const message = input.trim()
     if (!message || input.length > MAX_CHAT_MESSAGE_LENGTH) {
-      setError(`Enter a message of up to ${MAX_CHAT_MESSAGE_LENGTH} characters.`)
+      setError('chatLength')
       return
     }
 
@@ -164,8 +166,8 @@ export function useAIChat() {
           setMessages(current => current.filter(message => message.id !== replyId))
         }
         setError(failureMessage ?? (reply.trim()
-          ? 'The reply was interrupted. Your input is still here; please try again.'
-          : 'Could not get a reply. Your input is still here; please try again.'))
+          ? 'replyInterrupted'
+          : 'replyFailed'))
       }
       controller.abort()
     }
@@ -193,12 +195,12 @@ async function readChatErrorMessage(response: Response) {
     const result = apiErrorResponseSchema.safeParse(await response.json())
 
     if (result.success) {
-      return result.data.error.message
+      return errorKey(result.data.error, 'AI_UPSTREAM_FAILED')
     }
   }
   catch {
     // The error body is not JSON; fall back to the generic message.
   }
 
-  return 'AI request failed'
+  return 'AI_UPSTREAM_FAILED'
 }

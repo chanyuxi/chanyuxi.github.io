@@ -2,6 +2,7 @@ import type { EditorView } from '@codemirror/view'
 
 import { Tabs } from '@base-ui/react/tabs'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -32,6 +33,7 @@ export function PostEditorWorkspace({
   onOpenSave,
   value,
 }: PostEditorWorkspaceProps) {
+  const { t } = useTranslation()
   const [editorView, setEditorView] = useState<EditorView | null>(null)
   const [mode, setMode] = useState<EditorMode>('write')
   const [previewOpened, setPreviewOpened] = useState(false)
@@ -49,7 +51,7 @@ export function PostEditorWorkspace({
   }, [editorView, mode])
 
   return (
-    <section aria-label="Post content">
+    <section aria-label={t('editor.content')}>
       <Tabs.Root
         onValueChange={(nextMode) => {
           if (nextMode !== 'write' && nextMode !== 'preview') return
@@ -60,22 +62,22 @@ export function PostEditorWorkspace({
         value={mode}
       >
         <div className="sticky top-18 z-1 flex flex-wrap items-center gap-x-5 border-b border-hairline bg-background">
-          <Tabs.List activateOnFocus aria-label="Editor view" className="flex shrink-0 items-center gap-4">
-            <Tabs.Tab className={tabClass} value="write">Write</Tabs.Tab>
-            <Tabs.Tab className={tabClass} value="preview">Preview</Tabs.Tab>
+          <Tabs.List activateOnFocus aria-label={t('editor.viewMode')} className="flex shrink-0 items-center gap-4">
+            <Tabs.Tab className={tabClass} value="write">{t('editor.write')}</Tabs.Tab>
+            <Tabs.Tab className={tabClass} value="preview">{t('editor.preview')}</Tabs.Tab>
           </Tabs.List>
 
           {mode === 'write' && (
             <EditorToolbar
               disabled={!editorView}
               onCommand={(command) => {
-                if (editorView) runMarkdownCommand(editorView, command)
+                if (editorView) runMarkdownCommand(editorView, command, t)
               }}
             />
           )}
 
           <Button aria-haspopup="dialog" className="ml-auto" onClick={onOpenSave} size="sm">
-            Save…
+            {t('editor.openSave')}
           </Button>
         </div>
 

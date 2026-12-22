@@ -3,6 +3,7 @@
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog'
 import XIcon from '~icons/lucide/x'
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/libs/utils'
@@ -25,6 +26,7 @@ function SheetContent({
   showCloseButton?: boolean
   side?: 'bottom' | 'left' | 'right' | 'top'
 } & SheetPrimitive.Popup.Props) {
+  const { t } = useTranslation()
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -43,7 +45,7 @@ function SheetContent({
             data-slot="sheet-close"
             render={(
               <Button
-                aria-label="Close"
+                aria-label={t('common.close')}
                 className="absolute top-3 right-3"
                 size="icon-sm"
                 variant="muted"

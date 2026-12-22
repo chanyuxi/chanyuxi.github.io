@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 
@@ -9,9 +10,9 @@ interface EditorStatsProps {
   contentMd: string
 }
 
-const numberFormat = new Intl.NumberFormat('en')
-
 export function EditorStats({ className, contentMd }: EditorStatsProps) {
+  const { i18n, t } = useTranslation()
+  const locale = i18n.language
   const [snapshot, setSnapshot] = useState(contentMd)
   const stats = useMemo(() => getDocumentStats(snapshot), [snapshot])
 
@@ -21,18 +22,19 @@ export function EditorStats({ className, contentMd }: EditorStatsProps) {
     return () => window.clearTimeout(timer)
   }, [contentMd])
 
+  const numberFormat = new Intl.NumberFormat(locale)
   const metrics = [
-    { label: 'Words', value: numberFormat.format(stats.words) },
-    { label: 'Characters', value: numberFormat.format(stats.characters) },
-    { label: 'Images', value: numberFormat.format(stats.images) },
-    { label: 'Reading time', value: `${numberFormat.format(stats.readingMinutes)} min` },
+    { label: t('stats.words'), value: numberFormat.format(stats.words) },
+    { label: t('stats.characters'), value: numberFormat.format(stats.characters) },
+    { label: t('stats.images'), value: numberFormat.format(stats.images) },
+    { label: t('stats.readingTime'), value: t('stats.minutes', { value: numberFormat.format(stats.readingMinutes) }) },
   ]
 
   return (
-    <aside aria-label="Writing statistics" className={className}>
+    <aside aria-label={t('stats.label')} className={className}>
       <Card>
         <CardHeader>
-          <h2 className="text-base font-medium text-ink dark:text-stone-50">Writing stats</h2>
+          <h2 className="text-base font-medium text-ink dark:text-stone-50">{t('stats.title')}</h2>
         </CardHeader>
         <CardContent>
           <dl className="space-y-4">
@@ -44,7 +46,7 @@ export function EditorStats({ className, contentMd }: EditorStatsProps) {
             ))}
           </dl>
           <p className="mt-5 border-t border-hairline pt-4 text-xs leading-5 text-foreground/80">
-            Estimated from body text at 200 words per minute
+            {t('stats.hint')}
           </p>
         </CardContent>
       </Card>

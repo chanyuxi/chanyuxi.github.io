@@ -2,6 +2,7 @@ import type { ChatMessage } from '../type'
 
 import LoaderCircle from '~icons/lucide/loader-circle'
 import { memo } from 'react'
+import { useTranslation } from 'react-i18next'
 
 type ChatBubbleProps = {
   message: ChatMessage
@@ -11,6 +12,7 @@ type ChatBubbleProps = {
 // Memoized so a stream flush only re-renders the bubble whose message
 // object changed; completed messages keep a stable reference.
 export const ChatBubble = memo(function ChatBubble({ message, streaming }: ChatBubbleProps) {
+  const { t } = useTranslation()
   return (
     <div
       className={`flex animate-in duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
@@ -42,9 +44,9 @@ export const ChatBubble = memo(function ChatBubble({ message, streaming }: ChatB
               </p>
             )
           : (
-              <div aria-label="Waiting for a reply" className="flex h-6 items-center gap-2 text-muted-foreground" role="status">
+              <div aria-label={t('chat.waiting')} className="flex h-6 items-center gap-2 text-muted-foreground" role="status">
                 <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
-                <span className="text-sm leading-6">Thinking...</span>
+                <span className="text-sm leading-6">{t('chat.thinking')}</span>
               </div>
             )}
       </div>

@@ -1,5 +1,7 @@
 import type { useBlocker } from 'react-router'
 
+import { useTranslation } from 'react-i18next'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -16,6 +18,7 @@ interface LeaveWithoutSavingDialogProps {
 
 /** Confirmation shown when a navigation would discard unsaved edits. */
 export function LeaveWithoutSavingDialog({ blocker }: LeaveWithoutSavingDialogProps) {
+  const { t } = useTranslation()
   return (
     <Dialog
       onOpenChange={(open) => {
@@ -25,9 +28,9 @@ export function LeaveWithoutSavingDialog({ blocker }: LeaveWithoutSavingDialogPr
     >
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Leave without saving?</DialogTitle>
+          <DialogTitle>{t('editor.leave')}</DialogTitle>
           <DialogDescription>
-            You have unsaved changes. Leaving now will discard them.
+            {t('editor.leaveHint')}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -37,7 +40,7 @@ export function LeaveWithoutSavingDialog({ blocker }: LeaveWithoutSavingDialogPr
             }}
             variant="outline"
           >
-            Keep editing
+            {t('editor.keep')}
           </Button>
           <Button
             onClick={() => {
@@ -45,7 +48,7 @@ export function LeaveWithoutSavingDialog({ blocker }: LeaveWithoutSavingDialogPr
             }}
             variant="destructive"
           >
-            Discard and leave
+            {t('editor.discard')}
           </Button>
         </DialogFooter>
       </DialogContent>

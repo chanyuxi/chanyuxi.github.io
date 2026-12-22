@@ -1,17 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import RainBackground from '@/components/common/rain-background'
 
 import { CredentialsForm } from './components/credentials-form'
 import { type AuthMode } from './schema'
 
-const titles: Record<AuthMode, string> = {
-  'sign-in': 'Sign in',
-  'sign-up': 'Create account',
-}
-
 export default function AuthPage() {
+  const { t } = useTranslation()
   const [mode, setMode] = useState<AuthMode>('sign-in')
   const shouldReduceMotion = useReducedMotion()
 
@@ -33,7 +30,7 @@ export default function AuthPage() {
               }}
             >
               <h1 className="display-heading">
-                {titles[mode]}
+                {mode === 'sign-in' ? t('nav.login') : t('auth.create')}
               </h1>
             </motion.div>
           </AnimatePresence>

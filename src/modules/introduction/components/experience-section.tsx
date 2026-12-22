@@ -1,46 +1,15 @@
+import type { TFunction } from 'i18next'
+
+import { useTranslation } from 'react-i18next'
+
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
 
-const career = [
-  {
-    company: 'Shenzhen Ronghui Lianchuang Co., Ltd.',
-    contributions: [
-      'Participated in frontend development for projects such as Fiatx, Paylabs, and PayOK.',
-      'Developed shared tools for the team.',
-    ],
-    period: 'Jan 2026 — Present',
-    summary:
-      'Developed web applications and mobile apps, and maintained legacy codebases.',
-  },
-  {
-    company: 'Guangzhou Yanqu Information Technology Co., Ltd.',
-    contributions: [
-      'Built a responsive resume platform from the ground up, covering internationalization, accounts, payments, assessments, and more than 100 REST integrations.',
-      'Improved team delivery efficiency by about 30% with shared business components and technical documentation.',
-      'Reduced branch-specific local build time from five minutes to one with a custom Vite plugin.',
-      'Delivered cross-platform work including a JSON-driven H5 canvas, multi-window state coordination, and shared React Native components.',
-    ],
-    period: 'Mar 2023 — Nov 2025',
-    summary:
-      'Worked on web and mobile products, shared business components, build tooling, and frontend standards.',
-  },
-  {
-    company: 'Guangzhou Nantian Computer Systems Co., Ltd.',
-    contributions: [
-      'Completed more than 30 high-fidelity pages and roughly half of the frontend implementation.',
-      'Created reusable request, permission, table, batch-operation, and export capabilities.',
-      'Implemented document parsing, form generation, keyword highlighting, document anchors, and image lazy loading.',
-    ],
-    period: 'Oct 2022 — Feb 2023',
-    summary:
-      'Built contract-management pages, document workflows, and reusable CRUD features for an internal banking system.',
-  },
-]
-
 export function ExperienceSection() {
+  const { t } = useTranslation()
   return (
     <section
       className="scroll-mt-18 section-spacing"
@@ -50,26 +19,26 @@ export function ExperienceSection() {
         <div className="grid gap-8">
           <div>
             <p className="section-eyebrow">
-              Experience
+              {t('intro.experience')}
             </p>
             <h2 className="section-heading">
-              Where I worked
+              {t('intro.work')}
             </h2>
           </div>
 
           <div>
-            {career.map(item => (
+            {getCareer(t).map(item => (
               <Collapsible
-                key={item.company}
+                key={item.companyKey}
               >
                 <CollapsibleTrigger className="py-7">
-                  <div className="grid gap-3 sm:grid-cols-experience-meta sm:gap-8 md:grid-cols-[minmax(0,1fr)_11rem]">
-                    <p className="font-mono text-xs leading-7 text-muted-foreground md:order-2 md:text-right">
+                  <div className="grid gap-3 sm:grid-cols-experience-meta sm:gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+                    <p className="text-xs leading-7 whitespace-nowrap text-muted-foreground tabular-nums md:order-2 md:text-right">
                       {item.period}
                     </p>
                     <div className="md:order-1">
                       <h3 className="text-lg font-medium text-ink dark:text-stone-100">
-                        {item.company}
+                        {t(item.companyKey)}
                       </h3>
                       <p className="section-body mt-3 max-w-2xl">
                         {item.summary}
@@ -81,7 +50,7 @@ export function ExperienceSection() {
                 <CollapsibleContent>
                   <div className="pb-7 sm:ml-52 md:ml-0">
                     <p className="section-eyebrow">
-                      Key contributions
+                      {t('intro.contributions')}
                     </p>
                     <ul className="mt-4 max-w-2xl space-y-3">
                       {item.contributions.map(contribution => (
@@ -102,4 +71,39 @@ export function ExperienceSection() {
       </div>
     </section>
   )
+}
+
+function getCareer(t: TFunction) {
+  return [
+    {
+      companyKey: 'career.currentCompany',
+      contributions: [
+        t('career.fiat'),
+        t('career.tools'),
+      ],
+      period: t('career.currentPeriod'),
+      summary: t('career.currentRole'),
+    },
+    {
+      companyKey: 'career.resumeCompany',
+      contributions: [
+        t('career.resume'),
+        t('career.docs'),
+        t('career.plugin'),
+        t('career.crossPlatform'),
+      ],
+      period: t('career.resumePeriod'),
+      summary: t('career.resumeRole'),
+    },
+    {
+      companyKey: 'career.bankCompany',
+      contributions: [
+        t('career.pages'),
+        t('career.shared'),
+        t('career.documents'),
+      ],
+      period: t('career.bankPeriod'),
+      summary: t('career.bankRole'),
+    },
+  ] as const
 }

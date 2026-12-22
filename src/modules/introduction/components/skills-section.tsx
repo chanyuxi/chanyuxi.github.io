@@ -1,4 +1,7 @@
+import type { TFunction } from 'i18next'
+
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Badge } from '@/components/ui/badge'
 import {
@@ -28,78 +31,8 @@ interface SkillDetail {
   usageTime: number
 }
 
-const skills: Skill[] = [
-  {
-    details: [
-      'JavaScript',
-      'TypeScript',
-      'Node.js',
-      'CSS',
-      'Sass',
-      'Java',
-      'Kotlin',
-      'Rust',
-      'C',
-    ],
-    items: 'JavaScript · TypeScript · Node.js',
-    label: 'Languages',
-  },
-  {
-    details: [
-      {
-        completedProjects: '30+',
-        highlights: ['Familiar with the source code'],
-        name: 'Vue',
-        proficiency: 80,
-        usageTime: 4,
-      },
-      {
-        completedProjects: '30+',
-        highlights: [
-          'Familiar with the source code',
-          'Proficient in using hooks',
-        ],
-        name: 'React',
-        proficiency: 90,
-        usageTime: 4,
-      },
-      {
-        completedProjects: '5+',
-        highlights: ['With expo'],
-        name: 'React Native',
-        proficiency: 70,
-        usageTime: 1,
-      },
-      'Uniapp',
-      'Electron',
-    ],
-    items: 'Vue · React · React Native · Uniapp',
-    label: 'Frameworks',
-  },
-  {
-    details: ['Vuex', 'Pinia', 'Redux', 'Axios', 'Zod', 'Zustand'],
-    items: 'Vuex · Pinia · Redux · Axios',
-    label: 'State & data',
-  },
-  {
-    details: ['Vite', 'Webpack', 'Rollup', 'Esbuild', 'ESLint'],
-    items: 'Vite · Webpack · Rollup · Esbuild · ESLint',
-    label: 'Tooling',
-  },
-  {
-    details: [
-      'Tailwind CSS',
-      'Ant Design',
-      'Element UI',
-      'GitFlow',
-      'Responsive UI',
-    ],
-    items: 'Tailwind CSS · Ant Design · Element UI · GitFlow',
-    label: 'UI & delivery',
-  },
-]
-
 export function SkillsSection() {
+  const { t } = useTranslation()
   const isTwoColumn = useMinBreakpoint('md')
 
   const [actives, setActives] = useState<number[]>([])
@@ -118,18 +51,18 @@ export function SkillsSection() {
         <div className="grid gap-8">
           <div>
             <p className="section-eyebrow">
-              Skills
+              {t('skills.title')}
             </p>
             <h2 className="section-heading">
-              What I use
+              {t('skills.heading')}
             </h2>
           </div>
 
           <div className="grid gap-x-10 md:grid-cols-2">
-            {skills.map((group, index) => (
+            {getSkills(t).map((group, index) => (
               <Collapsible
                 className="py-5"
-                key={group.label}
+                key={group.items}
                 onOpenChange={() => handleOpenChange(index)}
                 open={actives.includes(index)}
               >
@@ -160,11 +93,85 @@ export function SkillsSection() {
   )
 }
 
+function getSkills(t: TFunction): Skill[] {
+  return [
+    {
+      details: [
+        'JavaScript',
+        'TypeScript',
+        'Node.js',
+        'CSS',
+        'Sass',
+        'Java',
+        'Kotlin',
+        'Rust',
+        'C',
+      ],
+      items: 'JavaScript · TypeScript · Node.js',
+      label: t('skills.languages'),
+    },
+    {
+      details: [
+        {
+          completedProjects: '30+',
+          highlights: [t('skills.source')],
+          name: 'Vue',
+          proficiency: 80,
+          usageTime: 4,
+        },
+        {
+          completedProjects: '30+',
+          highlights: [
+            t('skills.source'),
+            t('skills.hooks'),
+          ],
+          name: 'React',
+          proficiency: 90,
+          usageTime: 4,
+        },
+        {
+          completedProjects: '5+',
+          highlights: [t('skills.expo')],
+          name: 'React Native',
+          proficiency: 70,
+          usageTime: 1,
+        },
+        'Uniapp',
+        'Electron',
+      ],
+      items: 'Vue · React · React Native · Uniapp',
+      label: t('skills.frameworks'),
+    },
+    {
+      details: ['Vuex', 'Pinia', 'Redux', 'Axios', 'Zod', 'Zustand'],
+      items: 'Vuex · Pinia · Redux · Axios',
+      label: t('skills.data'),
+    },
+    {
+      details: ['Vite', 'Webpack', 'Rollup', 'Esbuild', 'ESLint'],
+      items: 'Vite · Webpack · Rollup · Esbuild · ESLint',
+      label: t('skills.tooling'),
+    },
+    {
+      details: [
+        'Tailwind CSS',
+        'Ant Design',
+        'Element UI',
+        'GitFlow',
+        t('skills.responsive'),
+      ],
+      items: 'Tailwind CSS · Ant Design · Element UI · GitFlow',
+      label: t('skills.delivery'),
+    },
+  ]
+}
+
 function SkillBadge({
   skillDetail,
 }: {
   skillDetail: Skill['details'][number]
 }) {
+  const { t } = useTranslation()
   const name = typeof skillDetail === 'string' ? skillDetail : skillDetail.name
   const badge = (
     <Badge variant="skill">
@@ -188,28 +195,28 @@ function SkillBadge({
 
         <dl className="grid grid-cols-2 gap-3 border-y border-foreground/15 py-3">
           <div>
-            <dt>Experience</dt>
-            <dd className="mt-1 italic">{`${skillDetail.usageTime} years`}</dd>
+            <dt>{t('skills.experience')}</dt>
+            <dd className="mt-1 italic">{t('skills.years', { count: skillDetail.usageTime })}</dd>
           </div>
           <div>
-            <dt>Projects</dt>
+            <dt>{t('skills.projects')}</dt>
             <dd className="mt-1 italic">{skillDetail.completedProjects}</dd>
           </div>
         </dl>
 
         <Progress
-          aria-label={`${name} proficiency`}
+          aria-label={t('skills.level', { name })}
           className="gap-x-3 gap-y-2 **:data-[slot=progress-indicator]:bg-foreground **:data-[slot=progress-track]:bg-foreground/20"
           value={skillDetail.proficiency}
         >
-          <span>Proficiency</span>
+          <span>{t('skills.proficiency')}</span>
           <span className="ml-auto italic">
             {`${skillDetail.proficiency}%`}
           </span>
         </Progress>
 
         <div>
-          <p>Highlights</p>
+          <p>{t('skills.highlights')}</p>
           <ul className="mt-2 space-y-1.5">
             {skillDetail.highlights.map(highlight => (
               <li className="flex gap-2 leading-5 italic" key={highlight}>

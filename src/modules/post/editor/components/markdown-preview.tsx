@@ -2,7 +2,9 @@ import type { CompiledMarkdownNode } from '@shared/markdown/compile'
 
 import { compileMarkdown } from '@shared/markdown/compile'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
+import { ErrorMessage } from '@/components/common/error-message'
 import { Alert } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
 
@@ -14,6 +16,7 @@ interface MarkdownPreviewProps {
 }
 
 export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
+  const { t } = useTranslation()
   const [compiledSource, setCompiledSource] = useState<null | string>(null)
   const [content, setContent] = useState<CompiledMarkdownNode[]>([])
   const [error, setError] = useState<null | string>(null)
@@ -52,7 +55,7 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
           setError(
             reason instanceof Error
               ? reason.message
-              : 'Unable to render the preview',
+              : 'previewFailed',
           )
         })
         .finally(() => {
@@ -68,13 +71,13 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
 
   if (isEmpty) {
     return (
-      <p className="text-sm text-foreground/80">Write something to preview your post.</p>
+      <p className="text-sm text-foreground/80">{t('editor.emptyPreview')}</p>
     )
   }
 
   if (error) {
     return (
-      <Alert>{error}</Alert>
+      <Alert><ErrorMessage message={error} /></Alert>
     )
   }
 
