@@ -1,4 +1,4 @@
-import type { QrCodeDialogProps } from '.'
+import type { ReactNode } from 'react'
 
 import LoaderCircle from '~icons/lucide/loader-circle'
 import { lazy, Suspense } from 'react'
@@ -12,9 +12,14 @@ import {
 
 const QrCode = lazy(() => import('@/components/common/qr-code'))
 
-export default function QrCodeDialogContent({ label, value }: QrCodeDialogProps) {
+export interface QrCodeDialogProps {
+  label: ReactNode
+  value: string
+}
+
+export function QrCodeDialog({ label, value }: QrCodeDialogProps) {
   return (
-    <Dialog defaultOpen>
+    <Dialog>
       <DialogTrigger
         render={(
           <Button

@@ -183,15 +183,8 @@
       "quote": "Quote"
     },
     "home": {
-      "about": "I'm Yongzheng, a frontend engineer based in Shenzhen. I mostly work with React, TypeScript, and CSS, building interfaces and fussing over the little details. Some days, that means persuading a button to move two pixels.",
-      "chat": "AI chat",
-      "chatIntro": "Bring a question, a rough idea, or a stubborn bit of code. Small talk is optional.",
-      "illustration": "Profile illustration",
       "likes": "Like this site. Current count: {{value}}",
-      "loading": "loading",
-      "role": "Frontend engineer · Shenzhen",
-      "startChat": "Open AI chat",
-      "story": "I'm originally from Zhanjiang, Guangdong. This is where I share the things I build and a few poems along the way. It's a personal site, so expect the occasional detour and a permanently unfinished to-do list."
+      "loading": "loading"
     },
     "intro": {
       "name": "Yongzheng Chen",

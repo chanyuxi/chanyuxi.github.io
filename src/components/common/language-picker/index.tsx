@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { supportedLanguages } from '@/libs/i18n'
 
 const triggers = {
-  footer: { className: 'text-xs', variant: 'quiet' },
+  footer: { className: 'h-auto rounded-sm! text-xs', variant: 'quiet' },
   header: { size: 'icon-sm', variant: 'ghost' },
   menu: { size: 'menu', variant: 'menu-item' },
 } as const
@@ -32,7 +32,7 @@ export default function LanguagePicker({ placement }: { placement: keyof typeof 
       }}
       title={label}
     >
-      <Globe aria-hidden="true" className="size-4" />
+      {placement === 'menu' && <Globe aria-hidden="true" className="size-4" />}
       {placement !== 'header' && language}
     </Button>
   )
