@@ -1,6 +1,7 @@
 const fonts = {
   body: { family: 'Qyn Flavor Grotesk CHS', id: 776 },
   lyrics: { family: 'Zhuque Fangsong (technical preview)', id: 7 },
+  title: { family: 'KingHwaOldSong', id: 309 },
 }
 
 export default function ZeoSevenFont({ name }: { name: keyof typeof fonts }) {

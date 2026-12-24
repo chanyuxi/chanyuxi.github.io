@@ -36,7 +36,8 @@
   --font-zh-fallback: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
   --font-zh: var(--zeoseven-body), var(--font-zh-fallback);
   --font-sans: 'Google Sans', Arial, var(--font-zh), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Marcellus', Georgia, 'Times New Roman', var(--font-zh), serif;
+  --font-title: 'Marcellus', var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
+  --font-serif: 'Marcellus', var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, var(--font-zh), monospace;
   --font-lyrics: 'Google Sans', var(--zeoseven-lyrics), var(--font-zh-fallback), serif;
   --font-mashanzheng: 'Ma Shan Zheng', var(--font-sans);

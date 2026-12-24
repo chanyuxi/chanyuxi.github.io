@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
 
 import Heart from '~icons/lucide/heart'
-import LoaderCircle from '~icons/lucide/loader-circle'
 import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -22,7 +21,11 @@ interface FlyingHeartsProps {
   onComplete: (id: number) => void
 }
 
-export function SiteLikeButton() {
+interface SiteLikeButtonProps {
+  likes: number
+}
+
+export function SiteLikeButton({ likes }: SiteLikeButtonProps) {
   const { i18n, t } = useTranslation()
   const locale = i18n.language
   const {
@@ -34,7 +37,16 @@ export function SiteLikeButton() {
   } = useSiteLikes()
   const [hearts, setHearts] = useState<FlyingHeart[]>([])
   const nextHeartIdRef = useRef(0)
-  const formattedCount = (count ?? 0).toLocaleString(locale)
+  const baselineCountRef = useRef<null | number>(null)
+
+  if (baselineCountRef.current === null && count !== null) {
+    baselineCountRef.current = count
+  }
+
+  const addedLikes = count === null || baselineCountRef.current === null
+    ? 0
+    : Math.max(0, count - baselineCountRef.current)
+  const formattedCount = (likes + addedLikes).toLocaleString(locale)
 
   const handleClick = () => {
     nextHeartIdRef.current += 1
@@ -58,7 +70,7 @@ export function SiteLikeButton() {
   return (
     <Button
       aria-busy={isLoading || isSubmitting}
-      aria-label={t('home.likes', { value: isLoading ? t('home.loading') : formattedCount })}
+      aria-label={t('home.likes', { value: formattedCount })}
       aria-pressed={hasLikedToday}
       className="relative text-muted-foreground hover:text-foreground"
       onClick={handleClick}
@@ -76,14 +88,7 @@ export function SiteLikeButton() {
         aria-live="polite"
         className="inline-flex min-w-4 justify-end text-right tabular-nums"
       >
-        {isLoading
-          ? (
-              <LoaderCircle
-                aria-hidden="true"
-                className="size-3.5 animate-spin motion-reduce:animate-none"
-              />
-            )
-          : <span className="translate-y-px sm:translate-y-0">{formattedCount}</span>}
+        <span className="translate-y-px sm:translate-y-0">{formattedCount}</span>
       </span>
       <FlyingHearts hearts={hearts} onComplete={removeHeart} />
     </Button>

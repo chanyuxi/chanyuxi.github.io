@@ -22,6 +22,9 @@ export default function Footer() {
             </p>
             <LanguagePicker placement="footer" />
             <span lang="en">{`Version ${APP_VERSION}`}</span>
+            <span>Thank you, Leslie, for all the songs you left us</span>
+            <span>We are still listening</span>
+            <span>ICP 备案号: 粤B1-123456789; 粤公网安备 4403012345678910 号</span>
           </div>
         </div>
       </div>

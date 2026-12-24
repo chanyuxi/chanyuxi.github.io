@@ -12,6 +12,7 @@ export default function App() {
   return (
     <>
       <ZeoSevenFont name="body" />
+      <ZeoSevenFont name="title" />
       <ThemeProvider>
         <AuthProvider>
           <TooltipProvider>

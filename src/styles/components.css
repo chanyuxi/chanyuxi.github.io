@@ -11,7 +11,7 @@
     @apply mt-3 text-3xl font-normal tracking-section;
 
     &:lang(zh) {
-      @apply font-serif leading-tight;
+      @apply font-title leading-tight;
     }
   }
 
@@ -24,7 +24,7 @@
   }
 
   .display-heading {
-    @apply font-serif text-4xl font-light tracking-display sm:text-5xl;
+    @apply font-title text-4xl font-light tracking-display sm:text-5xl;
 
     &:lang(zh) {
       @apply leading-tight tracking-section;
