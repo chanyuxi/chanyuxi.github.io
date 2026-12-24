@@ -1,6 +1,10 @@
 allowBuilds:
   core-js: false
   esbuild: true
+  koffi: false
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@chanyuxi/*'
+overrides:
+  # Use the platform binaries shipped on npm instead of a GitHub postinstall download.
+  vite-plugin-font-split>cn-font-split: 8.0.0

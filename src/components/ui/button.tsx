@@ -38,7 +38,7 @@ const buttonVariants = cva(
         'muted': 'text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-white/10',
         'nav': 'h-auto px-0 text-muted-foreground hover:text-ink dark:hover:text-stone-50',
         'outline': 'border-input bg-transparent text-ink hover:bg-muted aria-expanded:bg-muted aria-expanded:text-foreground dark:text-stone-100',
-        'quiet': 'h-auto p-0 font-normal text-muted-foreground hover:text-ink dark:hover:text-stone-100',
+        'quiet': 'border-0 p-0 font-normal transition-colors hover:text-ink dark:hover:text-stone-100',
         'secondary': 'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
       },
     },

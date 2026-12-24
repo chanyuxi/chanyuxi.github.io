@@ -1,7 +1,8 @@
-import ArrowDown from '~icons/lucide/arrow-down'
+import ArrowUpRight from '~icons/lucide/arrow-up-right'
 import Mail from '~icons/lucide/mail'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 
 import { buttonVariants } from '@/components/ui/button'
 
@@ -22,33 +23,27 @@ export function HeroSection() {
     >
       <div className="base-container grid gap-10 lg:grid-cols-hero lg:items-center lg:gap-16">
         <div>
-          <p className="section-eyebrow mb-5">
-            {t('intro.about')}
-          </p>
-          <h1 className="text-5xl font-normal tracking-display-hero sm:text-6xl">
-            Yongzheng Chen
+          <h1 className="font-serif text-3xl font-normal tracking-section sm:text-6xl">
+            {t('intro.name')}
           </h1>
-          <p className="section-body mt-6 max-w-2xl text-lg leading-8">
+          <p className="section-body mt-6 max-w-2xl text-lg">
             {t('intro.bio')}
           </p>
-          <p className="section-body mt-3 max-w-2xl">
+          <p className="section-body mt-3 max-w-2xl text-lg">
             {t('intro.focus')}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <Link className={buttonVariants({ size: 'lg' })} to="/product">
+              {t('product.browseWork')}
+              <ArrowUpRight data-icon="inline-end" />
+            </Link>
             <a
-              className={buttonVariants({ size: 'lg' })}
+              className={buttonVariants({ size: 'lg', variant: 'outline' })}
               href="mailto:2438149743@qq.com"
             >
               <Mail data-icon="inline-start" />
               {t('intro.email')}
-            </a>
-            <a
-              className={buttonVariants({ size: 'lg', variant: 'outline' })}
-              href="#experience"
-            >
-              {t('intro.experience')}
-              <ArrowDown data-icon="inline-end" />
             </a>
           </div>
         </div>
@@ -62,7 +57,7 @@ export function HeroSection() {
             src={avatar}
             width={518}
           />
-          <div className="mt-5 grid gap-4 pb-5 text-sm sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
             <div>
               <p className="text-muted-soft">{t('intro.education')}</p>
               <p className="mt-1 text-ink dark:text-stone-200">

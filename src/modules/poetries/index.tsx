@@ -1,4 +1,4 @@
-import './index.css'
+import './assets/fonts/MaShanZheng.generated.css'
 
 import { Outlet } from 'react-router'
 

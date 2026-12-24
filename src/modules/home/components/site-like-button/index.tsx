@@ -60,20 +60,21 @@ export function SiteLikeButton() {
       aria-busy={isLoading || isSubmitting}
       aria-label={t('home.likes', { value: isLoading ? t('home.loading') : formattedCount })}
       aria-pressed={hasLikedToday}
-      className="relative"
+      className="relative text-muted-foreground hover:text-foreground"
       onClick={handleClick}
+      size="sm"
       type="button"
-      variant="outline"
+      variant="secondary"
     >
       <Heart
         className={hasLikedToday
-          ? 'fill-destructive text-destructive transition-colors duration-300'
+          ? 'fill-current transition-colors duration-300'
           : 'fill-transparent transition-colors duration-300'}
         data-icon="inline-start"
       />
       <span
         aria-live="polite"
-        className="inline-flex min-w-4 justify-end text-right text-sm text-muted-foreground tabular-nums dark:text-stone-400"
+        className="inline-flex min-w-4 justify-end text-right tabular-nums"
       >
         {isLoading
           ? (
@@ -105,7 +106,7 @@ function FlyingHearts({ hearts, onComplete }: FlyingHeartsProps) {
 
         return (
           <span
-            className="absolute inline-flex text-destructive motion-safe:animate-[flying-heart_var(--flying-heart-duration)_ease-out_forwards] motion-reduce:animate-[flying-heart-reduced_300ms_ease-out_forwards]"
+            className="absolute inline-flex text-foreground motion-safe:animate-[flying-heart_var(--flying-heart-duration)_ease-out_forwards] motion-reduce:animate-[flying-heart-reduced_300ms_ease-out_forwards]"
             key={heart.id}
             onAnimationEnd={() => onComplete(heart.id)}
             style={style}

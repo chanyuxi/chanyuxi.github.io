@@ -47,7 +47,7 @@ export default function PoetryCatalog() {
                     whileHover={shouldReduceMotion ? undefined : { x: 6 }}
                   >
                     <Link
-                      className="font-mashanzheng group block border-b border-hairline py-5 sm:py-6"
+                      className="group block border-b border-hairline py-5 font-mashanzheng sm:py-6"
                       to={post.routePath}
                     >
                       <div className="flex items-start justify-between gap-5">

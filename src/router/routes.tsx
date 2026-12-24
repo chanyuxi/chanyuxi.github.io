@@ -77,7 +77,8 @@ export const routes = [
             Component: RequireAuth,
           },
           {
-            element: <Navigate replace to="/under-development" />,
+            handle: routeMetadata.productIndex,
+            lazy: lazyRoute(() => import('@/modules/product')),
             path: 'product',
           },
           {

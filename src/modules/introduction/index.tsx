@@ -6,8 +6,8 @@ export default function Introduction() {
   return (
     <div>
       <HeroSection />
-      <SkillsSection />
       <ExperienceSection />
+      <SkillsSection />
     </div>
   )
 }

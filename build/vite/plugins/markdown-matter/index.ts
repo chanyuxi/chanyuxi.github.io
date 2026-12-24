@@ -5,7 +5,7 @@ import { basename } from 'node:path'
 
 import matter from 'gray-matter'
 
-import { compileMarkdown } from '../../../shared/markdown/compile.js'
+import { compileMarkdown } from '../../../../shared/markdown/compile.js'
 
 import { normalizeMarkdownData } from './normalize-data'
 

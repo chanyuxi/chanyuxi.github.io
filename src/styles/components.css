@@ -36,10 +36,11 @@
   }
 
   .quiet-link {
-    @apply cursor-pointer text-sm text-muted-foreground transition-colors hover:text-ink;
+    @apply inline-flex min-h-10 cursor-pointer items-center rounded-full text-sm transition-colors hover:text-ink;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 
     @variant dark {
-      @apply text-stone-400 hover:text-stone-100;
+      @apply hover:text-stone-100;
     }
   }
 

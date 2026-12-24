@@ -33,10 +33,13 @@
 }
 
 @theme {
-  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
-  --font-sans: 'Google Sans', var(--font-zh), ui-sans-serif, system-ui, sans-serif;
+  --font-zh-fallback: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
+  --font-zh: var(--zeoseven-body), var(--font-zh-fallback);
+  --font-sans: 'Google Sans', Arial, var(--font-zh), ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Marcellus', Georgia, 'Times New Roman', var(--font-zh), serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, var(--font-zh), monospace;
+  --font-lyrics: 'Google Sans', var(--zeoseven-lyrics), var(--font-zh-fallback), serif;
+  --font-mashanzheng: 'Ma Shan Zheng', var(--font-sans);
 
   --tracking-display: -0.04em;
   --tracking-display-hero: -0.045em;
@@ -46,7 +49,7 @@
   --tracking-eyebrow: 0.2em;
   --tracking-poetry: 0.42em;
 
-  --grid-template-columns-hero: 1fr 1fr;
+  --grid-template-columns-hero: 14fr 11fr;
   --grid-template-columns-section: 0.55fr 1.45fr;
   --grid-template-columns-experience-meta: 11rem 1fr;
   --transition-property-collapsible: height, opacity;

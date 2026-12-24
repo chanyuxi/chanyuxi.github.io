@@ -1,9 +1,9 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, type ReactNode, Suspense, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 
 export interface QrCodeDialogProps {
-  label: string
+  label: ReactNode
   value: string
 }
 

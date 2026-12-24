@@ -11,6 +11,7 @@ export const routeMetadata = {
   poetries: { page: 'poetries' },
   postEditor: { page: 'postEditor' },
   posts: { hideFooter: true, page: 'posts' },
+  productIndex: { page: 'productIndex' },
   profile: { hideFooter: true, page: 'profile' },
   profileSetup: { page: 'profileSetup' },
   underDevelopment: { page: 'underDevelopment' },

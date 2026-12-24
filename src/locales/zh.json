@@ -75,23 +75,23 @@
     },
     "career": {
       "bankCompany": "广州南天电脑系统有限公司",
-      "bankPeriod": "2022年10月 — 2023年2月",
+      "internship": "实习",
       "bankRole": "为银行内部系统开发合同管理页面，负责文档处理流程和通用的增删改查功能。",
       "crossPlatform": "用 JSON 描述 H5 画布，实现多个窗口间的状态同步，并为 React Native 编写通用组件。",
       "currentCompany": "深圳融汇联创有限公司",
-      "currentPeriod": "2026年1月 — 至今",
-      "currentRole": "开发网页和移动应用，也负责维护已有的项目。",
-      "docs": "将常用的业务功能整理成组件，配上使用文档，团队的交付效率提高了约 30%。",
+      "currentStatus": "在职",
+      "currentRole": "从零搭建交易、支付和数字钱包的前端，既做用户操作的页面，也做运营团队使用的工具。",
+      "docs": "整理并记录团队共用的业务组件与前端实践。",
       "documents": "让系统能解析文档、自动生成表单，支持关键词高亮、锚点跳转和图片按需加载。",
-      "fiat": "参与 Fiatx、Paylabs、PayOK 等项目的前端开发。",
-      "pages": "按设计稿还原了 30 多个页面，承担了约一半的前端开发工作。",
-      "plugin": "为 Vite 写了一个插件，把特定分支的本地构建时间从 5 分钟缩短到 1 分钟。",
-      "resume": "从头搭建了一个能在电脑和手机上使用的简历平台，支持多语言、账号管理、支付和测评，接入了 100 多个 REST 接口。",
+      "fiat": "围绕过期报价设计商户端流程，并在兑换和提现提交前再次校验报价有效期。",
+      "p2mi": "用 React Native 为四种交易类型实现订单更新流程，暂存提前到达的事件，供确认页面读取。",
+      "paylabs": "为 11 类支付配置任务开发排期与审核流程，并防止过期响应覆盖当前选择。",
+      "pages": "为银行内部系统开发合同管理页面、文档流程和通用数据操作。",
+      "plugin": "为 Vite 编写用于特定分支本地构建的插件。",
+      "resume": "搭建多语言简历平台，接入 100 多个 REST 接口。",
       "resumeCompany": "广州研趣信息科技有限公司",
-      "resumePeriod": "2023年3月 — 2025年11月",
       "resumeRole": "参与网页与移动应用的开发，负责搭建通用组件、改进构建工具，也参与制定团队的前端规范。",
-      "shared": "把网络请求、权限管理、表格、批量操作和数据导出整理成可复用的模块。",
-      "tools": "为团队编写可在多个项目中复用的工具。"
+      "shared": "把网络请求、权限管理、表格、批量操作和数据导出整理成可复用的模块。"
     },
     "chat": {
       "conversation": "对话记录",
@@ -140,6 +140,7 @@
       "changelog": "Follow the latest releases and changes to the CHANYUXI personal site.",
       "home": "我是 Yongzheng，来自湛江，在深圳写前端。这里有我的开发笔记、日常随笔，还有几首诗。",
       "introduction": "我是 Yongzheng Chen。这里记着我一路做过的项目、用过的工具，以及写代码时的一点讲究。",
+      "productIndex": "精选作品，展示兑换报价、移动端订单更新和支付运营流程中的前端工作。",
       "myPosts": "继续写未完的草稿，或是重读、修改已发表的文章。",
       "notFound": "没有找到这一页。你可以回到首页，换一条路走走。",
       "poetries": "山河、秀色、君生、人间。沿着四个题目，读我写下的诗词。",
@@ -195,17 +196,14 @@
       "write": "写作"
     },
     "footer": {
-      "blog": "博客",
-      "changelog": "Changelog",
-      "contact": "联系我",
-      "copyright": "© {{year}} CHANYUXI · 保留所有权利",
-      "creation": "文字",
-      "explore": "站内漫游",
-      "lab": "小实验",
-      "paused": "Postsop（已暂停）",
+      "about": "关于我",
+      "changelog": "更新日志",
+      "code": "代码与更新",
+      "contact": "联系方式",
+      "explore": "站内导航",
       "poetry": "诗词",
       "project": "本站源码",
-      "version": "版本 {{version}}",
+      "projects": "项目",
       "wechat": "微信"
     },
     "format": {
@@ -236,18 +234,17 @@
       "story": "写诗也有这样的光景。换了一个字，整句的风声就不同了。这里收着我做过的小项目、随手记下的见闻，还有几首诗。你若恰好路过，不妨坐一会儿。"
     },
     "intro": {
-      "about": "关于我",
-      "bio": "我在深圳任职前端开发工程师，开发 Web 和移动应用已有三年多。写得最多的是 TypeScript，常用的框架是 Vue 和 React。",
+      "name": "陈先生",
+      "bio": "我是一名全栈工程师，曾在广州深圳两地工作。我具备扎实的技术基础和学习能力，目前拥有四年开发经验，工作中注重高质量的代码规范和功能设计、公共包的封装与维护，擅长问题调试和性能优化，有良好的团队协作意识。",
       "contributions": "主要工作",
       "degree": "计算机科学与技术 · 2023 届",
-      "education": "学位",
+      "education": "专业",
       "email": "写信给我",
       "experience": "工作经历",
-      "focus": "我喜欢读起来顺畅的代码。几处相似的界面，可以整理成一个组件。一件事做得多了，就值得为它写个小工具。",
-      "portrait": "Yongzheng Chen 的照片",
+      "focus": "我精通于构建各种管理系统，在移动应用和小程序开发方面也有丰富的经验。我的工作涉及租赁、支付、链上货币以及人员管理等多个行业或方面。如有需要请随时联系我。",
+      "portrait": "偶像的照片...",
       "school": "广东药科大学",
-      "university": "毕业院校",
-      "work": "我的前端之路"
+      "university": "毕业院校"
     },
     "nav": {
       "account": "打开账号菜单",
@@ -319,23 +316,35 @@
       "zoom": "调整头像大小"
     },
     "skills": {
-      "data": "状态与数据",
-      "delivery": "界面开发与交付",
-      "experience": "使用年限",
-      "expo": "用 Expo 开发移动应用",
-      "frameworks": "框架",
-      "heading": "常用的技术与工具",
-      "highlights": "擅长的方向",
-      "hooks": "熟练使用 Hooks",
-      "languages": "编程语言",
-      "level": "{{name}} 熟练度",
-      "proficiency": "熟练度",
-      "projects": "参与项目数",
-      "responsive": "响应式布局",
-      "source": "读过框架源码，熟悉其实现",
+      "crossPlatform": "移动与跨端",
+      "data": "数据处理",
       "title": "专业技能",
-      "tooling": "开发工具",
+      "validation": "数据校验",
+      "web": "Web 开发",
       "years_other": "{{count}} 年"
+    },
+    "product": {
+      "browseWork": "浏览精选作品",
+      "indexHeading": "精选作品",
+      "professionalWork": "工作项目",
+      "projects": {
+        "fiatx": {
+          "name": "FiatX",
+          "question": "用户现在还能使用这份报价吗？",
+          "summary": "用户看过汇率、核对金额后才按下确认，报价可能已经失效。我搭建了商户端与运营端，并处理商户端如何应对这段时间差。",
+          "type": "数字资产交易"
+        },
+        "p2mi": {
+          "name": "P2MI",
+          "summary": "转账更新可能先于确认页面到达手机。我实现了 React Native 订单更新流程，让晚开始监听的页面也能拿到对应订单的事件。",
+          "type": "移动钱包与汇款"
+        },
+        "paylabs": {
+          "name": "Paylabs",
+          "summary": "运营团队需要按计划调整代收、代付与佣金配置。我为 11 类定时变更任务搭建了前端配置与审核流程。",
+          "type": "支付运营"
+        }
+      }
     },
     "stats": {
       "characters": "字符数",
@@ -368,6 +377,7 @@
       "posts": "文章 | CHANYUXI",
       "profile": "个人资料 | CHANYUXI",
       "profileSetup": "完善个人资料 | CHANYUXI",
+      "productIndex": "精选作品 | CHANYUXI",
       "underDevelopment": "敬请期待 | CHANYUXI"
     }
   }

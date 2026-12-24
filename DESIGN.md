@@ -53,10 +53,13 @@ Do not use these gradients as button fills, text colors, or status colors.
 ### Roles
 
 - Display headlines: use the local Marcellus family through the `font-serif` role, falling back to `Georgia` or `Times New Roman`.
-- General UI and body: use the local Google Sans family through the `font-sans` role; keep body weight at `400` or `500` for readability.
+- General UI and body use local Google Sans for English and LXGW WenKai for Chinese through `font-sans`. Keep body weight at `400` or `500` for readability.
+- Chinese display headings also use [LXGW WenKai](https://fonts.zeoseven.com/items/292/). The home page uses [KingHwaOldSong](https://fonts.zeoseven.com/items/309/) for Chinese lyrics through `font-lyrics`.
 - Monospace content: use the system monospace stack through the `font-mono` role.
 - Poetry: retain `font-mashanzheng` for poetry titles and long-form poetry content.
 - Captions and labels: small sans/utility text, medium weight, uppercase only when it improves hierarchy.
+
+To preview another ZeoSeven font, run `pnpm dev` and edit the `body` or `lyrics` entry in `src/components/common/zeoseven-font/index.tsx`. Use the numeric ID and exact family name from the font's main CSS embed. Save to preview the change. The poetry subset is generated separately from the poems and category titles.
 
 ### Scale
 

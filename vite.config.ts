@@ -1,64 +1,26 @@
-import { readFileSync } from 'node:fs'
-
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { cn as cnCompiler } from 'cn/vite'
-import Icons from 'unplugin-icons/vite'
 import { defineConfig } from 'vite'
 
-import { poetryCharacterSetPlugin } from './build/plugins/character-set-extractor/poetry'
-import { markdownMatterPlugin } from './build/plugins/markdown-matter'
-
-const { version } = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
-) as { version: string }
-
-const aliases = {
-  '@': '/src',
-  '@shared': '/shared',
-}
-
-const manualChunks = {
-  'data-vendor': ['@tanstack/react-query', 'axios', 'zod'],
-  'react-vendor': ['react', 'react-dom', 'react-router'],
-  'ui-vendor': ['class-variance-authority', 'cn/engine'],
-}
+import { createBuildOptions } from './build/vite/build'
+import { createPlugins } from './build/vite/plugins'
+import { version } from './package.json'
 
 export default defineConfig(({ mode }) => {
   const isDevelopment = mode === 'development'
 
   return {
-    build: {
-      minify: !isDevelopment,
-      rollupOptions: {
-        output: {
-          manualChunks,
-        },
-      },
-      sourcemap: isDevelopment,
-    },
+    build: createBuildOptions(isDevelopment),
     define: {
       __APP_VERSION__: JSON.stringify(version),
     },
     esbuild: {
       drop: isDevelopment ? [] : ['console'],
     },
-    plugins: [
-      poetryCharacterSetPlugin,
-      cnCompiler({
-        content: ['src/**/*.{ts,tsx}'],
-        out: 'src/libs/cn-tables.ts',
-      }),
-      markdownMatterPlugin(),
-      Icons({
-        compiler: 'jsx',
-        jsx: 'react',
-      }),
-      react(),
-      tailwindcss(),
-    ],
+    plugins: createPlugins(),
     resolve: {
-      alias: aliases,
+      alias: {
+        '@': '/src',
+        '@shared': '/shared',
+      },
     },
     server: {
       port: 3987,

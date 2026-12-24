@@ -1,92 +1,22 @@
-import ArrowRight from '~icons/lucide/arrow-right'
-import Github from '~icons/simple-icons/github'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { useState } from 'react'
 
-import { Button } from '@/components/ui/button'
-import { NEXT_STAGE } from '@/constants/app'
-import { EXTERNAL_LINKS } from '@/constants/external-links'
-
-import { HeroImageCard } from './components/hero-image-card'
+import { Lyrics } from './components/lyrics'
+import { RecordButton } from './components/record-button'
 import { SiteLikeButton } from './components/site-like-button'
-import { heroImages } from './constants'
+import { currentIndex, lyrics } from './constants'
 
 export default function Home() {
-  const { t } = useTranslation()
+  const [playing, setPlaying] = useState(true)
+
   return (
-    <section className="relative overflow-hidden section-spacing">
-      <div className="relative base-container flex flex-col gap-12 xl:flex-row xl:items-center xl:justify-between xl:gap-20">
-        <div className="flex flex-1 flex-col gap-8 xl:order-2">
-          <div className="relative mx-auto size-48">
-            {heroImages.map(image => (
-              <div className="absolute inset-4 size-40" key={image.id}>
-                <HeroImageCard
-                  animate={image.animate}
-                  src={image.src}
-                  srcSet={image.srcSet}
-                />
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <h1 className="text-center text-4xl font-normal tracking-display select-none xl:text-5xl">
-              {`Forever `}
-              <span className="text-2xl font-medium text-muted-foreground xl:text-3xl dark:text-stone-400">
-                Leslie
-              </span>
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 xl:justify-center">
-            <SiteLikeButton />
-            <Button
-              render={(
-                <a
-                  href={EXTERNAL_LINKS.social.github}
-                  rel="noreferrer"
-                  target="_blank"
-                />
-              )}
-            >
-              <Github className="size-4" data-icon="inline-start" />
-              <span>Github</span>
-            </Button>
-          </div>
+    <section className="py-6 md:py-16">
+      <div className="base-container grid grid-cols-1 items-center gap-y-4 md:min-h-100 md:grid-cols-[1.1fr_0.9fr]">
+        <div className="flex min-w-0 flex-col items-center gap-4 md:order-2 md:gap-5">
+          <RecordButton onToggle={() => setPlaying(value => !value)} playing={playing} />
+          <SiteLikeButton />
         </div>
-
-        <div className="section-body space-y-6 xl:order-1 xl:w-1/2 xl:text-lg xl:leading-8">
-          <p className="section-eyebrow">
-            {t('home.role')}
-          </p>
-          <p className="animate-in duration-500 fade-in motion-reduce:animate-none">
-            {t('home.about')}
-          </p>
-          <p className="animate-in duration-500 fade-in motion-reduce:animate-none">
-            {t('home.story')}
-          </p>
-        </div>
+        <Lyrics currentIndex={currentIndex} lyrics={lyrics} />
       </div>
-
-      {NEXT_STAGE && (
-        <section
-          aria-label={t('home.chat')}
-          className="base-container mt-12 sm:mt-16 lg:mt-20"
-        >
-          <div className="section-body max-w-2xl space-y-4 sm:text-lg sm:leading-8">
-            <p>
-              {t('home.chatIntro')}
-            </p>
-            <Link
-              className="group inline-flex min-h-10 items-center gap-2 font-medium text-ink underline-offset-4 transition-colors duration-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring dark:text-stone-100"
-              to="/ai"
-            >
-              {t('home.startChat')}
-              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </section>
-      )}
     </section>
   )
 }

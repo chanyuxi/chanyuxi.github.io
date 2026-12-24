@@ -16,13 +16,52 @@
   @apply h-px bg-hairline;
 }
 
-@keyframes hero-card-enter {
-  from {
-    transform: translateX(0) rotate(0);
+@utility bg-record {
+  /* Both reflections peak on the same diameter, at 90 and 270 degrees. */
+  --record-light-angle: 42deg;
+
+  background-image:
+    radial-gradient(
+      closest-side, transparent 61%, #0003 64%, #ffffff1a 65%,
+      transparent 68% 94%, #ffffff0a 96%, #0002 99%, transparent
+    ),
+    conic-gradient(
+      from var(--record-light-angle),
+      transparent 63deg, #ffffff12 75deg, #ffffff40 87deg, #ffffff5c 90deg,
+      #ffffff38 94deg, transparent 103deg, #0003 112deg, transparent 130deg,
+      transparent 232deg, #0004 249deg, transparent 257deg, #ffffff4a 267deg,
+      #ffffff68 270deg, #ffffff48 274deg, #ffffff0d 287deg, transparent 301deg
+    ),
+    linear-gradient(32deg, #ffffff08 7%, #fff2 20%, transparent 41%, #ffffff18 57%, #0002 87%),
+    radial-gradient(100% 93% at 85% 18%, #0004, transparent 70%),
+    linear-gradient(152deg, #fff4, transparent 29%, #ffffff04 55%, #fff2);
+
+  &::before,
+  &::after {
+    @apply absolute rounded-full;
+    content: '';
   }
 
-  to {
-    transform: translateX(var(--hero-card-translate-x)) rotate(var(--hero-card-rotate));
+  /* Keep the two rim reflections stationary as the cover turns. */
+  &::before {
+    inset: 0;
+    background: repeating-conic-gradient(
+      from calc(var(--record-light-angle) - 90deg),
+      white, #fff7 42deg, #0002 82deg, #fff2 117deg, #fff9 149deg, white 180deg
+    );
+    mask-image: radial-gradient(
+      closest-side, transparent 63.8%, #0004 64.2%, transparent 65.4% 96.6%,
+      #0003 97.5% 98.4%, black 99.6%
+    );
+  }
+
+  &::after {
+    inset: 1.1%;
+    background: conic-gradient(
+      from var(--record-light-angle),
+      transparent 76deg, #ffffff70 90deg, transparent 111deg 236deg, #ffffff8c 270deg, transparent 288deg
+    );
+    mask-image: radial-gradient(closest-side, transparent 95%, black 98.5%, transparent 99.6%);
   }
 }
 

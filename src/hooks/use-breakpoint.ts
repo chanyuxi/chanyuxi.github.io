@@ -25,16 +25,7 @@ export function useMaxBreakpoint(breakpoint: Breakpoint): boolean {
   return useMediaQuery(`(width < ${BREAKPOINTS[breakpoint]})`)
 }
 
-/** Matches widths at or above the breakpoint. */
-export function useMinBreakpoint(breakpoint: Breakpoint): boolean {
-  return useMediaQuery(`(min-width: ${BREAKPOINTS[breakpoint]})`)
-}
-
-function getServerSnapshot() {
-  return false
-}
-
-function useMediaQuery(query: string): boolean {
+export function useMediaQuery(query: string): boolean {
   const subscribe = useCallback((onChange: () => void) => {
     const mediaQuery = window.matchMedia(query)
 
@@ -48,4 +39,13 @@ function useMediaQuery(query: string): boolean {
   )
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
+
+/** Matches widths at or above the breakpoint. */
+export function useMinBreakpoint(breakpoint: Breakpoint): boolean {
+  return useMediaQuery(`(min-width: ${BREAKPOINTS[breakpoint]})`)
+}
+
+function getServerSnapshot() {
+  return false
 }

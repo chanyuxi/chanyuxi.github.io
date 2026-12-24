@@ -54,23 +54,23 @@
     },
     "career": {
       "bankCompany": "Guangzhou Nantian Computer Systems Co., Ltd.",
-      "bankPeriod": "Oct 2022 — Feb 2023",
+      "internship": "Internship",
       "bankRole": "Built contract-management pages, document workflows, and reusable CRUD features for an internal banking system.",
       "crossPlatform": "Delivered cross-platform work including a JSON-driven H5 canvas, multi-window state coordination, and shared React Native components.",
       "currentCompany": "Shenzhen Ronghui Lianchuang Co., Ltd.",
-      "currentPeriod": "Jan 2026 — Present",
-      "currentRole": "Developed web applications and mobile apps, and maintained legacy codebases.",
-      "docs": "Improved team delivery efficiency by about 30% with shared business components and technical documentation.",
+      "currentRole": "I build frontends for trading, payments, and mobile wallets from the ground up. My work spans customer-facing flows and operations tools.",
+      "currentStatus": "Current",
+      "docs": "Documented shared business components and frontend practices for the team.",
       "documents": "Implemented document parsing, form generation, keyword highlighting, document anchors, and image lazy loading.",
-      "fiat": "Participated in frontend development for projects such as Fiatx, Paylabs, and PayOK.",
-      "pages": "Completed more than 30 high-fidelity pages and roughly half of the frontend implementation.",
-      "plugin": "Reduced branch-specific local build time from five minutes to one with a custom Vite plugin.",
-      "resume": "Built a responsive resume platform from the ground up, covering internationalization, accounts, payments, assessments, and more than 100 REST integrations.",
+      "fiat": "Designed merchant frontend flows around expiring quotes, including a final validity check before conversion and withdrawal.",
+      "p2mi": "Built a React Native order update flow for four transaction types, buffering early events until confirmation screens could read them.",
+      "paylabs": "Built scheduling and review flows for 11 payment configuration task types, with guards against stale responses.",
+      "pages": "Built contract-management pages, document workflows, and shared data operations for an internal banking system.",
+      "plugin": "Wrote a custom Vite plugin for branch-specific local builds.",
+      "resume": "Built a multilingual resume platform and integrated 100+ REST endpoints.",
       "resumeCompany": "Guangzhou Yanqu Information Technology Co., Ltd.",
-      "resumePeriod": "Mar 2023 — Nov 2025",
       "resumeRole": "Worked on web and mobile products, shared business components, build tooling, and frontend standards.",
-      "shared": "Created reusable request, permission, table, batch-operation, and export capabilities.",
-      "tools": "Developed shared tools for the team."
+      "shared": "Created reusable request, permission, table, batch-operation, and export capabilities."
     },
     "chat": {
       "conversation": "Conversation",
@@ -100,6 +100,7 @@
       "changelog": "Follow the latest releases and changes to the CHANYUXI personal site.",
       "home": "Hello, my name is Chanyuxi. Nice to meet you.",
       "introduction": "Meet Yongzheng Chen and explore his frontend experience, skills, and work.",
+      "productIndex": "Explore frontend work on exchange quotes, mobile order updates, and payment operations workflows.",
       "myPosts": "Manage your drafts and published posts on CHANYUXI.",
       "notFound": "The requested CHANYUXI page could not be found.",
       "poetries": "Read original Chinese poetry collected by theme on CHANYUXI.",
@@ -155,18 +156,15 @@
       "write": "Write"
     },
     "footer": {
-      "blog": "Blog",
+      "about": "About me",
       "changelog": "Changelog",
-      "contact": "FIND ME",
-      "copyright": "Copyright {{year}} CHANYUXI. All rights reserved.",
-      "creation": "CREATION",
-      "explore": "EXPLORE MORE",
-      "lab": "LABORATORY",
-      "paused": "Postsop (paused)",
-      "poetry": "Poetries",
-      "project": "About this project",
-      "version": "Version {{version}}",
-      "wechat": "Wechat"
+      "code": "Code & updates",
+      "contact": "Contact",
+      "explore": "Explore",
+      "poetry": "Poetry",
+      "project": "Site source",
+      "projects": "Projects",
+      "wechat": "WeChat"
     },
     "format": {
       "altText": "alt text",
@@ -196,18 +194,17 @@
       "story": "I'm originally from Zhanjiang, Guangdong. This is where I share the things I build and a few poems along the way. It's a personal site, so expect the occasional detour and a permanently unfinished to-do list."
     },
     "intro": {
-      "about": "About",
-      "bio": "Frontend engineer with 3+ years of experience building web and mobile products with JavaScript, TypeScript, Vue, and React.",
+      "name": "Yongzheng Chen",
+      "bio": "I'm Yongzheng, a frontend engineer based in Shenzhen. I build web and mobile products, from resume builders to payment platforms and digital wallets.",
       "contributions": "Key contributions",
       "degree": "B.Sc. Computer Science, 2023",
       "education": "Education",
       "email": "Email me",
       "experience": "Experience",
-      "focus": "I focus on clear code, reusable components, practical tooling, and steady delivery.",
+      "focus": "At Ronghui, I choose the frontend stack, design the architecture, and build core flows. One question keeps coming up in my work. When can we tell someone their transfer went through?",
       "portrait": "Portrait of Yongzheng Chen",
       "school": "Guangdong Pharmaceutical University",
-      "university": "University",
-      "work": "Where I worked"
+      "university": "University"
     },
     "nav": {
       "account": "Open account menu",
@@ -219,7 +216,7 @@
       "logout": "Sign out",
       "menu": "Toggle navigation",
       "post": "Post",
-      "product": "product",
+      "product": "Work",
       "profile": "Profile",
       "settings": "Settings",
       "switchLanguage": "Choose language"
@@ -281,24 +278,36 @@
       "zoom": "Zoom level"
     },
     "skills": {
-      "data": "State & data",
-      "delivery": "UI & delivery",
-      "experience": "Experience",
-      "expo": "With expo",
-      "frameworks": "Frameworks",
-      "heading": "What I use",
-      "highlights": "Highlights",
-      "hooks": "Proficient in using hooks",
-      "languages": "Languages",
-      "level": "{{name}} proficiency",
-      "proficiency": "Proficiency",
-      "projects": "Projects",
-      "responsive": "Responsive UI",
-      "source": "Familiar with the source code",
+      "crossPlatform": "Mobile & cross-platform",
+      "data": "Data handling",
       "title": "Skills",
-      "tooling": "Tooling",
+      "validation": "Data validation",
+      "web": "Web development",
       "years_one": "{{count}} year",
       "years_other": "{{count}} years"
+    },
+    "product": {
+      "browseWork": "Browse selected work",
+      "indexHeading": "Selected Work",
+      "professionalWork": "Professional Work",
+      "projects": {
+        "fiatx": {
+          "name": "FiatX",
+          "question": "Can the customer still use this quote?",
+          "summary": "A customer can review an exchange rate, check the amount, and press confirm after the quote has expired. I built the merchant and operations frontends and worked on how the merchant app handles that gap.",
+          "type": "Digital asset exchange"
+        },
+        "p2mi": {
+          "name": "P2MI",
+          "summary": "A transfer update can reach the phone before the confirmation screen opens. I built the React Native flow that connects an incoming update to the right order, even when the screen starts listening late.",
+          "type": "Mobile wallet and remittances"
+        },
+        "paylabs": {
+          "name": "Paylabs",
+          "summary": "Operations teams schedule changes to collection, payout, and commission settings. I built the configuration and review flows for 11 kinds of scheduled changes.",
+          "type": "Payment operations"
+        }
+      }
     },
     "stats": {
       "characters": "Characters",
@@ -331,6 +340,7 @@
       "posts": "Posts | CHANYUXI",
       "profile": "Profile | CHANYUXI",
       "profileSetup": "Profile Setup | CHANYUXI",
+      "productIndex": "Selected Work | CHANYUXI",
       "underDevelopment": "Under Development | CHANYUXI"
     }
   }

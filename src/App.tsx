@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 
+import ZeoSevenFont from '@/components/common/zeoseven-font'
 import { AuthProvider } from '@/contexts/auth'
 import { ThemeProvider } from '@/contexts/theme'
 import RouterRender from '@/router'
@@ -10,6 +11,7 @@ import { TooltipProvider } from './components/ui/tooltip'
 export default function App() {
   return (
     <>
+      <ZeoSevenFont name="body" />
       <ThemeProvider>
         <AuthProvider>
           <TooltipProvider>

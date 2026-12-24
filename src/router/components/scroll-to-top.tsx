@@ -6,7 +6,20 @@ export function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      return
+      let anchor = hash.slice(1)
+
+      try {
+        anchor = decodeURIComponent(anchor)
+      }
+      catch {
+        // A malformed fragment can still be a literal element ID.
+      }
+
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(anchor)?.scrollIntoView({ behavior: 'auto', block: 'start' })
+      })
+
+      return () => window.cancelAnimationFrame(frame)
     }
 
     window.scrollTo({ behavior: 'auto', left: 0, top: 0 })
