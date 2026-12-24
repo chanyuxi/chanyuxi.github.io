@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.11.1 - 2026-12-24
+## 0.11.2 - 2026-12-24
 
 ### Added
 
-- New UI trial version.
+- Redesign the homepage.
 - Switch between English and Chinese. Poetry stays in Chinese.
 
 ## 0.10.1 - 2026-12-04
