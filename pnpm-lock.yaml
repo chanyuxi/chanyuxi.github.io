@@ -165,6 +165,9 @@ settings:
 overrides:
   vite-plugin-font-split>cn-font-split: 8.0.0
 
+patchedDependencies:
+  cn-font-split@8.0.0: 152e85a862e8e32c74f01f7b87bd459b2d864d48d21be2373d3e808f731ba21a
+
 importers:
 
   .:
@@ -12411,7 +12414,7 @@ snapshots:
 
   clsx@2.1.1: {}
 
-  cn-font-split@8.0.0:
+  cn-font-split@8.0.0(patch_hash=152e85a862e8e32c74f01f7b87bd459b2d864d48d21be2373d3e808f731ba21a):
     dependencies:
       '@bufbuild/protobuf': 2.17.0
       buffer: 6.0.3
@@ -15910,7 +15913,7 @@ snapshots:
 
   vite-plugin-font-split@1.0.2:
     dependencies:
-      cn-font-split: 8.0.0
+      cn-font-split: 8.0.0(patch_hash=152e85a862e8e32c74f01f7b87bd459b2d864d48d21be2373d3e808f731ba21a)
       fontverter: 2.0.0
       picocolors: 1.1.1
       subset-font: 2.9.0
