@@ -4,6 +4,7 @@
 
 ### Added
 
+- New UI trial version.
 - Switch between English and Chinese. Poetry stays in Chinese.
 
 ## 0.10.1 - 2026-12-04
