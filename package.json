@@ -1,7 +1,7 @@
 {
   "name": "introduction",
   "type": "module",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "private": true,
   "packageManager": "pnpm@12.6.0",
   "description": "Chanyuxi blog website",

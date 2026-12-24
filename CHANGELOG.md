@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.11.2 - 2026-12-24
+## 0.11.3 - 2026-12-25
 
 ### Added
 
+- Added playlist module.
 - Redesign the homepage.
 - Switch between English and Chinese. Poetry stays in Chinese.
 
