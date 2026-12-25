@@ -1,4 +1,5 @@
 import { Hero } from './components/hero'
+import { Monologue } from './components/monologue'
 import { Playlist } from './components/playlist'
 import { songs } from './config'
 import { useHome } from './hooks/use-home'
@@ -25,12 +26,16 @@ export default function Home() {
         playing={playing}
         shouldReduceMotion={shouldReduceMotion}
       />
-      <Playlist
-        activeIndex={activeSongIndex}
-        onSelect={handleSelectSong}
-        playing={playing}
-        songs={songs}
-      />
+
+      <div className="flex flex-col gap-20 pt-2 pb-20 min-[769px]:gap-32 lg:pb-28">
+        <Playlist
+          activeIndex={activeSongIndex}
+          onSelect={handleSelectSong}
+          playing={playing}
+          songs={songs}
+        />
+        <Monologue />
+      </div>
     </>
   )
 }
