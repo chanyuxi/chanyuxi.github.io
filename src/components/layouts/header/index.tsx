@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import LanguagePicker from '@/components/common/language-picker'
 import ThemeToggle from '@/components/common/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/contexts/auth'
@@ -34,6 +35,9 @@ export default function Header() {
 
           <div className="ml-auto flex items-center gap-2">
             <Menu items={items} />
+            <div className="hidden lg:flex">
+              <LanguagePicker placement="header" />
+            </div>
             <ThemeToggle />
             <AccountControl />
           </div>

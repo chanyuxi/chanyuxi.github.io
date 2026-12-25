@@ -6,7 +6,7 @@ import { supportedLanguages } from '@/libs/i18n'
 
 const triggers = {
   footer: { className: 'h-auto rounded-sm! text-xs underline', variant: 'quiet' },
-  header: { size: 'icon-sm', variant: 'ghost' },
+  header: { shape: 'full', size: 'icon', variant: 'ghost' },
   menu: { size: 'menu', variant: 'menu-item' },
 } as const
 

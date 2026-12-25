@@ -9,7 +9,7 @@ import { cn } from '@/libs/utils'
 
 import { formatPostDate } from '../utils'
 
-const rowClass = 'grid gap-y-2 py-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
+const rowClass = 'grid -mx-3 gap-y-2 px-3 py-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
 
 export function PostArchive({
   posts,
@@ -68,12 +68,15 @@ function PostArchiveItem({
     <Link
       aria-describedby={showStatus ? statusId : undefined}
       aria-labelledby={titleId}
-      className={cn(rowClass, 'group min-w-0 wrap-anywhere focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted-foreground')}
+      className={cn(
+        rowClass,
+        'group min-w-0 rounded-sm wrap-anywhere transition-colors duration-300 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted-foreground motion-reduce:transition-none',
+      )}
       to={isPublished ? `/post/${post.slug}` : `/post/editor/${post.id}`}
     >
       <div className="min-w-0 lg:col-start-1 lg:row-start-1">
         <h2
-          className="font-serif text-2xl leading-tight tracking-section text-ink underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-3xl dark:text-stone-50"
+          className="font-serif text-2xl leading-tight tracking-section text-ink sm:text-3xl dark:text-stone-50"
           id={titleId}
         >
           {post.title}

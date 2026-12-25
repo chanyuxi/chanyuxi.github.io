@@ -26,7 +26,7 @@ export function ActivitySection() {
           ))}
         </Tabs.List>
         {activityTabs.map(tab => (
-          <Tabs.Panel className="focus-visible:outline-2 focus-visible:outline-muted-foreground" key={tab.id} value={tab.id}>
+          <Tabs.Panel className="mt-4 focus-visible:outline-2 focus-visible:outline-muted-foreground" key={tab.id} value={tab.id}>
             {tab.id === 'posts'
               ? <MyPostArchive showWriteAction truncateDescriptions />
               : (

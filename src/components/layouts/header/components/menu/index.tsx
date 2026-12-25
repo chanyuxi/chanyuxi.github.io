@@ -3,7 +3,6 @@ import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import LanguagePicker from '@/components/common/language-picker'
 import { Button } from '@/components/ui/button'
 
 interface MenuProps {
@@ -30,7 +29,6 @@ export default function Menu({ items }: MenuProps) {
               {item.name}
             </Button>
           ))}
-          <LanguagePicker placement="header" />
         </div>
 
         {mobileMenuRequested
@@ -43,10 +41,11 @@ export default function Menu({ items }: MenuProps) {
                     aria-label={t('nav.loading')}
                     className="lg:hidden"
                     disabled
+                    shape="full"
                     size="icon"
-                    variant="outline"
+                    variant="ghost"
                   >
-                    <MenuIcon aria-hidden="true" className="size-4.5" />
+                    <MenuIcon aria-hidden="true" className="size-4" />
                   </Button>
                 )}
               >
@@ -59,10 +58,11 @@ export default function Menu({ items }: MenuProps) {
                 aria-label={t('nav.menu')}
                 className="lg:hidden"
                 onClick={() => setMobileMenuRequested(true)}
+                shape="full"
                 size="icon"
-                variant="outline"
+                variant="ghost"
               >
-                <MenuIcon aria-hidden="true" className="size-4.5" />
+                <MenuIcon aria-hidden="true" className="size-4" />
               </Button>
             )}
       </div>

@@ -17,6 +17,7 @@ const buttonVariants = cva(
         compact: 'rounded-sm bg-clip-border',
         default: 'rounded-sm bg-clip-padding',
         full: 'rounded-full bg-clip-padding',
+        none: 'rounded-none bg-clip-padding',
       },
       size: {
         'default': 'h-10 gap-2 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4',
@@ -28,6 +29,7 @@ const buttonVariants = cva(
         'menu': 'h-11 w-full justify-start gap-2.5 px-4',
         'menu-sm': 'h-9 w-full justify-start gap-2.5 px-2.5',
         'sm': 'h-8 gap-1.5 px-3 text-xs [&_svg:not([class*="size-"])]:size-3.5',
+        'tile': 'h-14 w-full flex-col gap-1 px-2 text-xs',
         'xs': 'h-7 gap-1 px-2.5 text-xs [&_svg:not([class*="size-"])]:size-3',
       },
       variant: {

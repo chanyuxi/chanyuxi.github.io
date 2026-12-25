@@ -13,15 +13,16 @@ function PopoverContent({
   align = 'center',
   alignOffset = 0,
   className,
+  positionMethod = 'absolute',
   side = 'bottom',
   sideOffset = 4,
   variant = 'default',
   ...props
 }: {
-  variant?: 'compact' | 'default' | 'glass'
+  variant?: 'compact' | 'default' | 'glass' | 'profile'
 } & Pick<
   PopoverPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset'
+    'align' | 'alignOffset' | 'positionMethod' | 'side' | 'sideOffset'
 >
 & PopoverPrimitive.Popup.Props) {
   return (
@@ -30,6 +31,7 @@ function PopoverContent({
         align={align}
         alignOffset={alignOffset}
         className="isolate z-50"
+        positionMethod={positionMethod}
         side={side}
         sideOffset={sideOffset}
       >
@@ -39,6 +41,8 @@ function PopoverContent({
             variant === 'compact' && 'w-40 gap-0.5 rounded-md p-1.5',
             variant === 'glass'
             && 'gap-0 bg-card/70 p-0 backdrop-blur-xl',
+            variant === 'profile'
+            && 'w-80 max-w-[calc(100vw-2.5rem)] gap-0 rounded-none bg-popover p-0 shadow-xl ring-0 shadow-black/15 dark:shadow-black/50',
             className,
           )}
           data-slot="popover-content"

@@ -34,12 +34,13 @@ export default function MobileMenu({ items }: MobileMenuProps) {
           <Button
             aria-label={t('nav.menu')}
             className="lg:hidden"
+            shape="full"
             size="icon"
-            variant="outline"
+            variant="ghost"
           />
         )}
       >
-        <MenuIcon aria-hidden="true" className="size-4.5" />
+        <MenuIcon aria-hidden="true" className="size-4" />
       </SheetTrigger>
 
       <SheetContent className="w-72">
