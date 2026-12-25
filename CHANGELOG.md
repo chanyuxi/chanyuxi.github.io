@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.0 - 2026-12-26
+
+### Added
+
+- Homepage monologue: quotes, quick links, and a little room to think.
+- Site stats on the homepage: published posts, users, and visits. Every visit counts.
+
+### Changed
+
+- Header controls, the account popover, and archive hover states got a cleaner look.
+
 ## 0.11.4 - 2026-12-25
 
 ### Added
