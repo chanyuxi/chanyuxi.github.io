@@ -114,7 +114,7 @@ export function PostDetailsPopover({
 
         {(status === 'published' && slug) || !isNew
           ? (
-              <div className="flex flex-wrap justify-end gap-2 border-t border-hairline pt-3">
+              <div className="flex flex-wrap justify-end gap-2 pt-3">
                 {status === 'published' && slug
                   ? (
                       <Link

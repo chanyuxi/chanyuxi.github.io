@@ -21,7 +21,7 @@ import {
   AVATAR_EXPORT_QUALITY,
   AVATAR_MAX_SCALE,
   AVATAR_MIN_SCALE,
-} from '../constants'
+} from '../config'
 import { bioFormSchema, type BioFormValues } from '../schema'
 
 import { AvatarField } from './avatar-field'

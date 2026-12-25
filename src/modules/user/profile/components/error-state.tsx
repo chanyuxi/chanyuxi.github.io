@@ -10,7 +10,7 @@ interface ErrorStateProps {
 export function ErrorState({ isFetching, onRetry }: ErrorStateProps) {
   const { t } = useTranslation()
   return (
-    <div className="border-t border-hairline pt-6">
+    <div className="pt-6">
       <h1 className="font-serif text-3xl leading-tight tracking-section text-ink sm:text-4xl dark:text-stone-50">
         {t('profile.loadError')}
       </h1>

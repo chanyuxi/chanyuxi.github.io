@@ -18,6 +18,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={theme === 'light' ? t('common.dark') : t('common.light')}
       className={className}
       onClick={toggleTheme}
+      shape="full"
       size="icon"
       variant="outline"
     >

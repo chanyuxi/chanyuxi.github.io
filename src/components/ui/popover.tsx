@@ -35,8 +35,8 @@ function PopoverContent({
       >
         <PopoverPrimitive.Popup
           className={cn(
-            'z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-sm bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale] duration-200 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none',
-            variant === 'compact' && 'w-40 gap-0.5 rounded-xl p-1.5',
+            'z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-md bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden transition-[opacity,scale] duration-200 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none',
+            variant === 'compact' && 'w-40 gap-0.5 rounded-md p-1.5',
             variant === 'glass'
             && 'gap-0 bg-card/70 p-0 backdrop-blur-xl',
             className,

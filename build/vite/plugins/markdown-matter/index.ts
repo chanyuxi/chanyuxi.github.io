@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 
 import { compileMarkdown } from '../../../../shared/markdown/compile.js'
 
-import { normalizeMarkdownData } from './normalize-data'
+import { normalizeMarkdownData } from './normalize-data.ts'
 
 export function markdownMatterPlugin(): Plugin {
   return {

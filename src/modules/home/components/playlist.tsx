@@ -1,4 +1,4 @@
-import type { Song } from '../constants'
+import type { Song } from '../config'
 
 import Pause from '~icons/lucide/pause'
 import Play from '~icons/lucide/play'
@@ -27,7 +27,7 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
       <div className="base-container">
         <h2
           aria-label="# 愿你决定"
-          className="flex items-baseline gap-3 font-title text-3xl leading-none font-normal tracking-section text-ink sm:text-4xl dark:text-[#f3e9da]"
+          className="flex items-baseline gap-3 font-serif text-3xl leading-none font-normal tracking-section text-ink sm:text-4xl dark:text-cream"
           id="playlist-heading"
         >
           <span aria-hidden="true">#</span>
@@ -42,10 +42,10 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
               <button
                 aria-pressed={isActive}
                 className={cn(
-                  'group relative flex h-20 w-full cursor-pointer items-stretch overflow-hidden rounded-none border-0 bg-[rgba(255,255,255,0.45)] p-0 text-left shadow-[0_2px_10px_rgba(12,10,9,0.06),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-[18px] backdrop-saturate-140 transition-[background-color] duration-300 outline-none select-none md:h-23.75 dark:bg-[rgba(255,241,224,0.05)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.07)]',
+                  'group relative flex h-20 w-full cursor-pointer items-stretch overflow-hidden rounded-none border-0 bg-white/45 p-0 text-left shadow-playlist-card backdrop-blur-[18px] backdrop-saturate-140 transition-[background-color] duration-300 outline-none select-none md:h-23.75 dark:bg-warm-white/5',
                   isActive
-                    ? 'bg-[rgba(255,255,255,0.65)] dark:bg-[rgba(255,241,224,0.10)]'
-                    : 'hover:bg-[rgba(255,255,255,0.58)] focus-visible:bg-[rgba(255,255,255,0.58)] dark:hover:bg-[rgba(255,241,224,0.09)] dark:focus-visible:bg-[rgba(255,241,224,0.09)]',
+                    ? 'bg-white/65 dark:bg-warm-white/10'
+                    : 'hover:bg-white/58 focus-visible:bg-white/58 dark:hover:bg-warm-white/10 dark:focus-visible:bg-warm-white/10',
                 )}
                 key={song.id}
                 onClick={() => onSelect(index)}
@@ -77,15 +77,15 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
                 <span className="flex min-w-0 flex-1 flex-col justify-center py-2 pr-10 pl-5.5 text-left">
                   <span
                     className={cn(
-                      'truncate font-title text-[17px] leading-tight transition-colors duration-300 md:text-xl',
+                      'truncate font-serif text-[17px] leading-tight transition-colors duration-300 md:text-xl',
                       isActive
-                        ? 'text-ink dark:text-[#f6ecdd]'
-                        : 'text-[#4b443d] group-hover:text-ink group-focus-visible:text-ink dark:text-[#c8beb0] dark:group-hover:text-[#f6ecdd] dark:group-focus-visible:text-[#f6ecdd]',
+                        ? 'text-ink dark:text-cream'
+                        : 'text-playlist-title group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
                     )}
                   >
                     {song.title}
                   </span>
-                  <span className="mt-1.5 truncate text-[13px] leading-5 text-[#777169] dark:text-[#9d9285]">
+                  <span className="mt-1.5 truncate text-[13px] leading-5 text-playlist-snippet">
                     {song.snippet}
                   </span>
                 </span>
@@ -101,8 +101,8 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
                           'w-0.75 rounded-none motion-safe:animate-[equalizer-bar_900ms_ease-in-out_infinite]',
                           bar.height,
                           playing
-                            ? 'bg-[#b08642] dark:bg-[#c9a25e]'
-                            : 'bg-muted-soft dark:bg-[#6f6860]',
+                            ? 'bg-playlist-accent'
+                            : 'bg-playlist-accent-muted',
                         )}
                         key={bar.id}
                         style={{

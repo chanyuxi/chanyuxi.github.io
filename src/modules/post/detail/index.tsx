@@ -9,7 +9,7 @@ import { ApiError } from '@/api'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/contexts/auth'
-import { useMeQuery } from '@/services/auth/queries'
+import { useMe } from '@/services/auth/queries'
 import { usePostQuery } from '@/services/posts/queries'
 
 import { PostContent } from '../components/post-content'
@@ -23,8 +23,7 @@ export default function PostDetail() {
   const { slug = '' } = useParams<{ slug: string }>()
   const postQuery = usePostQuery(slug)
   const { status, user } = useAuth()
-  // TODO: 建议封装位 useMe 并提供 isOwner、isAdmin
-  const me = useMeQuery({ enabled: status === 'authenticated' })
+  const me = useMe()
   const post = postQuery.data
 
   // Synchronize document information
@@ -39,9 +38,7 @@ export default function PostDetail() {
 
   const { isError, isPending } = postQuery
   const canEdit = post && !isError && status === 'authenticated'
-    && (user?.id === post.author.id
-      || me.data?.profile.role === 'admin'
-      || me.data?.profile.role === 'owner')
+    && (user?.id === post.author.id || me.isAdmin || me.isOwner)
   let content: ReactNode
 
   if (isPending) {
@@ -52,7 +49,7 @@ export default function PostDetail() {
       && postQuery.error.code === PostErrorCode.NotFound
 
     content = (
-      <div className="border-t border-hairline pt-6">
+      <div className="pt-6">
         <h1 className="font-serif text-3xl leading-tight tracking-section text-ink sm:text-4xl dark:text-stone-50">
           {isMissing ? t('posts.notFound') : t('posts.loadFailed')}
         </h1>
@@ -74,7 +71,7 @@ export default function PostDetail() {
 
     content = (
       <>
-        <header className="border-b border-hairline pb-6 wrap-anywhere sm:pb-8">
+        <header className="pb-6 wrap-anywhere sm:pb-8">
           <h1 className="font-serif text-3xl leading-tight tracking-section text-balance text-ink sm:text-5xl dark:text-stone-50">
             {post.title}
           </h1>
@@ -126,7 +123,7 @@ function PostDetailLoading() {
     <>
       <p className="sr-only" role="status">{t('posts.postLoading')}</p>
       <div aria-hidden="true">
-        <div className="border-b border-hairline pb-6 sm:pb-8">
+        <div className="pb-6 sm:pb-8">
           <Skeleton className="h-9 w-3/4 sm:h-12" />
           <Skeleton className="mt-4 h-4 w-full" />
           <Skeleton className="mt-2 h-4 w-3/4" />

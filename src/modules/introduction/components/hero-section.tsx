@@ -33,6 +33,17 @@ export function HeroSection() {
             {t('intro.focus')}
           </p>
 
+          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <div className="flex items-baseline gap-2">
+              <dt className="text-muted-soft">{t('intro.education')}</dt>
+              <dd className="text-ink dark:text-stone-200">{t('intro.degree')}</dd>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <dt className="text-muted-soft">{t('intro.university')}</dt>
+              <dd className="text-ink dark:text-stone-200">{t('intro.school')}</dd>
+            </div>
+          </dl>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className={buttonVariants({ size: 'lg' })} to="/product">
               {t('product.browseWork')}
@@ -51,26 +62,12 @@ export function HeroSection() {
         <div>
           <img
             alt={t('intro.portrait')}
-            className="aspect-4/3 w-full rounded-2xl object-cover object-top"
+            className="aspect-square w-full rounded-full object-cover"
             decoding="async"
             height={518}
             src={avatar}
             width={518}
           />
-          <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
-            <div>
-              <p className="text-muted-soft">{t('intro.education')}</p>
-              <p className="mt-1 text-ink dark:text-stone-200">
-                {t('intro.degree')}
-              </p>
-            </div>
-            <div>
-              <p className="text-muted-soft">{t('intro.university')}</p>
-              <p className="mt-1 text-ink dark:text-stone-200">
-                {t('intro.school')}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </motion.section>

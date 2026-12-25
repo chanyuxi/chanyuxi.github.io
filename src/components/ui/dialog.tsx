@@ -30,9 +30,9 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Popup
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-1/2 gap-0 overflow-hidden rounded-2xl bg-popover text-sm text-popover-foreground ring-1 ring-foreground/10 transition-[opacity,scale] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:max-w-md',
+          'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-1/2 gap-0 overflow-hidden rounded-md bg-popover text-sm text-popover-foreground ring-1 ring-foreground/10 transition-[opacity,scale] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:max-w-md',
           variant === 'image'
-          && 'w-auto gap-0 rounded bg-white p-3 shadow-lg ring-0 dark:shadow-none',
+          && 'w-auto gap-0 rounded-md bg-white p-3 shadow-lg ring-0 dark:shadow-none',
           className,
         )}
         data-slot="dialog-content"
@@ -87,7 +87,7 @@ function DialogFooter({
   return (
     <div
       className={cn(
-        'mt-6 flex flex-col-reverse gap-2 border-t bg-muted/40 px-6 py-4 **:data-[slot=button]:w-full sm:flex-row sm:justify-end sm:**:data-[slot=button]:w-auto sm:**:data-[slot=button]:min-w-28',
+        'mt-6 flex flex-col-reverse gap-2 bg-muted/40 px-6 py-4 **:data-[slot=button]:w-full sm:flex-row sm:justify-end sm:**:data-[slot=button]:w-auto sm:**:data-[slot=button]:min-w-28',
         className,
       )}
       data-slot="dialog-footer"

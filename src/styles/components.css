@@ -11,7 +11,7 @@
     @apply mt-3 text-3xl font-normal tracking-section;
 
     &:lang(zh) {
-      @apply font-title leading-tight;
+      @apply font-serif leading-tight;
     }
   }
 
@@ -24,7 +24,7 @@
   }
 
   .display-heading {
-    @apply font-title text-4xl font-light tracking-display sm:text-5xl;
+    @apply font-serif text-4xl font-light tracking-display sm:text-5xl;
 
     &:lang(zh) {
       @apply leading-tight tracking-section;
@@ -32,7 +32,7 @@
   }
 
   .surface-card {
-    @apply border border-hairline bg-card shadow-soft;
+    @apply rounded-none bg-card;
   }
 
   .quiet-link {

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { featuredProjects } from './projects'
+import { featuredProjects } from './config'
 
 export default function ProductIndex() {
   const { t } = useTranslation()
@@ -23,15 +23,12 @@ export default function ProductIndex() {
 
           <div className="mt-8">
             {featuredProjects.map(project => (
-              <article className="border-t border-hairline py-7 sm:py-8" key={project.slug}>
+              <article className="py-7 sm:py-8" key={project.slug}>
                 <h3 className="font-serif text-2xl leading-tight font-normal tracking-section text-ink sm:text-3xl dark:text-stone-50">
                   {t(project.name)}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">{t(project.type)}</p>
                 <p className="section-body mt-3 max-w-2xl">{t(project.summary)}</p>
-                {'question' in project && (
-                  <p className="mt-3 max-w-2xl leading-6 text-muted-foreground">{t(project.question)}</p>
-                )}
               </article>
             ))}
           </div>

@@ -162,6 +162,7 @@ function editorTheme(isDark: boolean): Extension {
     '.cm-tooltip': {
       backgroundColor: 'var(--color-popover)',
       border: '1px solid var(--color-border)',
+      borderRadius: 'var(--radius-md)',
       color: 'var(--color-popover-foreground)',
     },
     '&': {

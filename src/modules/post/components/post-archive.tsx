@@ -9,7 +9,6 @@ import { cn } from '@/libs/utils'
 
 import { formatPostDate } from '../utils'
 
-const archiveClass = 'divide-y divide-hairline border-y border-hairline'
 const rowClass = 'grid gap-y-2 py-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
 
 export function PostArchive({
@@ -22,7 +21,7 @@ export function PostArchive({
   truncateDescriptions?: boolean
 }) {
   return (
-    <ul className={archiveClass} role="list">
+    <ul role="list">
       {posts.map(post => (
         <li key={post.id}>
           <PostArchiveItem post={post} showStatus={showStatus} truncateDescription={truncateDescriptions} />
@@ -34,7 +33,7 @@ export function PostArchive({
 
 export function PostArchiveSkeleton({ count = 3, showStatus = false }: { count?: number, showStatus?: boolean }) {
   return (
-    <div aria-hidden="true" className={archiveClass}>
+    <div aria-hidden="true">
       {Array.from({ length: count }, (_, index) => (
         <div className={rowClass} key={index}>
           <Skeleton className={cn('h-3 w-24 lg:col-start-2 lg:row-start-1 lg:mt-1 lg:justify-self-end', showStatus ? 'row-start-1' : 'row-start-3')} />
@@ -98,7 +97,7 @@ function PostArchiveItem({
           <span
             className={cn(
               'inline-flex items-center gap-2 font-medium',
-              isPublished ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300',
+              isPublished ? 'text-success' : 'text-warning',
             )}
             id={statusId}
           >

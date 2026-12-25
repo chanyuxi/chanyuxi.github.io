@@ -21,11 +21,7 @@ interface FlyingHeartsProps {
   onComplete: (id: number) => void
 }
 
-interface SiteLikeButtonProps {
-  likes: number
-}
-
-export function SiteLikeButton({ likes }: SiteLikeButtonProps) {
+export function SiteLikeButton() {
   const { i18n, t } = useTranslation()
   const locale = i18n.language
   const {
@@ -37,16 +33,8 @@ export function SiteLikeButton({ likes }: SiteLikeButtonProps) {
   } = useSiteLikes()
   const [hearts, setHearts] = useState<FlyingHeart[]>([])
   const nextHeartIdRef = useRef(0)
-  const baselineCountRef = useRef<null | number>(null)
 
-  if (baselineCountRef.current === null && count !== null) {
-    baselineCountRef.current = count
-  }
-
-  const addedLikes = count === null || baselineCountRef.current === null
-    ? 0
-    : Math.max(0, count - baselineCountRef.current)
-  const formattedCount = (likes + addedLikes).toLocaleString(locale)
+  const formattedCount = (count ?? 0).toLocaleString(locale)
 
   const handleClick = () => {
     nextHeartIdRef.current += 1

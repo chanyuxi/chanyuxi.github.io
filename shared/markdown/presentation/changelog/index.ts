@@ -1,4 +1,4 @@
-import type { Element, Root } from 'hast'
+import type { Root } from 'hast'
 
 import { visit } from 'unist-util-visit'
 
@@ -36,40 +36,10 @@ const elementClasses: Record<string, string[]> = {
   ul: ['mt-4', 'space-y-2'],
 }
 
-/** Loads images lazily so long documents stay cheap to render. */
-function lazyLoadImage(element: Element) {
-  element.properties.decoding = 'async'
-  element.properties.loading = 'lazy'
-}
-
-/** Opens external links safely in a new tab. */
-function openExternalLink(element: Element) {
-  const href = typeof element.properties.href === 'string'
-    ? element.properties.href
-    : ''
-
-  if (/^https?:\/\//i.test(href)) {
-    element.properties.target = '_blank'
-    element.properties.rel = ['noreferrer']
-  }
-}
-
-/** Changelog presentation: release-entry rhythm, safe links, lazy images. */
+/** Changelog presentation: release-entry rhythm. */
 function rehypeChangelog() {
   return (tree: Root) => {
     visit(tree, 'element', (element) => {
-      // TODO: 移除， Changelog 没有 a 和 img
-      if (element.tagName === 'a') {
-        openExternalLink(element)
-        return
-      }
-
-      // TODO: 移除， Changelog 没有 a 和 img
-      if (element.tagName === 'img') {
-        lazyLoadImage(element)
-        return
-      }
-
       const classes = elementClasses[element.tagName]
 
       if (classes) {

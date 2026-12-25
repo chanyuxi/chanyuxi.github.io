@@ -5,7 +5,6 @@ import { Link } from 'react-router'
 
 import LanguagePicker from '@/components/common/language-picker'
 import { Button } from '@/components/ui/button'
-import { useIsFooterHidden } from '@/router/components/route-metadata'
 
 interface MenuProps {
   items: { name: string, path: string }[]
@@ -15,7 +14,6 @@ const MobileMenu = lazy(() => import('./mobile-menu'))
 
 export default function Menu({ items }: MenuProps) {
   const { t } = useTranslation()
-  const showLanguage = useIsFooterHidden()
   const [mobileMenuRequested, setMobileMenuRequested] = useState(false)
 
   return (
@@ -32,7 +30,7 @@ export default function Menu({ items }: MenuProps) {
               {item.name}
             </Button>
           ))}
-          {showLanguage && <LanguagePicker placement="header" />}
+          <LanguagePicker placement="header" />
         </div>
 
         {mobileMenuRequested
@@ -52,7 +50,7 @@ export default function Menu({ items }: MenuProps) {
                   </Button>
                 )}
               >
-                <MobileMenu items={items} showLanguage={showLanguage} />
+                <MobileMenu items={items} />
               </Suspense>
             )
           : (

@@ -1,4 +1,5 @@
 import MenuIcon from '~icons/lucide/menu'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -15,13 +16,19 @@ import {
 
 interface MobileMenuProps {
   items: { name: string, path: string }[]
-  showLanguage: boolean
 }
 
-export default function MobileMenu({ items, showLanguage }: MobileMenuProps) {
+export default function MobileMenu({ items }: MobileMenuProps) {
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+
+  // Open after mount so the drawer plays its enter animation on lazy load.
+  useEffect(() => {
+    setOpen(true)
+  }, [])
+
   return (
-    <Sheet defaultOpen>
+    <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
         render={(
           <Button
@@ -36,7 +43,7 @@ export default function MobileMenu({ items, showLanguage }: MobileMenuProps) {
       </SheetTrigger>
 
       <SheetContent className="w-72">
-        <SheetHeader className="border-b border-hairline px-5 py-6">
+        <SheetHeader className="px-5 py-6">
           <SheetTitle className="text-sm font-semibold tracking-navigation">
             CHANYUXI
           </SheetTitle>
@@ -46,6 +53,7 @@ export default function MobileMenu({ items, showLanguage }: MobileMenuProps) {
           {items.map(item => (
             <SheetClose
               key={item.path}
+              nativeButton={false}
               render={(
                 <Link
                   className={buttonVariants({
@@ -60,7 +68,7 @@ export default function MobileMenu({ items, showLanguage }: MobileMenuProps) {
               {item.name}
             </SheetClose>
           ))}
-          {showLanguage && <LanguagePicker placement="menu" />}
+          <LanguagePicker placement="menu" />
         </div>
       </SheetContent>
     </Sheet>

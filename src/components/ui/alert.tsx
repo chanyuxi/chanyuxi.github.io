@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/libs/utils'
 
 const alertVariants = cva(
-  'grid w-full gap-2 rounded-lg border px-4 py-3 text-sm leading-6',
+  'grid w-full gap-2 rounded-sm border px-4 py-3 text-sm leading-6',
   {
     defaultVariants: {
       variant: 'destructive',

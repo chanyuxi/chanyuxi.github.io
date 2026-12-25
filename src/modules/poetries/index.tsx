@@ -1,7 +1,12 @@
-import './assets/fonts/MaShanZheng.generated.css'
-
 import { Outlet } from 'react-router'
 
+import ZeoSevenFont from '@/components/common/zeoseven-font'
+
 export default function Poetries() {
-  return <Outlet />
+  return (
+    <>
+      <ZeoSevenFont name="poetry" />
+      <Outlet />
+    </>
+  )
 }

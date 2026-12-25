@@ -20,14 +20,14 @@ export const ChatBubble = memo(function ChatBubble({ message, streaming }: ChatB
       <div
         className={
           message.role === 'user'
-            ? 'relative max-w-[85%] rounded-2xl rounded-br-lg bg-green-600 p-4 text-white shadow-soft sm:max-w-[75%]'
-            : 'relative max-w-[85%] rounded-2xl rounded-bl-lg bg-card p-4 text-foreground shadow-soft sm:max-w-[75%]'
+            ? 'relative max-w-[85%] rounded-none bg-chat-bubble p-4 text-white sm:max-w-[75%]'
+            : 'relative max-w-[85%] rounded-none bg-card p-4 text-foreground sm:max-w-[75%]'
         }
       >
         <svg
           aria-hidden="true"
           className={message.role === 'user'
-            ? 'pointer-events-none absolute -right-1.5 bottom-0 h-4 w-5 fill-green-600'
+            ? 'pointer-events-none absolute -right-1.5 bottom-0 h-4 w-5 fill-chat-bubble'
             : 'pointer-events-none absolute bottom-0 -left-1.5 h-4 w-5 -scale-x-100 fill-card'}
           preserveAspectRatio="none"
           viewBox="0 0 32 24"

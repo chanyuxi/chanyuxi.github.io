@@ -61,7 +61,7 @@ export function PostEditorWorkspace({
         }}
         value={mode}
       >
-        <div className="sticky top-18 z-1 flex flex-wrap items-center gap-x-5 border-b border-hairline bg-background">
+        <div className="sticky top-18 z-1 flex flex-wrap items-center gap-x-5 bg-background">
           <Tabs.List activateOnFocus aria-label={t('editor.viewMode')} className="flex shrink-0 items-center gap-4">
             <Tabs.Tab className={tabClass} value="write">{t('editor.write')}</Tabs.Tab>
             <Tabs.Tab className={tabClass} value="preview">{t('editor.preview')}</Tabs.Tab>

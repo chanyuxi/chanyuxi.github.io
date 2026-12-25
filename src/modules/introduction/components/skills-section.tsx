@@ -38,7 +38,7 @@ export function SkillsSection() {
         </h2>
         <div className="grid gap-8 md:grid-cols-3">
           {skillGroups.map(group => (
-            <div className="border-t border-hairline pt-4" key={group.title}>
+            <div className="pt-4" key={group.title}>
               <h3 className="text-sm font-medium text-muted-foreground">{t(group.title)}</h3>
               <ul className="mt-4 grid gap-2 text-base text-ink dark:text-stone-100">
                 {group.items.map(skill => (

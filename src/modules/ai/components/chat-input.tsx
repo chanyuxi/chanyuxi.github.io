@@ -25,7 +25,7 @@ export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: Chat
         <textarea
           aria-describedby="ai-input-hint"
           aria-label={t('chat.input')}
-          className="block field-sizing-content min-h-12 w-full resize-none overflow-hidden rounded-2xl border-0 bg-card py-4 pr-16 pl-5 text-base leading-7 shadow-soft transition-shadow duration-300 placeholder:text-muted-foreground read-only:opacity-60 focus-visible:shadow-ink/10 focus-visible:outline-none dark:focus-visible:shadow-black/40"
+          className="block field-sizing-content min-h-12 w-full resize-none overflow-hidden rounded-sm border-0 bg-card py-4 pr-16 pl-5 text-base leading-7 shadow-soft transition-shadow duration-300 placeholder:text-muted-foreground read-only:opacity-60 focus-visible:shadow-ink/10 focus-visible:outline-none dark:focus-visible:shadow-black/40"
           id="ai-message"
           maxLength={MAX_CHAT_MESSAGE_LENGTH}
           onChange={event => onChange(event.target.value)}

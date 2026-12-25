@@ -166,7 +166,7 @@ export default function PostEditorPage() {
               </div>
             </div>
             {showStats && (
-              <Suspense fallback={<Skeleton className="sticky top-24 h-76 self-start rounded-2xl" />}>
+              <Suspense fallback={<Skeleton className="sticky top-24 h-76 self-start rounded-none" />}>
                 <EditorStats className="sticky top-24 self-start" contentMd={draft.contentMd} />
               </Suspense>
             )}
@@ -208,7 +208,7 @@ function EditorLoading() {
               <Skeleton className="h-8 w-36" />
             </div>
             <Skeleton className="mt-5 h-10 w-2/3 sm:h-14" />
-            <div className="mt-4 border-b border-hairline py-3 sm:mt-5">
+            <div className="mt-4 py-3 sm:mt-5">
               <Skeleton className="h-5 w-32" />
             </div>
             <div className="mt-5 space-y-3">
@@ -217,7 +217,7 @@ function EditorLoading() {
               <Skeleton className="h-4 w-3/4" />
             </div>
           </div>
-          <Skeleton className="hidden h-76 self-start rounded-2xl lg:block" />
+          <Skeleton className="hidden h-76 self-start rounded-none lg:block" />
         </div>
         <p className="sr-only" role="status">{t('editor.loading')}</p>
       </div>

@@ -45,7 +45,7 @@ export function EditorStats({ className, contentMd }: EditorStatsProps) {
               </div>
             ))}
           </dl>
-          <p className="mt-5 border-t border-hairline pt-4 text-xs leading-5 text-foreground/80">
+          <p className="mt-5 pt-4 text-xs leading-5 text-foreground/80">
             {t('stats.hint')}
           </p>
         </CardContent>

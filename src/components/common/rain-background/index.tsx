@@ -505,8 +505,8 @@ function readSceneColors(): SceneColors {
   const styles = getComputedStyle(document.documentElement)
 
   return {
-    rain: styles.getPropertyValue('--foreground').trim() || '#4e4e4e',
-    ripple: styles.getPropertyValue('--muted-foreground').trim() || '#777169',
+    rain: styles.getPropertyValue('--foreground').trim(),
+    ripple: styles.getPropertyValue('--muted-foreground').trim(),
   }
 }
 
@@ -574,7 +574,7 @@ function withAlpha(color: string, alpha: number) {
   const red = Number.parseInt(value.slice(0, 2), 16)
 
   if (Number.isNaN(blue) || Number.isNaN(green) || Number.isNaN(red)) {
-    return `rgba(120, 113, 105, ${alpha})`
+    return color
   }
 
   return `rgba(${red}, ${green}, ${blue}, ${alpha})`

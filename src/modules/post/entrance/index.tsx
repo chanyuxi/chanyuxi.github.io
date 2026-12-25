@@ -94,7 +94,7 @@ export default function PostEntrance() {
             </div>
           </header>
 
-          <p className={showListMessage ? 'border-t border-hairline pt-6 text-sm text-foreground' : 'sr-only'} role="status">
+          <p className={showListMessage ? 'pt-6 text-sm text-foreground' : 'sr-only'} role="status">
             {message}
           </p>
 

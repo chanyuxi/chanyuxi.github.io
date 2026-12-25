@@ -16,7 +16,7 @@ This is an adaptation for the current personal introduction and poetry site, not
 - Cinematic rather than colorful: use imagery and atmosphere for emphasis, not saturated action colors.
 - Warm and tactile: off-white canvas, near-black ink, white cards, soft borders, and gentle shadows.
 - Audio-inspired atmosphere: waveform-like lines, subtle radial orbs, and measured motion may support poetry and media content, but must not imply unavailable audio functionality.
-- The existing poetry pages remain literary: Ma Shan Zheng is reserved for poetry titles and reading content.
+- The existing poetry pages remain literary: GuanGe Kai is reserved for poetry titles and reading content.
 
 ## Color Tokens
 
@@ -52,14 +52,14 @@ Do not use these gradients as button fills, text colors, or status colors.
 
 ### Roles
 
-- Display headlines: use the local Marcellus family through the `font-serif` role, falling back to `Georgia` or `Times New Roman`. Chinese titles use KingHwaOldSong (ZeoSeven font 309) through `font-title`, excluding the footer and poetry module.
-- General UI and body use local Google Sans for English and LXGW WenKai for Chinese through `font-sans`. Keep body weight at `400` or `500` for readability.
+- Display headlines: use KingHwaOldSong (ZeoSeven font 309) through the `font-serif` role for both English and Chinese titles, falling back to `Georgia` or `Times New Roman`, excluding the footer and poetry module.
+- General UI and body use local Google Sans for English and Qyn Flavor Grotesk CHS (ZeoSeven font 776) for Chinese through `font-sans`. Keep body weight at `400` or `500` for readability.
 - Chinese display headings also use the KingHwaOldSong title font. The home page lyrics keep [Zhuque Fangsong](https://fonts.zeoseven.com/items/7/) through `font-lyrics`.
 - Monospace content: use the system monospace stack through the `font-mono` role.
-- Poetry: retain `font-mashanzheng` for poetry titles and long-form poetry content.
+- Poetry: use `font-poetry` (GuanGe Kai, ZeoSeven font 2432) for poetry titles and long-form poetry content.
 - Captions and labels: small sans/utility text, medium weight, uppercase only when it improves hierarchy.
 
-To preview another ZeoSeven font, run `pnpm dev` and edit the `body` or `lyrics` entry in `src/components/common/zeoseven-font/index.tsx`. Use the numeric ID and exact family name from the font's main CSS embed. Save to preview the change. The poetry subset is generated separately from the poems and category titles.
+To preview another ZeoSeven font, run `pnpm dev` and edit the `body`, `lyrics`, or `poetry` entry in `src/components/common/zeoseven-font/index.tsx`. Use the numeric ID and exact family name from the font's main CSS embed. Save to preview the change. Poetry loads GuanGe Kai on demand inside the poetries module.
 
 ### Scale
 
@@ -160,7 +160,7 @@ Never make the editorial display style bold. Use weight and spacing contrast in 
 - Read this file before changing UI.
 - Use semantic color roles and Tailwind utilities.
 - Favor ink, hairlines, whitespace, imagery, and atmospheric orbs over saturated decoration.
-- Keep Google Sans as the default interface typeface and Ma Shan Zheng for poetry.
+- Keep Google Sans as the default interface typeface and GuanGe Kai for poetry.
 - Reuse existing containers, buttons, cards, and dark-mode conventions.
 - Keep new pages visually consistent with a cinematic editorial portfolio.
 

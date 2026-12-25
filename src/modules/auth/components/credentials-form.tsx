@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input'
 import { useAuth } from '@/contexts/auth'
 import { errorKey } from '@/libs/error-key'
 
-import { MIN_PASSWORD_LENGTH } from '../constants'
+import { MIN_PASSWORD_LENGTH } from '../config'
 import {
   type AuthMode,
   credentialsFormSchema,

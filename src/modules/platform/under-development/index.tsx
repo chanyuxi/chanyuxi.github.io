@@ -7,7 +7,6 @@ export default function UnderDevelopment() {
   return (
     <StatusPage
       description={t('status.wait')}
-      label={t('status.soon')}
       title={t('status.developing')}
     />
   )

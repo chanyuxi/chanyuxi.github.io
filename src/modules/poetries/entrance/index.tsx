@@ -9,6 +9,13 @@ import {
   poetryHoverTransition,
 } from '../motion'
 
+const imagePositions: Record<string, string> = {
+  'fair-maiden': 'object-[center_30%]',
+  'literati': 'object-[center_55%]',
+  'magnificent-land': 'object-[center_40%]',
+  'mortal-world': 'object-[center_65%]',
+}
+
 export default function PoetryEntrance() {
   const shouldReduceMotion = useReducedMotion()
   const pageVariants = createPoetryPageVariants(shouldReduceMotion)
@@ -18,12 +25,12 @@ export default function PoetryEntrance() {
   return (
     <motion.section
       animate="visible"
-      className="py-10 md:py-12 lg:py-16"
+      className="pt-10 pb-12 md:pt-12 lg:pt-16"
       initial="hidden"
       variants={pageVariants}
     >
       <div className="base-container">
-        <div className="flex flex-col gap-4 md:gap-6">
+        <div className="flex flex-col gap-4">
           {poetryCategories.map((catalog, index) => {
             return (
               <motion.div
@@ -33,12 +40,12 @@ export default function PoetryEntrance() {
                 whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               >
                 <Link
-                  className="surface-card group relative block min-h-44 overflow-hidden rounded-2xl sm:min-h-52 md:min-h-60 lg:min-h-68"
+                  className="group relative block aspect-8/3 overflow-hidden rounded-none md:aspect-16/3"
                   to={`/poetries/${catalog.slug}`}
                 >
                   <motion.img
                     alt=""
-                    className="group-hover:scale-1.035 absolute inset-0 size-full object-cover transition duration-700 ease-out"
+                    className={`absolute inset-0 size-full object-cover saturate-[0.8] transition-[scale,filter] duration-600 ease-[ease] motion-safe:group-hover:scale-[1.03] group-hover:saturate-100 ${imagePositions[catalog.slug] ?? 'object-center'}`}
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     loading={index === 0 ? 'eager' : 'lazy'}
@@ -51,7 +58,7 @@ export default function PoetryEntrance() {
                   <div className="absolute inset-0 bg-white/0 transition duration-700 group-hover:bg-white/5" />
 
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-white">
-                    <h2 className="font-mashanzheng text-3xl tracking-wide sm:text-4xl md:text-5xl">
+                    <h2 className="font-poetry text-4xl leading-none tracking-wide text-white sm:text-5xl md:text-6xl lg:text-[4.5rem]">
                       {catalog.title}
                     </h2>
                   </div>

@@ -20,7 +20,7 @@ export function Toaster() {
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-4 sm:top-24 sm:bottom-auto">
       {current && (
         <div
-          className="pointer-events-auto flex h-12 w-160 max-w-full items-center gap-3 rounded-full border border-border bg-card pr-1 pl-5 text-sm text-card-foreground shadow-soft motion-safe:animate-[toast-enter_300ms_cubic-bezier(0.22,1,0.36,1)_both]"
+          className="pointer-events-auto flex h-12 w-160 max-w-full items-center gap-3 rounded-md border border-border bg-card pr-1 pl-5 text-sm text-card-foreground shadow-soft motion-safe:animate-[toast-enter_300ms_cubic-bezier(0.22,1,0.36,1)_both]"
           key={current.id}
         >
           <span

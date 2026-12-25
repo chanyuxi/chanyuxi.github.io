@@ -6,7 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 
 interface StatusPageProps {
   description: string
-  label: string
+  label?: string
   title: string
 }
 
@@ -18,10 +18,12 @@ export function StatusPage(props: StatusPageProps) {
     <section className="flex min-h-page items-center py-14 sm:py-20">
       <div className="base-container">
         <div className="mx-auto max-w-xl text-center">
-          <p className="section-eyebrow">
-            {label}
-          </p>
-          <h1 className="display-heading mt-4">
+          {label && (
+            <p className="section-eyebrow">
+              {label}
+            </p>
+          )}
+          <h1 className={label ? 'display-heading mt-4' : 'display-heading'}>
             {title}
           </h1>
           <p className="section-body mt-5">

@@ -102,13 +102,11 @@ function rehypePoetry() {
         return
       }
 
-      // TODO: 移除， Changelog 没有 a 和 img
       if (element.tagName === 'a') {
         openExternalLink(element)
         return
       }
 
-      // TODO: 移除， Changelog 没有 a 和 img
       if (element.tagName === 'img') {
         lazyLoadImage(element)
         return

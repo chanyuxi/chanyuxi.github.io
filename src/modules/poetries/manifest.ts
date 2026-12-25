@@ -5,7 +5,7 @@ import type {
 } from './type'
 import type { CompiledMarkdownNode } from '@/components/common/compiled-markdown'
 
-import { POETRY_CATEGORIES } from './constants'
+import { POETRY_CATEGORIES } from './config'
 
 const rawPostFrontmatters = import.meta.glob<PoetryFrontmatter>(
   './assets/mds/**/*.md',

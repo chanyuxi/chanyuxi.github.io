@@ -7,9 +7,7 @@ interface QrCodeProps {
 export default function QrCode({ value }: QrCodeProps) {
   return (
     <QRCodeSVG
-      bgColor="#ffffff"
-      className="block"
-      fgColor="#000000"
+      className="block [&>path:first-child]:fill-white [&>path:last-child]:fill-black"
       size={144}
       value={value}
     />

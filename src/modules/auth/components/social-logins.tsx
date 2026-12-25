@@ -10,10 +10,10 @@ import { cn } from '@/libs/utils'
 
 // Grayscale at rest; hovering a provider restores its brand color.
 const providers = [
-  { hover: 'hover:text-[#4285f4]', icon: Google, label: 'google' },
-  { hover: 'hover:text-ink dark:hover:text-stone-100', icon: Github, label: 'github' },
-  { hover: 'hover:text-[#12b7f5]', icon: QQ, label: 'qq' },
-  { hover: 'hover:text-[#07c160]', icon: Wechat, label: 'wechat' },
+  { hover: 'hover:text-brand-google', icon: Google, label: 'google' },
+  { hover: 'hover:text-brand-github', icon: Github, label: 'github' },
+  { hover: 'hover:text-brand-qq', icon: QQ, label: 'qq' },
+  { hover: 'hover:text-brand-wechat', icon: Wechat, label: 'wechat' },
 ] as const
 
 // Third-party providers are not wired yet; the avatar-group-style stack only

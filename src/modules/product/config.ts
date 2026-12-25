@@ -1,7 +1,6 @@
 export const featuredProjects = [
   {
     name: 'product.projects.fiatx.name',
-    question: 'product.projects.fiatx.question',
     slug: 'fiatx',
     summary: 'product.projects.fiatx.summary',
     type: 'product.projects.fiatx.type',

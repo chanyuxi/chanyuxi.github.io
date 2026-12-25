@@ -8,7 +8,7 @@ import { initReactI18next } from 'react-i18next'
 
 import en from '@/locales/en.json'
 import zh from '@/locales/zh.json'
-import { MIN_PASSWORD_LENGTH } from '@/modules/auth/constants'
+import { MIN_PASSWORD_LENGTH } from '@/modules/auth/config'
 
 // Chinese has only the "other" plural category.
 type ChineseMessages = {

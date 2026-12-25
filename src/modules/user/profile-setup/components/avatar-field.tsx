@@ -20,7 +20,7 @@ import {
   AVATAR_MIN_SCALE,
   AVATAR_SOURCE_MIME_TYPES,
   MAX_AVATAR_SOURCE_BYTES,
-} from '../constants'
+} from '../config'
 
 interface AvatarFieldProps {
   editorRef: React.RefObject<AvatarEditorRef | null>
@@ -47,6 +47,8 @@ export function AvatarField({
 
   const displayName = user?.name.trim() || user?.email || ''
   const initials = displayName.charAt(0).toUpperCase()
+  const editorBorderColor = readColorToken('--color-white', 0.7)
+  const editorBackdropColor = readColorToken('--dark-elevated', 0.6)
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
@@ -79,9 +81,9 @@ export function AvatarField({
         ? (
             <AvatarEditor
               border={AVATAR_EDITOR_BORDER}
-              borderColor={[255, 255, 255, 0.7]}
+              borderColor={editorBorderColor}
               borderRadius={AVATAR_EDITOR_SIZE / 2}
-              color={[28, 25, 23, 0.6]}
+              color={editorBackdropColor}
               height={AVATAR_EDITOR_SIZE}
               image={image}
               onLoadFailure={() => {
@@ -178,4 +180,22 @@ export function AvatarField({
           )}
     </div>
   )
+}
+
+function readColorToken(name: string, alpha: number): [number, number, number, number] {
+  const styles = getComputedStyle(document.documentElement)
+  const value = styles.getPropertyValue(name).trim()
+  const hex = value.startsWith('#') ? value.slice(1) : ''
+  const normalized = hex.length === 3
+    ? hex.split('').map(part => part + part).join('')
+    : hex
+  const blue = Number.parseInt(normalized.slice(4, 6), 16)
+  const green = Number.parseInt(normalized.slice(2, 4), 16)
+  const red = Number.parseInt(normalized.slice(0, 2), 16)
+
+  if (Number.isNaN(blue) || Number.isNaN(green) || Number.isNaN(red)) {
+    throw new Error(`Invalid color token: ${name}`)
+  }
+
+  return [red, green, blue, alpha]
 }

@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 
-import { createBuildOptions } from './build/vite/build'
-import { createPlugins } from './build/vite/plugins'
-import { version } from './package.json'
+import { createBuildOptions } from './build/vite/build.ts'
+import { createPlugins } from './build/vite/plugins/index.ts'
+import pkg from './package.json' with { type: 'json' }
 
 export default defineConfig(({ mode }) => {
   const isDevelopment = mode === 'development'
@@ -10,10 +10,7 @@ export default defineConfig(({ mode }) => {
   return {
     build: createBuildOptions(isDevelopment),
     define: {
-      __APP_VERSION__: JSON.stringify(version),
-    },
-    esbuild: {
-      drop: isDevelopment ? [] : ['console'],
+      __APP_VERSION__: JSON.stringify(pkg.version),
     },
     plugins: createPlugins(),
     resolve: {

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { MIN_PASSWORD_LENGTH } from './constants'
+import { MIN_PASSWORD_LENGTH } from './config'
 
 // The name field is shared by both schemas so they keep the same inferred
 // shape. This lets the form swap resolvers by mode without type conflicts.

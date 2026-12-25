@@ -1,21 +1,17 @@
 import Globe from '~icons/lucide/globe'
 import { useTranslation } from 'react-i18next'
-import { useMatch } from 'react-router'
 
 import { Button } from '@/components/ui/button'
 import { supportedLanguages } from '@/libs/i18n'
 
 const triggers = {
-  footer: { className: 'h-auto rounded-sm! text-xs', variant: 'quiet' },
+  footer: { className: 'h-auto rounded-sm! text-xs underline', variant: 'quiet' },
   header: { size: 'icon-sm', variant: 'ghost' },
   menu: { size: 'menu', variant: 'menu-item' },
 } as const
 
 export default function LanguagePicker({ placement }: { placement: keyof typeof triggers }) {
   const { i18n, t } = useTranslation()
-
-  const isPoetry = useMatch('/poetries/*')
-  if (isPoetry) return null
 
   const current = i18n.resolvedLanguage
   const nextLanguage = supportedLanguages.find(lng => lng !== current)
@@ -27,12 +23,10 @@ export default function LanguagePicker({ placement }: { placement: keyof typeof 
     <Button
       {...triggers[placement]}
       aria-label={`${label} · ${language}`}
-      onClick={() => {
-        if (nextLanguage) i18n.changeLanguage(nextLanguage)
-      }}
+      onClick={() => nextLanguage && i18n.changeLanguage(nextLanguage)}
       title={label}
     >
-      {placement === 'menu' && <Globe aria-hidden="true" className="size-4" />}
+      {placement !== 'footer' && <Globe aria-hidden="true" className="size-4" />}
       {placement !== 'header' && language}
     </Button>
   )

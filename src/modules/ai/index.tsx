@@ -11,14 +11,9 @@ export default function AIChat() {
   return (
     <section className="section-spacing">
       <div className="base-container">
-        <div className="mb-8 space-y-4">
-          <h1 className="display-heading">
-            {t('chat.title')}
-          </h1>
-          <p className="section-body">
-            {t('chat.description')}
-          </p>
-        </div>
+        <h1 className="display-heading mb-8">
+          {t('chat.title')}
+        </h1>
 
         <ChatMessageList error={error} loading={loading} messages={messages} />
         <ChatInput

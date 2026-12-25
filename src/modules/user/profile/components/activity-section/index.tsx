@@ -30,7 +30,7 @@ export function ActivitySection() {
             {tab.id === 'posts'
               ? <MyPostArchive showWriteAction truncateDescriptions />
               : (
-                  <div className="border-t border-hairline py-6">
+                  <div className="py-6">
                     <h2 className="font-serif text-xl text-ink dark:text-stone-50">{tab.id === 'comments' ? t('profile.noComments') : t('profile.noCollections')}</h2>
                     <p className="mt-2 text-sm text-foreground/80">{tab.description}</p>
                   </div>

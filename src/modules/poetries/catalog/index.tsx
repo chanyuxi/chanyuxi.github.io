@@ -28,10 +28,10 @@ export default function PoetryCatalog() {
     >
       <div className="base-container max-w-4xl">
         <motion.header
-          className="my-8 border-b border-hairline pb-8 text-center"
+          className="my-8 pb-8 text-center"
           variants={itemVariants}
         >
-          <h1 className="font-mashanzheng text-3xl tracking-wide sm:text-4xl">
+          <h1 className="font-poetry text-3xl tracking-wide sm:text-4xl">
             {poetryCatalog.title}
           </h1>
         </motion.header>
@@ -47,7 +47,7 @@ export default function PoetryCatalog() {
                     whileHover={shouldReduceMotion ? undefined : { x: 6 }}
                   >
                     <Link
-                      className="group block border-b border-hairline py-5 font-mashanzheng sm:py-6"
+                      className="group block py-5 font-poetry sm:py-6"
                       to={post.routePath}
                     >
                       <div className="flex items-start justify-between gap-5">

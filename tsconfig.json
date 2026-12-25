@@ -7,13 +7,21 @@
       "path": "./tsconfig.build.json"
     }
   ],
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@shared/*": [
+        "./shared/*"
       ]
-    }
+    },
+    "resolveJsonModule": true,
+    "types": ["node"]
   },
   "files": []
 }

@@ -29,7 +29,7 @@ export function MyPostArchive({
 
   if (items.length === 0) {
     return (
-      <div className="space-y-4 border-t border-hairline py-6">
+      <div className="space-y-4 py-6">
         <div role="status">
           <h2 className="font-serif text-xl text-ink dark:text-stone-50">
             {posts.isError ? t('posts.mineFailed') : t('posts.emptyTitle')}

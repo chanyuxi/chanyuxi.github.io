@@ -21,7 +21,7 @@ const footerGallery = [
   },
   {
     className: 'aspect-13/5 w-[52%]',
-    focus: 'object-[center_40%]',
+    focus: 'object-[center_45%]',
     src: photo3,
   },
 ]
@@ -44,7 +44,7 @@ export function FooterGallery() {
             {index === 2 && (
               <div
                 aria-label="春夏秋冬"
-                className="-my-2 flex aspect-5/1 w-full items-center justify-between font-['Noto_Serif_SC','Songti_SC','SimSun',serif] text-[clamp(1.25rem,11cqw,4rem)] leading-none font-normal text-[#2E2824] select-none md:aspect-auto md:h-20 lg:-my-3 lg:h-28 dark:text-[#DBD3C7]"
+                className="-my-2 flex aspect-5/1 w-full items-center justify-between font-['Noto_Serif_SC','Songti_SC','SimSun',serif] text-[clamp(1.25rem,11cqw,4rem)] leading-none font-normal text-footer-season select-none md:aspect-auto md:h-20 lg:-my-3 lg:h-28"
                 role="img"
               >
                 {seasons.map(season => (

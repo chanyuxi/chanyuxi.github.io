@@ -26,7 +26,7 @@ export function ExperienceSection() {
 
           <div>
             {getCareer(t).map(item => (
-              <article className="border-t border-hairline py-6" key={item.companyKey}>
+              <article className="py-6" key={item.companyKey}>
                 <header className="grid gap-1">
                   <h3 className="text-lg font-medium text-ink dark:text-stone-100">
                     {t(item.companyKey)}
@@ -51,7 +51,7 @@ export function ExperienceSection() {
                     <ChevronDown aria-hidden="true" className="size-4 text-muted-foreground transition-transform duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none" />
                   </CollapsibleTrigger>
                   <CollapsibleContent>
-                    <ul className="mt-4 max-w-2xl list-disc space-y-3 pl-5 text-sm leading-6 text-muted-foreground">
+                    <ul className="mt-4 max-w-2xl space-y-3 text-sm leading-6 text-muted-foreground">
                       {item.contributions.map(contribution => (
                         <li key={contribution}>{contribution}</li>
                       ))}

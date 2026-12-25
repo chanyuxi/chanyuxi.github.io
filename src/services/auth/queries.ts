@@ -1,7 +1,21 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { useAuth } from '@/contexts/auth'
+
 import { authQueryKeys } from './key'
 import { requestMe } from './request'
+
+export function useMe() {
+  const { status } = useAuth()
+  const me = useMeQuery({ enabled: status === 'authenticated' })
+  const role = me.data?.profile.role
+
+  return {
+    ...me,
+    isAdmin: role === 'admin',
+    isOwner: role === 'owner',
+  }
+}
 
 // `enabled` lets the global profile gate subscribe only for authenticated
 // visitors, so anonymous traffic never triggers a doomed 401 request.

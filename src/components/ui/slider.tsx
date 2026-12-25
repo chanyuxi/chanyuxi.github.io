@@ -31,7 +31,7 @@ function Slider({
       {...props}
     >
       <SliderPrimitive.Control className="relative flex h-5 w-full items-center">
-        <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted">
+        <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-sm bg-muted">
           <SliderPrimitive.Indicator className="absolute h-full bg-primary" />
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb className="block size-4 rounded-full border border-primary bg-background shadow-soft transition-shadow duration-300 outline-none hover:ring-3 hover:ring-ring/30 focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none" />

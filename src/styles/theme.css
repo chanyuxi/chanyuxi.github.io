@@ -25,22 +25,46 @@
   --color-skill-badge-foreground: var(--skill-badge-foreground);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted-soft: var(--muted-soft);
+  --color-surface: var(--surface);
+  --color-dark-surface: var(--dark-surface);
+  --color-dark-elevated: var(--dark-elevated);
+  --color-mint: var(--mint);
+  --color-footer-season: var(--footer-season);
+  --color-brand-google: var(--brand-google);
+  --color-brand-qq: var(--brand-qq);
+  --color-brand-wechat: var(--brand-wechat);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-chat-bubble: var(--chat-bubble);
+  --color-warm-white: var(--warm-white);
+  --color-cream: var(--cream);
+  --color-playlist-title: var(--playlist-title);
+  --color-playlist-snippet: var(--playlist-snippet);
+  --color-playlist-accent: var(--playlist-accent);
+  --color-playlist-accent-muted: var(--playlist-accent-muted);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-playlist-card: var(--playlist-card-shadow);
 }
 
 @theme {
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
   --font-zh-fallback: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
   --font-zh: var(--zeoseven-body), var(--font-zh-fallback);
   --font-sans: 'Google Sans', Arial, var(--font-zh), ui-sans-serif, system-ui, sans-serif;
-  --font-title: 'Marcellus', var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
-  --font-serif: 'Marcellus', var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
+  --font-serif: var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, var(--font-zh), monospace;
   --font-lyrics: 'Google Sans', var(--zeoseven-lyrics), var(--font-zh-fallback), serif;
-  --font-mashanzheng: 'Ma Shan Zheng', var(--font-sans);
+  --font-poetry: var(--zeoseven-poetry), var(--font-zh), serif;
 
   --tracking-display: -0.04em;
   --tracking-display-hero: -0.045em;
@@ -55,43 +79,77 @@
   --grid-template-columns-experience-meta: 11rem 1fr;
   --transition-property-collapsible: height, opacity;
 
-  --color-canvas: #f5f5f5;
-  --color-canvas-soft: #fafafa;
-  --color-ink: #0c0a09;
-  --color-body: #4e4e4e;
-  --color-muted-soft: #a8a29e;
-  --color-surface: #f0efed;
-  --color-dark-surface: #0c0a09;
-  --color-dark-elevated: #1c1917;
   --shadow-soft: 0 4px 16px rgb(12 10 9 / 4%);
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: #f5f5f5;
-  --foreground: #4e4e4e;
+  /* Core palette */
+  --canvas: #f5f5f5;
+  --canvas-soft: #fafafa;
+  --ink: #0c0a09;
+  --body: #4e4e4e;
+  --muted-soft: #a8a29e;
+  --surface: #f0efed;
+  --dark-surface: #0c0a09;
+  --dark-elevated: #1c1917;
+  --mint: #a7e5d3;
+
+  /* Semantic tokens */
+  --background: var(--canvas);
+  --foreground: var(--body);
   --card: #ffffff;
-  --card-foreground: #4e4e4e;
+  --card-foreground: var(--body);
   --popover: #ffffff;
-  --popover-foreground: #4e4e4e;
+  --popover-foreground: var(--body);
   --primary: #292524;
   --primary-foreground: #fafafa;
-  --secondary: #f0efed;
+  --secondary: var(--surface);
   --secondary-foreground: #292524;
-  --muted: #f0efed;
+  --muted: var(--surface);
   --muted-foreground: #777169;
-  --accent: #f0efed;
-  --accent-foreground: #0c0a09;
+  --accent: var(--surface);
+  --accent-foreground: var(--ink);
   --destructive: #dc2626;
   --border: #e7e5e4;
   --input: #d6d3d1;
-  --ring: #a8a29e;
-  --skill-label: #0c0a09;
+  --ring: var(--muted-soft);
+  --skill-label: var(--ink);
   --skill-summary: #777169;
   --skill-badge: #ffffff;
   --skill-badge-foreground: #292524;
   --hairline: #e7e5e4;
   --hairline-strong: #d6d3d1;
+
+  /* Status, brands, and small accents */
+  --success: #065f46;
+  --info: #075985;
+  --warning: #92400e;
+  --chat-bubble: #16a34a;
+  --brand-google: #4285f4;
+  --brand-qq: #12b7f5;
+  --brand-wechat: #07c160;
+  --footer-season: #2e2824;
+  --warm-white: #fff1e0;
+  --cream: #f6ecdd;
+  --playlist-title: #4b443d;
+  --playlist-snippet: var(--muted-foreground);
+  --playlist-accent: #b08642;
+  --playlist-accent-muted: var(--muted-soft);
+
+  /* Component effects */
+  --playlist-card-shadow:
+    0 2px 10px rgb(12 10 9 / 6%),
+    inset 0 1px 0 rgb(255 255 255 / 60%);
+  --record-shell-background:
+    radial-gradient(circle at 30% 24%, #ffffff 0%, rgb(255 255 255 / 0%) 48%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 56%, #f4f3f1 100%);
+  --record-shell-shadow:
+    0 24px 44px -16px rgb(12 10 9 / 30%),
+    inset 0 0 28px rgb(255 255 255 / 28%);
+  --record-label-shadow: 0 12px 32px rgb(12 10 9 / 35%);
+  --record-pin-shadow:
+    0 -1px 1px rgb(0 0 0 / 55%),
+    0 1px 1px rgb(255 255 255 / 90%);
 }
 
 :root:lang(zh) {
@@ -99,18 +157,18 @@
 }
 
 .dark {
-  --background: #0c0a09;
+  --background: var(--dark-surface);
   --foreground: #e7e5e4;
-  --card: #1c1917;
+  --card: var(--dark-elevated);
   --card-foreground: #e7e5e4;
-  --popover: #1c1917;
+  --popover: var(--dark-elevated);
   --popover-foreground: #e7e5e4;
   --primary: #fafafa;
-  --primary-foreground: #0c0a09;
+  --primary-foreground: var(--dark-surface);
   --secondary: #292524;
   --secondary-foreground: #fafafa;
   --muted: #292524;
-  --muted-foreground: #a8a29e;
+  --muted-foreground: var(--muted-soft);
   --accent: #292524;
   --accent-foreground: #fafafa;
   --destructive: #f87171;
@@ -118,9 +176,30 @@
   --input: rgb(255 255 255 / 15%);
   --ring: #78716c;
   --skill-label: #f5f5f5;
-  --skill-summary: #a8a29e;
+  --skill-summary: var(--muted-soft);
   --skill-badge: #292524;
   --skill-badge-foreground: #fafafa;
   --hairline: rgb(255 255 255 / 10%);
   --hairline-strong: rgb(255 255 255 / 15%);
+
+  --success: #6ee7b7;
+  --info: #7dd3fc;
+  --warning: #fcd34d;
+  --footer-season: #dbd3c7;
+  --playlist-title: #c8beb0;
+  --playlist-snippet: #9d9285;
+  --playlist-accent: #c9a25e;
+  --playlist-accent-muted: #6f6860;
+
+  --playlist-card-shadow:
+    0 4px 14px rgb(0 0 0 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
+  --record-shell-background:
+    radial-gradient(circle at 30% 24%, rgb(255 255 255 / 22%), transparent 42%),
+    radial-gradient(circle at 72% 90%, rgb(255 255 255 / 10%), transparent 40%),
+    linear-gradient(145deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 3%) 48%, rgb(255 255 255 / 8%));
+  --record-shell-shadow:
+    0 26px 52px -16px rgb(0 0 0 / 65%),
+    inset 0 0 28px rgb(255 255 255 / 10%);
+  --record-label-shadow: 0 14px 36px rgb(0 0 0 / 55%);
 }

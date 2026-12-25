@@ -39,7 +39,7 @@ export function EditorToolbar({ disabled, onCommand }: EditorToolbarProps) {
   return (
     <div
       aria-label={t('editor.formatting')}
-      className="order-last flex basis-full flex-wrap items-center gap-0.5 pb-1 sm:order-0 sm:basis-auto sm:border-l sm:border-hairline sm:pb-0 sm:pl-4"
+      className="order-last flex basis-full flex-wrap items-center gap-0.5 pb-1 sm:order-0 sm:basis-auto sm:pb-0 sm:pl-4"
       role="group"
     >
       {tools.map(({ command, icon: Icon, label }) => (

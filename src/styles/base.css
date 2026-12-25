@@ -18,7 +18,7 @@
     background: var(--color-muted-soft);
     background-clip: padding-box;
     border: 1px solid transparent;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
   }
 
   *::-webkit-scrollbar-thumb:hover {
@@ -48,6 +48,6 @@
 
   ::selection {
     color: var(--color-ink);
-    background: rgb(167 229 211 / 55%);
+    background: color-mix(in srgb, var(--color-mint) 55%, transparent);
   }
 }
