@@ -1,7 +1,5 @@
 import type { Song } from '../config'
 
-import Play from '~icons/lucide/play'
-
 import { cn } from '@/libs/utils'
 
 import { HomeSection } from './home-section'
@@ -78,36 +76,30 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
                 )}
               >
                 {isActive
-                  ? (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-3.5 items-end gap-0.75"
-                      >
-                        {equalizerBars.map(bar => (
-                          <span
-                            className={cn(
-                              'w-0.75 rounded-none motion-safe:animate-[equalizer-bar_900ms_ease-in-out_infinite]',
-                              bar.height,
-                              playing
-                                ? 'bg-playlist-accent'
-                                : 'bg-playlist-accent-muted',
-                            )}
-                            key={bar.id}
-                            style={{
-                              animationDelay: bar.delay,
-                              animationDuration: bar.duration,
-                              animationPlayState: playing ? 'running' : 'paused',
-                            }}
-                          />
-                        ))}
-                      </span>
-                    )
-                  : (
-                      <Play
-                        aria-hidden="true"
-                        className="size-3.5 translate-x-px fill-current opacity-80"
-                      />
-                    )}
+                  && (
+                    <span
+                      aria-hidden="true"
+                      className="flex h-3.5 items-end gap-0.75"
+                    >
+                      {equalizerBars.map(bar => (
+                        <span
+                          className={cn(
+                            'w-0.75 rounded-none motion-safe:animate-[equalizer-bar_900ms_ease-in-out_infinite]',
+                            bar.height,
+                            playing
+                              ? 'bg-playlist-accent'
+                              : 'bg-playlist-accent-muted',
+                          )}
+                          key={bar.id}
+                          style={{
+                            animationDelay: bar.delay,
+                            animationDuration: bar.duration,
+                            animationPlayState: playing ? 'running' : 'paused',
+                          }}
+                        />
+                      ))}
+                    </span>
+                  )}
               </span>
             </button>
           )

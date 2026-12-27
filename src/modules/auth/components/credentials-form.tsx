@@ -32,7 +32,7 @@ interface CredentialsFormProps {
 
 export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
   const { t } = useTranslation()
-  const { signIn, signUp } = useAuth()
+  const { signIn, signUp, status } = useAuth()
   const shouldReduceMotion = useReducedMotion()
   const [accountCreated, setAccountCreated] = useState(false)
   const {
@@ -52,6 +52,8 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
       mode === 'sign-up' ? signUpFormSchema : credentialsFormSchema,
     ),
   })
+
+  const busy = isSubmitting || status === 'authenticated'
 
   async function onSubmit(values: CredentialsFormValues) {
     clearErrors('root.server')
@@ -106,7 +108,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
                   aria-describedby={errors.name ? 'auth-name-error' : undefined}
                   aria-invalid={Boolean(errors.name)}
                   autoComplete="name"
-                  disabled={isSubmitting}
+                  disabled={busy}
                   id="auth-name"
                   placeholder={t('auth.yourName')}
                   type="text"
@@ -126,7 +128,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
             aria-describedby={errors.email ? 'auth-email-error' : undefined}
             aria-invalid={Boolean(errors.email)}
             autoComplete="email"
-            disabled={isSubmitting}
+            disabled={busy}
             id="auth-email"
             inputMode="email"
             placeholder="you@example.com"
@@ -142,7 +144,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
             aria-describedby={errors.password ? 'auth-password-error' : undefined}
             aria-invalid={Boolean(errors.password)}
             autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
-            disabled={isSubmitting}
+            disabled={busy}
             id="auth-password"
             placeholder={t('auth.minLength', { min: MIN_PASSWORD_LENGTH })}
             type="password"
@@ -162,7 +164,12 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
         errors={[errors.root?.server]}
       />
 
-      <Button className="mt-6 w-full" loading={isSubmitting} size="lg" type="submit">
+      <Button
+        className="mt-6 w-full"
+        loading={busy}
+        size="lg"
+        type="submit"
+      >
         {mode === 'sign-up' ? t('auth.create') : t('nav.login')}
       </Button>
 
@@ -171,7 +178,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
       <p className="mt-6 text-sm leading-6 text-muted-foreground">
         {`${mode === 'sign-up' ? t('auth.haveAccount') : t('auth.newUser')} `}
         <Button
-          disabled={isSubmitting}
+          disabled={busy}
           onClick={handleToggleMode}
           type="button"
           variant="link"

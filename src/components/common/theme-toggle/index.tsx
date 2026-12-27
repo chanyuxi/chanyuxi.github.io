@@ -19,7 +19,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
       className={className}
       onClick={toggleTheme}
       shape="full"
-      size="icon"
+      size="icon-sm"
       variant="ghost"
     >
       {theme === 'light' ? <Moon className="size-4" /> : <Sun className="size-4" />}

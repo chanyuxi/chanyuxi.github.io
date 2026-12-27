@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import LanguagePicker from '@/components/common/language-picker'
 import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
@@ -24,6 +23,7 @@ export default function MobileMenu({ items }: MobileMenuProps) {
 
   // Open after mount so the drawer plays its enter animation on lazy load.
   useEffect(() => {
+    // eslint-disable-next-line @eslint-react/hooks-extra/no-direct-set-state-in-use-effect
     setOpen(true)
   }, [])
 
@@ -69,7 +69,6 @@ export default function MobileMenu({ items }: MobileMenuProps) {
               {item.name}
             </SheetClose>
           ))}
-          <LanguagePicker placement="menu" />
         </div>
       </SheetContent>
     </Sheet>

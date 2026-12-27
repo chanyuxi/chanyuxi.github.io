@@ -48,6 +48,10 @@
   --color-playlist-snippet: var(--playlist-snippet);
   --color-playlist-accent: var(--playlist-accent);
   --color-playlist-accent-muted: var(--playlist-accent-muted);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+
+  --animate-notice-marquee: notice-marquee 42s linear infinite;
 
   --shadow-playlist-card: var(--playlist-card-shadow);
 }
@@ -135,6 +139,8 @@
   --playlist-snippet: var(--muted-foreground);
   --playlist-accent: #b08642;
   --playlist-accent-muted: var(--muted-soft);
+  --notice: #f5c400;
+  --notice-foreground: #0c0a09;
 
   /* Component effects */
   --playlist-card-shadow:

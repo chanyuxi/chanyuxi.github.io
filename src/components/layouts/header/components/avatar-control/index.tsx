@@ -49,7 +49,7 @@ export default function AvatarControl() {
         aria-label={t('nav.account')}
         className="rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
       >
-        <Avatar size="lg">
+        <Avatar size="default">
           {avatarUrl && (
             <AvatarImage alt="" src={avatarUrl} />
           )}

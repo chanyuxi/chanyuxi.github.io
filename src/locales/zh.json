@@ -252,6 +252,10 @@
       "settings": "设置",
       "switchLanguage": "选择语言"
     },
+    "notice": {
+      "label": "站点公告",
+      "message": "本站已从 Vercel Function 模式迁移至自管理服务器，提升访问速度。站点持续维护和更新中，敬请期待！"
+    },
     "posts": {
       "all": "全部文章",
       "clear": "清除",

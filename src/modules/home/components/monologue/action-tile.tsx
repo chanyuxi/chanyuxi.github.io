@@ -4,8 +4,8 @@ import { Link } from 'react-router'
 
 import { KnockoutLabel } from './knockout-label'
 
-const tileClass = '@container block h-12 w-full rounded-none text-ink dark:text-warm-white'
-const linkClass = tileClass + ' no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-px motion-safe:focus-visible:-translate-y-px'
+const tileClass = '@container block h-10 w-full rounded-none text-ink dark:text-warm-white'
+const linkClass = tileClass + ' no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary motion-safe:transition-transform motion-safe:duration-200'
 
 export function ActionTile({ action }: { action: MonologueAction }) {
   const artwork = <KnockoutLabel label={action.label} />

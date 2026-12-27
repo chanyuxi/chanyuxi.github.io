@@ -35,9 +35,9 @@ export function requestDeletePost(id: string) {
   })
 }
 
-export function requestMyPosts(offset = 0, signal?: AbortSignal) {
+export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
   return get(MY_POSTS, {
-    params: parseRequest(postListQuerySchema, { offset }),
+    params: parseRequest(postListQuerySchema, { cursor }),
     responseSchema: postListSchema,
     signal,
   })
@@ -59,12 +59,12 @@ export function requestPostEditor(id: string, signal?: AbortSignal) {
 }
 
 export function requestPosts(
-  offset = 0,
+  cursor?: string,
   search = '',
   signal?: AbortSignal,
 ) {
   return get(PUBLIC_POSTS, {
-    params: parseRequest(postListQuerySchema, { offset, search }),
+    params: parseRequest(postListQuerySchema, { cursor, search }),
     responseSchema: postListSchema,
     signal,
   })

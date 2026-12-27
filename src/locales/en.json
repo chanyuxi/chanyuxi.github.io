@@ -212,6 +212,10 @@
       "settings": "Settings",
       "switchLanguage": "Choose language"
     },
+    "notice": {
+      "label": "Site notice",
+      "message": "This site has moved from Vercel Functions to a self-managed server for faster access. The site is under continuous maintenance and updates. Stay tuned!"
+    },
     "posts": {
       "all": "All posts",
       "clear": "Clear",

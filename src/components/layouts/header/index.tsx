@@ -33,13 +33,13 @@ export default function Header() {
             CHANYUXI
           </Button>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-4">
             <Menu items={items} />
-            <div className="hidden lg:flex">
+            <div className="flex items-center gap-0.5">
               <LanguagePicker placement="header" />
+              <ThemeToggle />
+              <AccountControl />
             </div>
-            <ThemeToggle />
-            <AccountControl />
           </div>
         </div>
       </div>

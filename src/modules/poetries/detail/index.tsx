@@ -1,18 +1,19 @@
 import type { LoaderFunctionArgs } from 'react-router'
 
 import { motion, useReducedMotion } from 'motion/react'
-import { redirect, useLoaderData } from 'react-router'
+import { useLoaderData } from 'react-router'
 
 import CompiledMarkdown from '@/components/common/compiled-markdown'
+import { redirectTo } from '@/router/redirect'
 
 import { getPoetryPost } from '../manifest'
 import { createPoetryItemVariants, createPoetryPageVariants } from '../motion'
 
-export async function loader({ params }: LoaderFunctionArgs) {
+export async function loader({ params, request }: LoaderFunctionArgs) {
   const post = getPoetryPost(params.catalog ?? '', params.slug ?? '')
 
   if (!post) {
-    throw redirect('/poetries/entrance')
+    throw redirectTo(request, '/poetries/entrance')
   }
 
   return { content: await post.loadContent() }

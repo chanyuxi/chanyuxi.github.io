@@ -1,5 +1,9 @@
+import type { LoaderFunctionArgs } from 'react-router'
+
 import { motion, useReducedMotion } from 'motion/react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, useLoaderData } from 'react-router'
+
+import { redirectTo } from '@/router/redirect'
 
 import { getPoetryCatalog } from '../manifest'
 import {
@@ -8,16 +12,21 @@ import {
   poetryHoverTransition,
 } from '../motion'
 
+export function loader({ params, request }: LoaderFunctionArgs) {
+  const poetryCatalog = getPoetryCatalog(params.catalog ?? '')
+
+  if (!poetryCatalog) {
+    throw redirectTo(request, '/poetries/entrance')
+  }
+
+  return poetryCatalog
+}
+
 export default function PoetryCatalog() {
-  const { catalog = '' } = useParams()
-  const poetryCatalog = getPoetryCatalog(catalog)
+  const poetryCatalog = useLoaderData<typeof loader>()
   const shouldReduceMotion = useReducedMotion()
   const pageVariants = createPoetryPageVariants(shouldReduceMotion)
   const itemVariants = createPoetryItemVariants(shouldReduceMotion)
-
-  if (!poetryCatalog) {
-    return <Navigate replace to="/poetries/entrance" />
-  }
 
   return (
     <motion.section

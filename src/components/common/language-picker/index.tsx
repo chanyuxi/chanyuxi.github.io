@@ -1,4 +1,4 @@
-import Globe from '~icons/lucide/globe'
+import Languages from '~icons/lucide/languages'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -6,8 +6,7 @@ import { supportedLanguages } from '@/libs/i18n'
 
 const triggers = {
   footer: { className: 'h-auto rounded-sm! text-xs underline', variant: 'quiet' },
-  header: { shape: 'full', size: 'icon', variant: 'ghost' },
-  menu: { size: 'menu', variant: 'menu-item' },
+  header: { shape: 'full', size: 'icon-sm', variant: 'ghost' },
 } as const
 
 export default function LanguagePicker({ placement }: { placement: keyof typeof triggers }) {
@@ -26,7 +25,7 @@ export default function LanguagePicker({ placement }: { placement: keyof typeof 
       onClick={() => nextLanguage && i18n.changeLanguage(nextLanguage)}
       title={label}
     >
-      {placement !== 'footer' && <Globe aria-hidden="true" className="size-4" />}
+      {placement !== 'footer' && <Languages aria-hidden="true" className="size-4" />}
       {placement !== 'header' && language}
     </Button>
   )

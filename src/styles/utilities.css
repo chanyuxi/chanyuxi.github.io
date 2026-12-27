@@ -12,6 +12,16 @@
   min-height: calc(100svh - 4.5rem);
 }
 
+@keyframes notice-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @utility hairline-divider {
   @apply h-px bg-hairline;
 }
