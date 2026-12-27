@@ -27,6 +27,38 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - name: Start private npm registry tunnel
+        env:
+          TUNNEL_KEY: ${{ secrets.NPM_REGISTRY_TUNNEL_KEY }}
+          TUNNEL_KNOWN_HOSTS: ${{ secrets.NPM_REGISTRY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$TUNNEL_KEY"
+          test -n "$TUNNEL_KNOWN_HOSTS"
+          umask 077
+          key="$RUNNER_TEMP/npm_registry_tunnel_key"
+          hosts="$RUNNER_TEMP/npm_registry_known_hosts"
+          printf '%s\n' "$TUNNEL_KEY" > "$key"
+          printf '%s\n' "$TUNNEL_KNOWN_HOSTS" > "$hosts"
+          ssh -fN -L 127.0.0.1:4873:127.0.0.1:4873 \
+            -i "$key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o ConnectTimeout=20 \
+            -o ExitOnForwardFailure=yes \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=4 \
+            -o UserKnownHostsFile="$hosts" \
+            -o StrictHostKeyChecking=yes \
+            deploy@110.40.228.75
+          for attempt in $(seq 1 15); do
+            if curl -fsS --max-time 3 http://127.0.0.1:4873/-/ping >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Private npm registry tunnel did not become ready" >&2
+          exit 1
       - run: pnpm install --frozen-lockfile
         env:
           HUSKY: '0'
