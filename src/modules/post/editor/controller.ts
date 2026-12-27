@@ -1,7 +1,7 @@
 import type { PostDraft } from './types'
-import type { PostEditor } from '@shared/contracts/posts'
+import type { PostEditor } from '@chanyuxi/blog-contracts/posts'
 
-import { PostErrorCode } from '@shared/contracts/posts'
+import { PostErrorCode } from '@chanyuxi/blog-contracts/posts'
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useBlocker, useNavigate, useParams } from 'react-router'
 

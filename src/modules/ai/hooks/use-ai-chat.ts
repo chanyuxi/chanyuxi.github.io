@@ -1,13 +1,11 @@
-import type { ChatMessage, ChatStreamEvent } from '../type'
+import type { ChatMessage } from '../type'
 
-import {
-  MAX_CHAT_CONTEXT_MESSAGES,
-  MAX_CHAT_MESSAGE_LENGTH,
-} from '@shared/constants/chat'
-import { apiErrorResponseSchema } from '@shared/contracts/api'
+import { MAX_CHAT_MESSAGE_LENGTH } from '@chanyuxi/blog-contracts/chat'
 import { type SubmitEvent, useEffect, useRef, useState } from 'react'
 
+import { ApiError, ApiErrorKind } from '@/api'
 import { errorKey } from '@/libs/error-key'
+import { requestStreamChat } from '@/services/chat/request'
 
 // Stream deltas are batched into ~16 state updates per second so the token
 // rate never dictates the render rate. The completion and error updates
@@ -41,7 +39,6 @@ export function useAIChat() {
     const userId = crypto.randomUUID()
     const replyId = crypto.randomUUID()
     let reply = ''
-    let failureMessage: null | string = null
     let flushTimer: ReturnType<typeof setTimeout> | undefined
     requestRef.current = controller
     setLoading(true)
@@ -75,73 +72,17 @@ export function useAIChat() {
     }
 
     try {
-      // Send up to ten completed exchanges plus the current question. Failed
-      // or unfinished replies stay visible but are excluded from AI context.
-      const context = messages
-        .filter(message => message.status === 'complete')
-        .slice(-(MAX_CHAT_CONTEXT_MESSAGES - 1))
-        .map(({ content, role }) => ({ content, role }))
-      const response = await fetch('/api/chat', {
-        body: JSON.stringify({ messages: [...context, { content: message, role: 'user' }] }),
-        headers: { 'Content-Type': 'application/json' },
-        method: 'POST',
-        signal: controller.signal,
-      })
-
-      if (!response.ok || !response.body) {
-        failureMessage = await readChatErrorMessage(response)
-        throw new Error(failureMessage)
-      }
-
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ''
-      let completed = false
-
-      // A network chunk can contain several events or part of a JSON line.
-      // Keep unfinished lines until the next chunk, including split UTF-8 text.
-      const readLine = (line: string) => {
-        if (!line.trim()) return
-        const event = JSON.parse(line) as ChatStreamEvent
-        if (event.type === 'error') throw new Error('AI stream failed')
-        if (event.type === 'done') {
-          completed = true
-          return
-        }
-        if (event.type !== 'delta' || typeof event.content !== 'string') {
-          throw new Error('Invalid AI stream event')
-        }
-        reply += event.content
+      const history = messages.filter(message => message.status === 'complete')
+      for await (const delta of requestStreamChat(history, message, controller.signal)) {
+        reply += delta
         if (flushTimer === undefined) {
           flushTimer = setTimeout(flushReply, STREAM_FLUSH_INTERVAL_MS)
         }
       }
 
-      try {
-        while (!completed) {
-          const { done, value } = await reader.read()
-          buffer += done ? decoder.decode() : decoder.decode(value, { stream: true })
-          const lines = buffer.split('\n')
-          buffer = lines.pop() ?? ''
-          for (const line of lines) {
-            readLine(line)
-            if (completed) break
-          }
-          if (done) {
-            if (buffer.trim()) readLine(buffer)
-            break
-          }
-        }
-      }
-      finally {
-        await reader.cancel().catch(() => {})
-        reader.releaseLock()
-      }
-
       // Commit any tail the throttle has not flushed yet, then finalize.
       cancelFlush()
 
-      if (!completed || !reply.trim()) throw new Error('AI reply was interrupted')
       setMessages(current => current.map(message =>
         message.id === replyId
           ? { ...message, content: reply, status: 'complete' }
@@ -151,7 +92,7 @@ export function useAIChat() {
       ))
       setInput('')
     }
-    catch {
+    catch (error) {
       cancelFlush()
 
       if (!controller.signal.aborted) {
@@ -165,9 +106,12 @@ export function useAIChat() {
         if (!reply.trim()) {
           setMessages(current => current.filter(message => message.id !== replyId))
         }
-        setError(failureMessage ?? (reply.trim()
-          ? 'replyInterrupted'
-          : 'replyFailed'))
+        if (error instanceof ApiError && error.kind === ApiErrorKind.Http) {
+          setError(errorKey(error, 'AI_UPSTREAM_FAILED'))
+        }
+        else {
+          setError(reply.trim() ? 'replyInterrupted' : 'replyFailed')
+        }
       }
       controller.abort()
     }
@@ -187,20 +131,4 @@ export function useAIChat() {
     messages,
     setInput,
   }
-}
-
-// Prefer the structured error body when the server rejects the request.
-async function readChatErrorMessage(response: Response) {
-  try {
-    const result = apiErrorResponseSchema.safeParse(await response.json())
-
-    if (result.success) {
-      return errorKey(result.data.error, 'AI_UPSTREAM_FAILED')
-    }
-  }
-  catch {
-    // The error body is not JSON; fall back to the generic message.
-  }
-
-  return 'AI_UPSTREAM_FAILED'
 }

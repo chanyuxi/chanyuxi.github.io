@@ -1,4 +1,4 @@
-import type { CompiledMarkdownNode } from '@shared/markdown/compile'
+import type { CompiledMarkdownNode } from '@chanyuxi/blog-contracts/markdown'
 
 import CompiledMarkdown from '@/components/common/compiled-markdown'
 import { cn } from '@/libs/utils'

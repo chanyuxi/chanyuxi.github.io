@@ -1,4 +1,4 @@
-import { MAX_PROFILE_BIO_LENGTH } from '@shared/constants/user-profiles'
+import { MAX_PROFILE_BIO_LENGTH } from '@chanyuxi/blog-contracts/profiles'
 import { z } from 'zod'
 
 export const bioFormSchema = z.object({

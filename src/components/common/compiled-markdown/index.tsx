@@ -1,4 +1,4 @@
-import type { CompiledMarkdownNode } from '@shared/markdown/compile'
+import type { CompiledMarkdownNode } from '@chanyuxi/blog-contracts/markdown'
 import type { ReactNode } from 'react'
 
 import { createElement } from 'react'

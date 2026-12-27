@@ -1,10 +1,10 @@
 import type { Extension } from '@codemirror/state'
 
+import { MAX_POST_CONTENT_LENGTH } from '@chanyuxi/blog-contracts/posts'
 import { markdown } from '@codemirror/lang-markdown'
 import { Annotation, Compartment, EditorState, Prec } from '@codemirror/state'
 import { oneDark } from '@codemirror/theme-one-dark'
 import { EditorView, placeholder } from '@codemirror/view'
-import { MAX_POST_CONTENT_LENGTH } from '@shared/constants/posts'
 import { basicSetup } from 'codemirror'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'

@@ -1,12 +1,12 @@
-import type { CompiledMarkdownNode } from '@shared/markdown/compile'
+import type { CompiledMarkdownNode } from '@chanyuxi/blog-contracts/markdown'
 
-import { compileMarkdown } from '@shared/markdown/compile'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorMessage } from '@/components/common/error-message'
 import { Alert } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
+import { compileMarkdown } from '@/libs/markdown/compile'
 
 import { PostContent } from '../../components/post-content'
 

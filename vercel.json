@@ -1,11 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/chat.ts": {
-      "maxDuration": 300
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "prod": true
     }
   },
-  "ignoreCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then git log -1 --pretty=%s | grep -qE '^chore: release v[0-9]' || exit 0; fi; exit 1",
   "rewrites": [
     {
       "source": "/((?![@_]|api/|.*\\.).*)",

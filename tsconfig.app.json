@@ -7,7 +7,7 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "paths": {
       "@/*": ["./src/*"],
-      "@shared/*": ["./shared/*"]
+      "zod": ["./node_modules/zod"]
     },
     "resolveJsonModule": true,
     "types": ["node"],
@@ -16,9 +16,6 @@
     "outDir": "./node_modules/.cache/types/app"
   },
   "include": [
-    "api",
-    "server",
-    "shared",
     "src",
     "src/locales/*.json",
     "node_modules/vite/client.d.ts",

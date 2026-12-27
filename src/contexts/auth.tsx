@@ -1,3 +1,5 @@
+import type { VerifiedUser } from '@chanyuxi/blog-contracts/auth'
+
 import { useQueryClient } from '@tanstack/react-query'
 import {
   createContext,
@@ -17,16 +19,10 @@ interface AuthContextType {
   signOut: () => Promise<void>
   signUp: (credentials: SignUpCredentials) => Promise<SignUpOutcome>
   status: AuthStatus
-  user: AuthUser | null
+  user: null | VerifiedUser
 }
 
 type AuthStatus = 'anonymous' | 'authenticated' | 'loading'
-
-interface AuthUser {
-  email: string
-  id: string
-  name: string
-}
 
 interface SignInCredentials {
   email: string
@@ -49,7 +45,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const queryClient = useQueryClient()
   const [isSigningOut, setIsSigningOut] = useState(false)
   const [status, setStatus] = useState<AuthStatus>('loading')
-  const [user, setUser] = useState<AuthUser | null>(null)
+  const [user, setUser] = useState<null | VerifiedUser>(null)
 
   useEffect(() => {
     let active = true
@@ -77,14 +73,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, [])
 
   const signIn = useCallback(async (credentials: SignInCredentials) => {
-    const { authClient, resetAccessToken } = await import('@/libs/auth')
+    const { authClient } = await import('@/libs/auth')
     const { error } = await authClient.signIn.email(credentials)
 
     if (error) {
       throw new Error(error.message || 'signInFailed')
     }
-
-    resetAccessToken()
 
     const sessionUser = await loadSessionUser()
 
@@ -99,24 +93,18 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const signUp = useCallback(async (
     credentials: SignUpCredentials,
   ): Promise<SignUpOutcome> => {
-    const { authClient, resetAccessToken } = await import('@/libs/auth')
-    const { data, error } = await authClient.signUp.email(credentials)
+    const { authClient } = await import('@/libs/auth')
+    const { error } = await authClient.signUp.email(credentials)
 
     if (error) {
       throw new Error(error.message || 'signUpFailed')
     }
 
     // Email verification may be enforced, in which case no session is issued.
-    if (!data || !('session' in data) || !data.session) {
-      return 'verification-pending'
-    }
-
-    resetAccessToken()
-
     const sessionUser = await loadSessionUser()
 
     if (!sessionUser) {
-      throw new Error('sessionFailed')
+      return 'verification-pending'
     }
 
     setUser(sessionUser)
@@ -129,11 +117,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
     setIsSigningOut(true)
 
     try {
-      const { authClient, resetAccessToken } = await import('@/libs/auth')
+      const { authClient } = await import('@/libs/auth')
 
       await authClient.signOut()
-      resetAccessToken()
-      queryClient.removeQueries({ queryKey: authQueryKeys.me() })
+      queryClient.removeQueries({ queryKey: authQueryKeys.all })
       setUser(null)
       setStatus('anonymous')
     }
@@ -164,7 +151,7 @@ export function useAuth() {
   return context
 }
 
-async function loadSessionUser(): Promise<AuthUser | null> {
+async function loadSessionUser(): Promise<null | VerifiedUser> {
   const { authClient } = await import('@/libs/auth')
   const { data } = await authClient.getSession()
 

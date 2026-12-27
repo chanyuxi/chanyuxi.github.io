@@ -1,6 +1,9 @@
-import type { PostEditor } from '@shared/contracts/posts'
+import type { PostEditor } from '@chanyuxi/blog-contracts/posts'
 
-import { MAX_POST_TAG_LENGTH, MAX_POST_TAGS } from '@shared/constants/posts'
+import {
+  MAX_POST_TAG_LENGTH,
+  MAX_POST_TAGS,
+} from '@chanyuxi/blog-contracts/posts'
 
 export interface PostDraft {
   contentMd: string

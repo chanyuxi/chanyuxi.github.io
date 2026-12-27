@@ -2,7 +2,7 @@ import type {
   CreatePostRequest,
   PostEditor,
   UpdatePostRequest,
-} from '@shared/contracts/posts'
+} from '@chanyuxi/blog-contracts/posts'
 import type { QueryClient } from '@tanstack/react-query'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -11,10 +11,10 @@ import { useAuth } from '@/contexts/auth'
 
 import { postMutationKeys, postQueryKeys } from './key'
 import {
-  createPost,
-  deletePost,
-  publishPost,
-  updatePost,
+  requestCreatePost,
+  requestDeletePost,
+  requestPublishPost,
+  requestUpdatePost,
 } from './request'
 
 export function useCreatePostMutation() {
@@ -22,7 +22,7 @@ export function useCreatePostMutation() {
   const { user } = useAuth()
 
   return useMutation({
-    mutationFn: (data: CreatePostRequest) => createPost(data),
+    mutationFn: (data: CreatePostRequest) => requestCreatePost(data),
     mutationKey: postMutationKeys.create(),
     onSuccess: (post) => {
       if (user) {
@@ -38,7 +38,7 @@ export function useDeletePostMutation(id: string) {
   const { user } = useAuth()
 
   return useMutation({
-    mutationFn: () => deletePost(id),
+    mutationFn: () => requestDeletePost(id),
     mutationKey: postMutationKeys.delete(id),
     onSuccess: () => {
       if (!user) return
@@ -62,7 +62,7 @@ export function usePublishPostMutation() {
 
   return useMutation({
     mutationFn: ({ id, version }: { id: string, version: number }) =>
-      publishPost(id, version),
+      requestPublishPost(id, version),
     mutationKey: postMutationKeys.publish(),
     onSuccess: (post, variables) => {
       if (user) {
@@ -82,7 +82,7 @@ export function useUpdatePostMutation(id: string) {
   const { user } = useAuth()
 
   return useMutation({
-    mutationFn: (data: UpdatePostRequest) => updatePost(id, data),
+    mutationFn: (data: UpdatePostRequest) => requestUpdatePost(id, data),
     mutationKey: postMutationKeys.update(id),
     onSuccess: (post) => {
       if (user) {

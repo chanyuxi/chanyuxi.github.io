@@ -1,5 +1,5 @@
+import { MAX_PROFILE_BIO_LENGTH } from '@chanyuxi/blog-contracts/profiles'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { MAX_PROFILE_BIO_LENGTH } from '@shared/constants/user-profiles'
 import { useEffect, useState } from 'react'
 import { useAvatarEditor } from 'react-avatar-editor'
 import { useForm } from 'react-hook-form'

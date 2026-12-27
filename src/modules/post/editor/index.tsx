@@ -1,5 +1,7 @@
-import { MAX_POST_TITLE_LENGTH } from '@shared/constants/posts'
-import { PostErrorCode } from '@shared/contracts/posts'
+import {
+  MAX_POST_TITLE_LENGTH,
+  PostErrorCode,
+} from '@chanyuxi/blog-contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'

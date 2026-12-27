@@ -4,6 +4,9 @@
     "useDefineForClassFields": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+    "paths": {
+      "zod": ["./node_modules/zod"]
+    },
     "allowImportingTsExtensions": true,
     "strict": true,
     "noFallthroughCasesInSwitch": true,

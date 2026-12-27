@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import { useSiteLikesQuery } from '@/services/site-likes/queries'
+import { useSiteLikesQuery } from '@/services/site-stats/queries'
 
 import { useBatchedLikeSubmission } from './use-batched-like-submission'
 import { useLikedToday } from './use-liked-today'
@@ -17,7 +17,7 @@ export function useSiteLikes() {
   }, [enqueueLike, markLikedToday])
 
   return {
-    count: data?.count ?? null,
+    count: data?.likes ?? null,
     hasLikedToday,
     isLoading,
     isSubmitting,

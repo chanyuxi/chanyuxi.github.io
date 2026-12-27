@@ -22,8 +22,12 @@ export default function App() {
         </AuthProvider>
       </ThemeProvider>
 
-      <Analytics />
-      <SpeedInsights />
+      {import.meta.env.VITE_ENABLE_VERCEL_ANALYTICS === 'true' && (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      )}
     </>
   )
 }

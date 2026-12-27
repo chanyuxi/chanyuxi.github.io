@@ -1,4 +1,7 @@
-import { POST_PAGE_SIZE } from '@shared/constants/posts'
+import {
+  POST_PAGE_SIZE,
+  postListQuerySchema,
+} from '@chanyuxi/blog-contracts/posts'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 
 import { useAuth } from '@/contexts/auth'
@@ -46,11 +49,13 @@ export function usePostQuery(slug: string) {
 
 /** Paginated public feed for the shared infinite-scroll trigger. */
 export function usePostsInfiniteQuery(search = '') {
+  const term = search.trim()
+
   return useInfiniteQuery({
     getNextPageParam: nextPageOffset,
     initialPageParam: 0,
-    queryFn: ({ pageParam, signal }) => requestPosts(pageParam, search, signal),
-    queryKey: postQueryKeys.listPages(search),
+    queryFn: ({ pageParam, signal }) => requestPosts(pageParam, term, signal),
+    queryKey: postQueryKeys.listPages(term),
     staleTime: 30_000,
   })
 }
@@ -60,5 +65,6 @@ function nextPageOffset(lastPage: { items: unknown[] }, allPages: Array<{ items:
     return undefined
   }
 
-  return allPages.reduce((total, page) => total + page.items.length, 0)
+  const offset = allPages.reduce((total, page) => total + page.items.length, 0)
+  return postListQuerySchema.safeParse({ offset }).success ? offset : undefined
 }

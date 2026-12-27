@@ -1,22 +1,38 @@
-import { useQuery } from '@tanstack/react-query'
+import { queryOptions, useQuery } from '@tanstack/react-query'
 
-import { siteStatsQueryKeys } from './key'
-import { recordSiteVisit } from './request'
+import { siteLikesQueryKeys, siteStatsQueryKeys } from './key'
+import { useRecordSiteVisit } from './mutations'
+import { requestSiteLikes, requestSiteStats } from './request'
 
-export function useSiteStatsQuery() {
+export const siteStatsOptions = queryOptions({
+  meta: { silent: true },
+  queryFn: ({ signal }) => requestSiteStats(signal),
+  queryKey: siteStatsQueryKeys.summary(),
+  refetchOnReconnect: false,
+  retry: false,
+  staleTime: 60_000,
+})
+
+export function useSiteLikesQuery() {
   return useQuery({
-    queryFn: async ({ signal }) => {
-      try {
-        return await recordSiteVisit(signal)
+    queryFn: async ({ client, queryKey, signal }) => {
+      // Share the homepage read. Revalidation only needs the likes counter.
+      if (!client.getQueryData(queryKey)) {
+        const summary = await client.fetchQuery(siteStatsOptions).catch(() => null)
+        if (summary) return { likes: summary.likes }
       }
-      catch {
-        // The homepage renders zero counts when the statistics request fails.
-        return null
-      }
+      return requestSiteLikes(signal)
     },
-    queryKey: siteStatsQueryKeys.summary(),
-    refetchOnReconnect: false,
-    retry: false,
+    queryKey: siteLikesQueryKeys.count(),
     staleTime: 60_000,
   })
+}
+
+export function useSiteStatsQuery() {
+  const { data, isPending } = useQuery(siteStatsOptions)
+  const visit = useRecordSiteVisit()
+
+  // A cached public summary may predate the write, regardless of response order.
+  const views = Math.max(data?.views ?? 0, visit?.views ?? 0)
+  return { data: { ...data, views }, isPending }
 }

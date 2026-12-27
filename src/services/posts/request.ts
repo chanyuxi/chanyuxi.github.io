@@ -1,70 +1,58 @@
 import type {
   CreatePostRequest,
-  PostList,
   UpdatePostRequest,
-} from '@shared/contracts/posts'
+} from '@chanyuxi/blog-contracts/posts'
 
 import {
   createPostRequestSchema,
   deletePostResponseSchema,
   postDetailSchema,
   postEditorSchema,
+  postIdSchema,
+  postListQuerySchema,
   postListSchema,
+  postSlugSchema,
   postSummarySchema,
   publishPostRequestSchema,
   updatePostRequestSchema,
-} from '@shared/contracts/posts'
+} from '@chanyuxi/blog-contracts/posts'
 
-import { get, post, request } from '@/api'
+import { del, get, parseRequest, patch, post } from '@/api'
 
-export function createPost(data: CreatePostRequest) {
-  return post('/api/posts', data, {
+const MY_POSTS = '/api/me/posts'
+const PUBLIC_POSTS = '/api/posts'
+
+export function requestCreatePost(data: CreatePostRequest) {
+  return post(MY_POSTS, data, {
     requestSchema: createPostRequestSchema,
-    requireAuth: true,
     responseSchema: postEditorSchema,
   })
 }
 
-export function deletePost(id: string) {
-  return request({
-    method: 'DELETE',
-    requireAuth: true,
+export function requestDeletePost(id: string) {
+  return del(requestPostPath(id), {
     responseSchema: deletePostResponseSchema,
-    url: `/api/posts/${id}`,
   })
 }
 
-export function publishPost(id: string, version: number) {
-  return post(
-    `/api/posts/${id}/publish`,
-    { version },
-    {
-      requestSchema: publishPostRequestSchema,
-      requireAuth: true,
-      responseSchema: postSummarySchema,
-    },
-  )
-}
-
-export function requestMyPosts(offset = 0, signal?: AbortSignal): Promise<PostList> {
-  return get('/api/posts/mine', {
-    params: { offset },
-    requireAuth: true,
+export function requestMyPosts(offset = 0, signal?: AbortSignal) {
+  return get(MY_POSTS, {
+    params: parseRequest(postListQuerySchema, { offset }),
     responseSchema: postListSchema,
     signal,
   })
 }
 
 export function requestPost(slug: string, signal?: AbortSignal) {
-  return get(`/api/posts/by-slug/${encodeURIComponent(slug)}`, {
+  const path = encodeURIComponent(parseRequest(postSlugSchema, slug))
+  return get(`${PUBLIC_POSTS}/${path}`, {
     responseSchema: postDetailSchema,
     signal,
   })
 }
 
 export function requestPostEditor(id: string, signal?: AbortSignal) {
-  return get(`/api/posts/${id}`, {
-    requireAuth: true,
+  return get(requestPostPath(id), {
     responseSchema: postEditorSchema,
     signal,
   })
@@ -74,21 +62,32 @@ export function requestPosts(
   offset = 0,
   search = '',
   signal?: AbortSignal,
-): Promise<PostList> {
-  return get('/api/posts', {
-    params: { offset, search: search || undefined },
+) {
+  return get(PUBLIC_POSTS, {
+    params: parseRequest(postListQuerySchema, { offset, search }),
     responseSchema: postListSchema,
     signal,
   })
 }
 
-export function updatePost(id: string, data: UpdatePostRequest) {
-  return request({
-    data,
-    method: 'PATCH',
+export function requestPublishPost(id: string, version: number) {
+  return post(
+    `${requestPostPath(id)}/publish`,
+    { version },
+    {
+      requestSchema: publishPostRequestSchema,
+      responseSchema: postSummarySchema,
+    },
+  )
+}
+
+export function requestUpdatePost(id: string, data: UpdatePostRequest) {
+  return patch(requestPostPath(id), data, {
     requestSchema: updatePostRequestSchema,
-    requireAuth: true,
     responseSchema: postEditorSchema,
-    url: `/api/posts/${id}`,
   })
+}
+
+function requestPostPath(id: string) {
+  return `${MY_POSTS}/${parseRequest(postIdSchema, id)}`
 }

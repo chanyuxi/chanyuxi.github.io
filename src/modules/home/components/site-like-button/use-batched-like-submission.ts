@@ -1,12 +1,10 @@
-import type { SiteLikes } from '@shared/contracts/site-likes'
+import type { SiteLikes } from '@chanyuxi/blog-contracts/site'
 
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { siteLikesQueryKeys } from '@/services/site-likes/key'
-import {
-  useIncrementSiteLikesMutation,
-} from '@/services/site-likes/mutations'
+import { siteLikesQueryKeys } from '@/services/site-stats/key'
+import { useIncrementSiteLikesMutation } from '@/services/site-stats/mutations'
 
 const SUBMISSION_DELAY_MS = 450
 
@@ -67,14 +65,14 @@ export function useBatchedLikeSubmission() {
         )
 
         queryClient.setQueryData<SiteLikes>(siteLikesQueryKeys.count(), {
-          count: siteLikes.count + remainingIncrement,
+          likes: siteLikes.likes + remainingIncrement,
         })
         commitPendingIncrement(remainingIncrement)
       },
       () => {
         const currentCount = queryClient.getQueryData<SiteLikes>(
           siteLikesQueryKeys.count(),
-        )?.count ?? 0
+        )?.likes ?? 0
         const remainingIncrement = Math.max(
           0,
           pendingIncrementRef.current - batch.increment,
@@ -82,7 +80,7 @@ export function useBatchedLikeSubmission() {
 
         shouldRevalidateRef.current = true
         queryClient.setQueryData<SiteLikes>(siteLikesQueryKeys.count(), {
-          count: Math.max(0, currentCount - batch.increment),
+          likes: Math.max(0, currentCount - batch.increment),
         })
         commitPendingIncrement(remainingIncrement)
       },
@@ -106,7 +104,7 @@ export function useBatchedLikeSubmission() {
     queryClient.setQueryData<SiteLikes>(
       siteLikesQueryKeys.count(),
       current => ({
-        count: (current?.count ?? 0) + 1,
+        likes: (current?.likes ?? 0) + 1,
       }),
     )
 

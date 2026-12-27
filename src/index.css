@@ -6,4 +6,4 @@
 
 @plugin '@tailwindcss/typography';
 
-@source '../shared/markdown/**/*.ts';
+@source '../src/libs/markdown/**/*.ts';

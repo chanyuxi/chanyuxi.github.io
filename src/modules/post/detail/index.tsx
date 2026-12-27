@@ -1,4 +1,4 @@
-import { PostErrorCode } from '@shared/contracts/posts'
+import { PostErrorCode } from '@chanyuxi/blog-contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import PenLine from '~icons/lucide/pen-line'
 import { type ReactNode, useEffect } from 'react'

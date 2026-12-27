@@ -1,4 +1,4 @@
-import type { PostStatus } from '@shared/constants/posts'
+import type { PostStatus } from '@chanyuxi/blog-contracts/posts'
 
 import Save from '~icons/lucide/save'
 import Send from '~icons/lucide/send'

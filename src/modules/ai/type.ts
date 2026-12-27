@@ -1,10 +1,6 @@
-export type ChatMessage = {
-  content: string
-  id: string
-  role: 'assistant' | 'user'
-  status: 'complete' | 'failed' | 'pending'
-}
+import type { ChatTurn } from '@chanyuxi/blog-contracts/chat'
 
-export type ChatStreamEvent
-  = | { content: string, type: 'delta' }
-    | { type: 'done' | 'error' }
+export type ChatMessage = {
+  id: string
+  status: 'complete' | 'failed' | 'pending'
+} & ChatTurn

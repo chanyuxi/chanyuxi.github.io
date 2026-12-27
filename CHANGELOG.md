@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.1 - 2026-12-27
+
+### Changed
+
+- Production runs from Docker;
+
+### Fixed
+
+- Posts, profiles, site counters, and chat now speak the same language as the new API.
+
 ## 0.12.0 - 2026-12-26
 
 ### Added
@@ -15,7 +25,7 @@
 
 ### Added
 
-- Upgrade the UI and implement extensive optimizations.
+- A fresh coat of paint across the UI, plus plenty of under-the-hood tidying.
 - Switch between English and Chinese. Poetry stays in Chinese.
 
 ## 0.10.1 - 2026-12-04

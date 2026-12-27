@@ -1,12 +1,12 @@
 import type { PostDraft } from './types'
-import type { PostStatus } from '@shared/constants/posts'
 import type {
   CreatePostRequest,
   PostEditor,
+  PostStatus,
   UpdatePostRequest,
-} from '@shared/contracts/posts'
+} from '@chanyuxi/blog-contracts/posts'
 
-import { toPostSlug } from '@shared/utils/post-slug'
+import { toPostSlug } from '@/libs/post-slug'
 
 import {
   draftFromPost,

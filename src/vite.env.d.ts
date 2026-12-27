@@ -4,7 +4,8 @@
 declare const __APP_VERSION__: string
 
 interface ImportMetaEnv {
-  readonly VITE_NEON_AUTH_URL: string
+  readonly VITE_API_BASE_URL?: string
+  readonly VITE_ENABLE_VERCEL_ANALYTICS?: string
 }
 
 declare module '*.md' {

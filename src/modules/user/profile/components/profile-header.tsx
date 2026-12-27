@@ -1,4 +1,4 @@
-import type { Me } from '@shared/contracts/auth'
+import type { Me } from '@chanyuxi/blog-contracts/profiles'
 
 import { useTranslation } from 'react-i18next'
 

@@ -1,4 +1,4 @@
-import type { PostSummary } from '@shared/contracts/posts'
+import type { PostSummary } from '@chanyuxi/blog-contracts/posts'
 
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'

@@ -15,12 +15,11 @@
   },
   "include": [
     "package.json",
-    "drizzle.config.ts",
     "vite.config.ts",
     "eslint.config.ts",
     "commitlint.config.ts",
     "build/**/*.ts",
     "scripts/**/*.ts",
-    "shared/markdown/**/*.ts"
+    "src/libs/markdown/**/*.ts"
   ]
 }

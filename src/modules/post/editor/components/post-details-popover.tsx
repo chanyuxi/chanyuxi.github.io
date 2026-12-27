@@ -1,9 +1,9 @@
-import type { PostStatus } from '@shared/constants/posts'
+import type { PostStatus } from '@chanyuxi/blog-contracts/posts'
 
 import {
   MAX_POST_DESCRIPTION_LENGTH,
   POST_SLUG_MAX_LENGTH,
-} from '@shared/constants/posts'
+} from '@chanyuxi/blog-contracts/posts'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 

@@ -1,6 +1,6 @@
 import type { RefObject, SubmitEvent } from 'react'
 
-import { MAX_CHAT_MESSAGE_LENGTH } from '@shared/constants/chat'
+import { MAX_CHAT_MESSAGE_LENGTH } from '@chanyuxi/blog-contracts/chat'
 import ArrowUp from '~icons/lucide/arrow-up'
 import { useTranslation } from 'react-i18next'
 

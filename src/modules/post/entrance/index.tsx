@@ -1,4 +1,4 @@
-import { MAX_POST_SEARCH_LENGTH } from '@shared/constants/posts'
+import { MAX_POST_SEARCH_LENGTH } from '@chanyuxi/blog-contracts/posts'
 import Search from '~icons/lucide/search'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'

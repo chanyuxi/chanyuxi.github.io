@@ -1,15 +1,28 @@
-import type { AxiosRequestConfig } from 'axios'
 import type { ZodType } from 'zod'
 
-export interface ApiRequestConfig<TResponse, TData = unknown>
-  extends AxiosRequestConfig<TData> {
-  requestSchema?: ZodType<TData>
-  requireAuth?: boolean
-  responseSchema: ZodType<TResponse>
+import { ApiError } from './error'
+
+export interface ApiBodyConfig<TResponse, TData> extends ApiRequestConfig<TResponse> {
+  keepalive?: boolean
+  requestSchema: ZodType<TData>
 }
 
-export interface ApiSchemaConfig<TResponse = unknown, TData = unknown> {
-  requestSchema?: ZodType<TData>
-  requireAuth?: boolean
-  responseSchema?: ZodType<TResponse>
+export interface ApiRequestConfig<TResponse> {
+  responseSchema: ZodType<TResponse>
+  signal?: AbortSignal
+}
+
+export function parseRequest<T>(schema: ZodType<T>, data: unknown) {
+  const result = schema.safeParse(data)
+
+  if (!result.success) {
+    throw ApiError.contract('The API request has an invalid format', {
+      fields: result.error.issues.map(issue => ({
+        code: issue.code,
+        path: issue.path.join('.'),
+      })),
+    })
+  }
+
+  return result.data
 }

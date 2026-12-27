@@ -1,7 +1,16 @@
-import { meSchema } from '@shared/contracts/auth'
+import type { ProfileSetupRequest } from '@chanyuxi/blog-contracts/profiles'
 
-import { get } from '@/api'
+import { meSchema, profileSetupRequestSchema } from '@chanyuxi/blog-contracts/profiles'
+
+import { get, put } from '@/api'
+
+export function requestCompleteProfileSetup(data: ProfileSetupRequest) {
+  return put('/api/me/profile', data, {
+    requestSchema: profileSetupRequestSchema,
+    responseSchema: meSchema,
+  })
+}
 
 export function requestMe(signal?: AbortSignal) {
-  return get('/api/me', { requireAuth: true, responseSchema: meSchema, signal })
+  return get('/api/me', { responseSchema: meSchema, signal })
 }

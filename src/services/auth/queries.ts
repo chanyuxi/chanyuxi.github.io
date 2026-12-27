@@ -6,8 +6,7 @@ import { authQueryKeys } from './key'
 import { requestMe } from './request'
 
 export function useMe() {
-  const { status } = useAuth()
-  const me = useMeQuery({ enabled: status === 'authenticated' })
+  const me = useMeQuery()
   const role = me.data?.profile.role
 
   return {
@@ -20,17 +19,16 @@ export function useMe() {
 // `enabled` lets the global profile gate subscribe only for authenticated
 // visitors, so anonymous traffic never triggers a doomed 401 request.
 export function useMeQuery(options?: { enabled?: boolean }) {
-  const { enabled = true } = options ?? {}
+  const { user } = useAuth()
 
   return useQuery({
-    enabled,
+    enabled: Boolean(user) && options?.enabled !== false,
     // Guards render cached data instantly while navigating between pages;
     // sign-out removes the entry so nothing survives across sessions.
     queryFn: ({ signal }) => requestMe(signal),
-    queryKey: authQueryKeys.me(),
+    queryKey: authQueryKeys.me(user?.id ?? 'anonymous'),
     // A rejected session is not transient, so retrying only multiplies
-    // doomed 401s. The axios interceptor still retries once when a fresh
-    // token actually differs (the sign-out-in-another-tab case).
+    // doomed 401s while the browser holds no valid session cookie.
     retry: false,
     // The profile page also observes this query beneath ProfileGate.
     // Retrying a failed query on mount would repeatedly remount that page.
