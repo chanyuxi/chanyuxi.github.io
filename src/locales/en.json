@@ -273,11 +273,12 @@
       "zoom": "Adjust photo size"
     },
     "skills": {
-      "crossPlatform": "Mobile & cross-platform",
-      "data": "Data processing",
+      "engineering": "Engineering",
+      "frameworks": "Frameworks",
+      "languages": "Languages",
+      "styling": "Styling",
       "title": "Technical skills",
-      "validation": "Data validation",
-      "web": "Web development",
+      "tools": "Tools",
       "years_one": "{{count}} year",
       "years_other": "{{count}} years"
     },

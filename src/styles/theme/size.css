@@ -1,0 +1,22 @@
+@theme {
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  --tracking-display: -0.04em;
+  --tracking-display-hero: -0.045em;
+  --tracking-section: -0.035em;
+  --tracking-label: 0.16em;
+  --tracking-navigation: 0.18em;
+  --tracking-eyebrow: 0.2em;
+  --tracking-poetry: 0.42em;
+
+  --grid-template-columns-hero: 14fr 11fr;
+  --grid-template-columns-section: 0.55fr 1.45fr;
+  --grid-template-columns-experience-meta: 11rem 1fr;
+}
+
+:root:lang(zh) {
+  --tracking-section: 0.025em;
+}

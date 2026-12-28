@@ -311,11 +311,12 @@
       "zoom": "调整头像大小"
     },
     "skills": {
-      "crossPlatform": "移动与跨端",
-      "data": "数据处理",
+      "engineering": "工程化",
+      "frameworks": "框架",
+      "languages": "语言",
+      "styling": "样式",
       "title": "专业技能",
-      "validation": "数据校验",
-      "web": "Web 开发",
+      "tools": "工具",
       "years_other": "{{count}} 年"
     },
     "product": {

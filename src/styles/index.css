@@ -1,5 +1,9 @@
 @import './fonts.css';
-@import './theme.css';
+@import './theme/color.css';
+@import './theme/size.css';
+@import './theme/shadow.css';
+@import './theme/misc.css';
 @import './base.css';
 @import './components.css';
 @import './utilities.css';
+@import './keyframes.css';

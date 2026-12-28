@@ -67,6 +67,7 @@ export function ExperienceSection() {
   )
 }
 
+// TODO: 收到 src\modules\introduction\config.ts 统一管理
 function getCareer(t: TFunction) {
   return [
     {
