@@ -1,6 +1,6 @@
 export const postQueryKeys = {
   all: ['posts'] as const,
-  detail: (slug: string) => [...postQueryKeys.all, 'detail', slug] as const,
+  detail: (id: string) => [...postQueryKeys.all, 'detail', id] as const,
   // Private data is scoped by user id so one account's cached posts can
   // never render for another signed-in account.
   editor: (userId: string, id: string) =>

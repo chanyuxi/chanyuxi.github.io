@@ -100,10 +100,6 @@ export function usePostEditorController() {
     dispatch({ type: 'change-title', value })
   }
 
-  function updateSlug(value: string) {
-    dispatch({ type: 'change-slug', value })
-  }
-
   function handleWriteError(error: unknown, fallback: 'editor.publishFailed' | 'editor.saveFailed') {
     const code = error instanceof ApiError ? error.code : null
 
@@ -112,9 +108,7 @@ export function usePostEditorController() {
       conflict: code === ApiErrorCode.VersionConflict,
       message: code === ApiErrorCode.VersionConflict
         ? 'editor.versionConflict'
-        : code === ApiErrorCode.LimitExceeded
-          ? 'editor.postLimit'
-          : fallback,
+        : fallback,
       type: 'set-error',
     })
   }
@@ -175,7 +169,7 @@ export function usePostEditorController() {
       dispatch({ status: published.status, type: 'publish-succeeded' })
       setPublishOpen(false)
       bypassBlockerRef.current = true
-      navigate(`/post/${published.slug}`)
+      navigate(`/post/${published.id}`)
       window.setTimeout(() => {
         bypassBlockerRef.current = false
       }, 0)
@@ -258,7 +252,6 @@ export function usePostEditorController() {
     setPublishOpen,
     status,
     updateDraft,
-    updateSlug,
     updateTitle,
   }
 }

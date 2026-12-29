@@ -59,6 +59,32 @@
       "title": "A little chat with AI",
       "waiting": "Waiting for AI to reply"
     },
+    "comments": {
+      "cancel": "Cancel",
+      "collapseReplies": "Hide replies",
+      "count_one": "{{count}} comment",
+      "count_other": "{{count}} comments",
+      "createFailed": "Your comment didn't go through. Try again.",
+      "delete": "Delete",
+      "deleteFailed": "Couldn't delete that comment. Try again.",
+      "deleteHint": "It will disappear from the post, along with any replies to it.",
+      "deleteTitle": "Delete this comment?",
+      "empty": "No comments yet. Start the conversation.",
+      "expandReplies_one": "Show {{count}} reply",
+      "expandReplies_other": "Show {{count}} replies",
+      "loadFailed": "Couldn't load comments right now.",
+      "moreFailed": "Couldn't load more comments right now.",
+      "parentMissing": "That comment is gone, so this reply couldn't be posted.",
+      "placeholder": "Write a comment…",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply…",
+      "replySubmit": "Post reply",
+      "replyingTo": "Replying to {{name}}",
+      "signIn": "Sign in",
+      "signInPrompt": "Sign in to join the conversation.",
+      "submit": "Post comment",
+      "title": "Comments"
+    },
     "common": {
       "cancel": "Cancel",
       "close": "Close",
@@ -110,8 +136,6 @@
       "openSave": "Save…",
       "placeholder": "Start writing here—Markdown is supported…",
       "postDescription": "Post excerpt",
-      "postLimit": "You've hit the {{MAX_POSTS_PER_USER}}-post limit.",
-      "postSlug": "Post link suffix",
       "postTags": "Post tags",
       "preview": "Preview",
       "previewFailed": "Couldn't render the preview right now. Try again in a moment.",
@@ -124,7 +148,6 @@
       "saveDraft": "Save as draft",
       "saveFailed": "That post didn't save. Give it another go.",
       "separate": "Separate multiple tags with commas",
-      "slug": "Link suffix",
       "summary": "Tell readers in a sentence or two what this post is about.",
       "tags": "Tags",
       "title": "Post title",
@@ -201,6 +224,10 @@
     "notice": {
       "label": "Site notice",
       "message": "This site has moved from Vercel Functions to a self-managed server for faster access. The site is under continuous maintenance and updates. Stay tuned!"
+    },
+    "postLike": {
+      "like": "Like",
+      "liked": "Liked"
     },
     "posts": {
       "all": "All posts",

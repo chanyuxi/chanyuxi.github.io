@@ -1,6 +1,5 @@
 import type {
   CreatePostRequest,
-  PostEditor,
   UpdatePostRequest,
 } from '@chanyuxi/blog-contracts/posts'
 import type { QueryClient } from '@tanstack/react-query'
@@ -46,14 +45,10 @@ export function useDeletePostMutation(id: string) {
       if (!user) return
 
       const editorKey = postQueryKeys.editor(user.id, id)
-      const previous = queryClient.getQueryData<PostEditor>(editorKey)
 
       queryClient.removeQueries({ queryKey: editorKey })
       invalidateMine(queryClient, user.id)
-
-      if (previous?.status === 'published') {
-        invalidatePublished(queryClient, previous.slug)
-      }
+      invalidatePublished(queryClient, id)
     },
   })
 }
@@ -75,7 +70,7 @@ export function usePublishPostMutation() {
         invalidateMine(queryClient, user.id)
       }
 
-      invalidatePublished(queryClient, post.slug)
+      invalidatePublished(queryClient, post.id)
     },
   })
 }
@@ -91,18 +86,13 @@ export function useUpdatePostMutation(id: string) {
     onSuccess: (post) => {
       if (user) {
         const editorKey = postQueryKeys.editor(user.id, post.id)
-        const previous = queryClient.getQueryData<PostEditor>(editorKey)
 
         queryClient.setQueryData(editorKey, post)
         invalidateMine(queryClient, user.id)
-
-        if (previous?.slug !== post.slug && previous?.status === 'published') {
-          queryClient.removeQueries({ queryKey: postQueryKeys.detail(previous.slug) })
-        }
       }
 
       if (post.status === 'published') {
-        invalidatePublished(queryClient, post.slug)
+        invalidatePublished(queryClient, post.id)
       }
     },
   })
@@ -114,7 +104,7 @@ function invalidateMine(queryClient: QueryClient, userId: string) {
   })
 }
 
-function invalidatePublished(queryClient: QueryClient, slug: string) {
+function invalidatePublished(queryClient: QueryClient, id: string) {
   void queryClient.invalidateQueries({ queryKey: postQueryKeys.list() })
-  void queryClient.invalidateQueries({ queryKey: postQueryKeys.detail(slug) })
+  void queryClient.invalidateQueries({ queryKey: postQueryKeys.detail(id) })
 }

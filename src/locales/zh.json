@@ -59,6 +59,32 @@
       "title": "和 AI 聊聊",
       "waiting": "正在等待 AI 回复"
     },
+    "comments": {
+      "cancel": "取消",
+      "collapseReplies": "收起回复",
+      "count_one": "{{count}} 条评论",
+      "count_other": "{{count}} 条评论",
+      "createFailed": "评论未能发表，请重试。",
+      "delete": "删除",
+      "deleteFailed": "评论未能删除，请重试。",
+      "deleteHint": "删除后，这条评论及其回复都会从文章下消失。",
+      "deleteTitle": "删除这条评论？",
+      "empty": "还没有评论，来聊两句吧。",
+      "expandReplies_one": "展开 {{count}} 条回复",
+      "expandReplies_other": "展开 {{count}} 条回复",
+      "loadFailed": "暂时无法加载评论。",
+      "moreFailed": "暂时无法加载更多评论。",
+      "parentMissing": "要回复的评论已经不存在，无法发表回复。",
+      "placeholder": "写下你的评论…",
+      "reply": "回复",
+      "replyPlaceholder": "写下回复…",
+      "replySubmit": "发表回复",
+      "replyingTo": "回复 {{name}}",
+      "signIn": "登录",
+      "signInPrompt": "登录后参与评论。",
+      "submit": "发表评论",
+      "title": "评论"
+    },
     "common": {
       "cancel": "取消",
       "close": "关闭",
@@ -110,8 +136,6 @@
       "openSave": "保存…",
       "placeholder": "从这里写起，支持 Markdown…",
       "postDescription": "文章摘要",
-      "postLimit": "已达到 {{MAX_POSTS_PER_USER}} 篇文章的上限。",
-      "postSlug": "文章链接后缀",
       "postTags": "文章标签",
       "preview": "预览",
       "previewFailed": "暂时无法预览，请稍后重试。",
@@ -124,7 +148,6 @@
       "saveDraft": "存为草稿",
       "saveFailed": "文章未能保存，请重试。",
       "separate": "多个标签用英文逗号分隔",
-      "slug": "链接后缀",
       "summary": "用一两句话，告诉读者这篇文章写了什么。",
       "tags": "标签",
       "title": "文章标题",
@@ -201,6 +224,10 @@
     "notice": {
       "label": "站点公告",
       "message": "本站已从 Vercel Function 模式迁移至自管理服务器，提升访问速度。站点持续维护和更新中，敬请期待！"
+    },
+    "postLike": {
+      "like": "点赞",
+      "liked": "已赞"
     },
     "posts": {
       "all": "全部文章",

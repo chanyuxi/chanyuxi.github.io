@@ -5,7 +5,6 @@ import { createInstance, type i18n as I18n } from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 
-import { MAX_POSTS_PER_USER } from '@/constants/posts'
 import en from '@/locales/en.json'
 import zh from '@/locales/zh.json'
 import { MIN_PASSWORD_LENGTH } from '@/modules/auth/config'
@@ -29,7 +28,6 @@ const options = {
   interpolation: {
     defaultVariables: {
       MAX_CHAT_MESSAGE_LENGTH,
-      MAX_POSTS_PER_USER,
       MAX_PROFILE_BIO_LENGTH,
       MAX_SITE_LIKES_INCREMENT,
       MIN_PASSWORD_LENGTH,

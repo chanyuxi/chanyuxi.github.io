@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/auth'
 import { useMe } from '@/services/me/queries'
 import { usePostQuery } from '@/services/posts/queries'
 
+import { PostActions, PostComments } from '../components'
 import { PostContent } from '../components/post-content'
 import { formatPostDate } from '../utils'
 
@@ -20,8 +21,8 @@ const postActionClass = 'inline-flex min-h-10 items-center gap-2 text-sm text-fo
 export default function PostDetail() {
   const { i18n, t } = useTranslation()
   const locale = i18n.language
-  const { slug = '' } = useParams<{ slug: string }>()
-  const postQuery = usePostQuery(slug)
+  const { id = '' } = useParams<{ id: string }>()
+  const postQuery = usePostQuery(id)
   const { status, user } = useAuth()
   const me = useMe()
   const post = postQuery.data
@@ -46,7 +47,8 @@ export default function PostDetail() {
   }
   else if (isError || !post) {
     const isMissing = postQuery.error instanceof ApiError
-      && postQuery.error.code === ApiErrorCode.NotFound
+      && (postQuery.error.code === ApiErrorCode.NotFound
+        || postQuery.error.code === ApiErrorCode.InvalidRequest)
 
     content = (
       <div className="pt-6">
@@ -90,6 +92,12 @@ export default function PostDetail() {
         </header>
 
         <PostContent className="mt-7 sm:mt-8" content={post.content} />
+        <PostActions
+          commentCount={post.commentCount}
+          likeCount={post.likeCount}
+          postId={post.id}
+        />
+        <PostComments commentCount={post.commentCount} postId={post.id} />
       </>
     )
   }

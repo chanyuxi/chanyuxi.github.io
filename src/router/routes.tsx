@@ -106,7 +106,7 @@ export const routes = [
               {
                 handle: routeMetadata.posts,
                 lazy: lazyRoute(() => import('@/modules/post/detail')),
-                path: ':slug',
+                path: ':id',
               },
             ],
             handle: routeMetadata.posts,

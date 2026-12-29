@@ -38,12 +38,12 @@ export function usePostEditorQuery(id: string) {
   })
 }
 
-export function usePostQuery(slug: string) {
+export function usePostQuery(id: string) {
   return useQuery({
-    enabled: Boolean(slug),
+    enabled: Boolean(id),
     meta: { skipGlobalHandler: true },
-    queryFn: ({ signal }) => requestPost(slug, signal),
-    queryKey: postQueryKeys.detail(slug),
+    queryFn: ({ signal }) => requestPost(id, signal),
+    queryKey: postQueryKeys.detail(id),
     staleTime: 30_000,
   })
 }

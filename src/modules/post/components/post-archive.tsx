@@ -72,7 +72,7 @@ function PostArchiveItem({
         rowClass,
         'group min-w-0 rounded-sm wrap-anywhere transition-colors duration-300 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted-foreground motion-reduce:transition-none',
       )}
-      to={isPublished ? `/post/${post.slug}` : `/post/editor/${post.id}`}
+      to={isPublished ? `/post/${post.id}` : `/post/editor/${post.id}`}
     >
       <div className="min-w-0 lg:col-start-1 lg:row-start-1">
         <h2

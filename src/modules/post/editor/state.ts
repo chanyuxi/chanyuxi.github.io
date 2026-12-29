@@ -6,7 +6,6 @@ import type {
   UpdatePostRequest,
 } from '@chanyuxi/blog-contracts/posts'
 
-import { toPostSlug } from './lib/post-slug'
 import {
   draftFromPost,
   EMPTY_DRAFT,
@@ -20,7 +19,6 @@ export interface PostEditorState {
   errorMessage: null | string
   hasConflict: boolean
   savedDraft: PostDraft
-  slugTouched: boolean
   status: PostStatus
   version: number
 }
@@ -31,7 +29,6 @@ export const INITIAL_EDITOR_STATE: PostEditorState = {
   errorMessage: null,
   hasConflict: false,
   savedDraft: EMPTY_DRAFT,
-  slugTouched: false,
   status: 'draft',
   version: 0,
 }
@@ -42,7 +39,6 @@ type PostEditorAction
     | { post: PostEditor, submitted: PostDraft, type: 'save-succeeded' }
     | { post: PostEditor, type: 'load-server' }
     | { status: PostStatus, type: 'publish-succeeded' }
-    | { type: 'change-slug', value: string }
     | { type: 'change-title', value: string }
     | { type: 'clear-error' }
     | { type: 'reset' }
@@ -51,7 +47,6 @@ export function createPostPayload(draft: PostDraft): CreatePostRequest {
   return {
     contentMd: draft.contentMd,
     description: draft.description.trim() || undefined,
-    slug: toPostSlug(draft.slug || draft.title),
     tags: parseTags(draft.tags),
     title: draft.title.trim(),
   }
@@ -65,14 +60,12 @@ export function createUpdatePostPayload(
   const payload: UpdatePostRequest = { version }
   const description = draft.description.trim() || null
   const savedDescription = savedDraft.description.trim() || null
-  const slug = toPostSlug(draft.slug || draft.title)
   const tags = parseTags(draft.tags)
   const savedTags = parseTags(savedDraft.tags)
   const title = draft.title.trim()
 
   if (draft.contentMd !== savedDraft.contentMd) payload.contentMd = draft.contentMd
   if (description !== savedDescription) payload.description = description
-  if (slug !== savedDraft.slug) payload.slug = slug
   if (!areEqual(tags, savedTags)) payload.tags = tags
   if (title !== savedDraft.title) payload.title = title
 
@@ -86,22 +79,10 @@ export function postEditorReducer(
   switch (action.type) {
     case 'change-draft':
       return { ...state, draft: { ...state.draft, ...action.patch } }
-    case 'change-slug':
-      return {
-        ...state,
-        draft: { ...state.draft, slug: action.value },
-        slugTouched: true,
-      }
     case 'change-title':
       return {
         ...state,
-        draft: {
-          ...state.draft,
-          slug: state.slugTouched
-            ? state.draft.slug
-            : toPostSlug(action.value),
-          title: action.value,
-        },
+        draft: { ...state.draft, title: action.value },
       }
     case 'clear-error':
       return { ...state, errorMessage: null }
@@ -115,7 +96,6 @@ export function postEditorReducer(
         errorMessage: null,
         hasConflict: false,
         savedDraft: server,
-        slugTouched: true,
         status: action.post.status,
         version: action.post.version,
       }
@@ -134,7 +114,6 @@ export function postEditorReducer(
         errorMessage: null,
         hasConflict: false,
         savedDraft: server,
-        slugTouched: true,
         status: action.post.status,
         version: action.post.version,
       }

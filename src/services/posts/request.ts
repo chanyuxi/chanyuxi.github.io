@@ -11,7 +11,6 @@ import {
   postIdSchema,
   postListQuerySchema,
   postListSchema,
-  postSlugSchema,
   postSummarySchema,
   publishPostRequestSchema,
   updatePostRequestSchema,
@@ -40,8 +39,8 @@ export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
   })
 }
 
-export function requestPost(slug: string, signal?: AbortSignal) {
-  const path = encodeURIComponent(parseRequest(postSlugSchema, slug))
+export function requestPost(id: string, signal?: AbortSignal) {
+  const path = encodeURIComponent(parseRequest(postIdSchema, id))
   return get(`/api/posts/${path}`, {
     responseSchema: postDetailSchema,
     signal,

@@ -59,7 +59,6 @@ export default function PostEditorPage() {
     setPublishOpen,
     status,
     updateDraft,
-    updateSlug,
     updateTitle,
   } = controller
 
@@ -70,7 +69,8 @@ export default function PostEditorPage() {
   if (id && postQuery.isError && !postQuery.data) {
     const isUnavailable = postQuery.error instanceof ApiError
       && (postQuery.error.code === ApiErrorCode.Forbidden
-        || postQuery.error.code === ApiErrorCode.NotFound)
+        || postQuery.error.code === ApiErrorCode.NotFound
+        || postQuery.error.code === ApiErrorCode.InvalidRequest)
 
     return (
       <section className={editorFrame}>
@@ -113,6 +113,7 @@ export default function PostEditorPage() {
                     </p>
                     <PostDetailsPopover
                       description={draft.description}
+                      id={id}
                       isNew={isNew}
                       onDescriptionChange={value => updateDraft({ description: value })}
                       onOpenChange={setDetailsOpen}
@@ -120,10 +121,8 @@ export default function PostEditorPage() {
                         setDetailsOpen(false)
                         setDeleteOpen(true)
                       }}
-                      onSlugChange={updateSlug}
                       onTagsChange={value => updateDraft({ tags: value })}
                       open={detailsOpen}
-                      slug={draft.slug}
                       status={status}
                       tags={draft.tags}
                     />
