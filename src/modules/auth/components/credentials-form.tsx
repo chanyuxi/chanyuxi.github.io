@@ -12,8 +12,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { useAuth } from '@/contexts/auth'
-import { errorKey } from '@/libs/error-key'
+import { AuthError, useAuth } from '@/contexts/auth'
 
 import { MIN_PASSWORD_LENGTH } from '../config'
 import {
@@ -73,7 +72,7 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
     }
     catch (error) {
       setError('root.server', {
-        message: errorKey(error, 'authUnavailable'),
+        message: error instanceof AuthError ? error.key : 'auth.authUnavailable',
       })
     }
   }

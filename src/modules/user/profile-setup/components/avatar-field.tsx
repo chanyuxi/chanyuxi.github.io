@@ -61,13 +61,13 @@ export function AvatarField({
     }
 
     if (!AVATAR_SOURCE_MIME_TYPES.includes(file.type as typeof AVATAR_SOURCE_MIME_TYPES[number])) {
-      toast('avatarFormat', { immediately: true })
+      toast('profile.avatarFormat', { immediately: true })
 
       return
     }
 
     if (file.size > MAX_AVATAR_SOURCE_BYTES) {
-      toast('avatarTooLarge', { immediately: true })
+      toast('profile.avatarTooLarge', { immediately: true })
 
       return
     }
@@ -88,7 +88,7 @@ export function AvatarField({
               image={image}
               onLoadFailure={() => {
                 onImageChange(null)
-                toast('avatarLoadFailed', { immediately: true })
+                toast('profile.avatarLoadFailed', { immediately: true })
               }}
               ref={editorRef}
               rotate={rotate}

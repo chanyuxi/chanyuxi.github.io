@@ -5,7 +5,7 @@ import { useRecordSiteVisit } from './mutations'
 import { requestSiteLikes, requestSiteStats } from './request'
 
 export const siteStatsOptions = queryOptions({
-  meta: { silent: true },
+  meta: { skipGlobalHandler: true },
   queryFn: ({ signal }) => requestSiteStats(signal),
   queryKey: siteStatsQueryKeys.summary(),
   refetchOnReconnect: false,

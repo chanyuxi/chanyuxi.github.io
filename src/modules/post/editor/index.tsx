@@ -1,7 +1,5 @@
-import {
-  MAX_POST_TITLE_LENGTH,
-  PostErrorCode,
-} from '@chanyuxi/blog-contracts/posts'
+import { ApiErrorCode } from '@chanyuxi/blog-contracts/api'
+import { MAX_POST_TITLE_LENGTH } from '@chanyuxi/blog-contracts/posts'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -71,8 +69,8 @@ export default function PostEditorPage() {
 
   if (id && postQuery.isError && !postQuery.data) {
     const isUnavailable = postQuery.error instanceof ApiError
-      && (postQuery.error.code === PostErrorCode.Forbidden
-        || postQuery.error.code === PostErrorCode.NotFound)
+      && (postQuery.error.code === ApiErrorCode.Forbidden
+        || postQuery.error.code === ApiErrorCode.NotFound)
 
     return (
       <section className={editorFrame}>

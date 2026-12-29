@@ -6,7 +6,7 @@ import { useAIChat } from './hooks/use-ai-chat'
 
 export default function AIChat() {
   const { t } = useTranslation()
-  const { error, handleSubmit, input, inputRef, loading, messages, setInput } = useAIChat()
+  const { error, handleStop, handleSubmit, input, inputRef, loading, messages, setInput } = useAIChat()
 
   return (
     <section className="section-spacing">
@@ -21,6 +21,7 @@ export default function AIChat() {
           inputRef={inputRef}
           loading={loading}
           onChange={setInput}
+          onStop={handleStop}
           onSubmit={handleSubmit}
         />
       </div>

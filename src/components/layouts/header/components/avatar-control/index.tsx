@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/popover'
 import { useAuth } from '@/contexts/auth'
 import { toast } from '@/libs/toast'
-import { useMeQuery } from '@/services/auth/queries'
+import { useMeQuery } from '@/services/me/queries'
 
 export default function AvatarControl() {
   const { t } = useTranslation()
@@ -35,7 +35,7 @@ export default function AvatarControl() {
       await signOut()
     }
     catch {
-      toast('signOutFailed', { immediately: true })
+      toast('auth.signOutFailed', { immediately: true })
     }
   }
 

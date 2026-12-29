@@ -1,4 +1,4 @@
-import { PostErrorCode } from '@chanyuxi/blog-contracts/posts'
+import { ApiErrorCode } from '@chanyuxi/blog-contracts/api'
 import ArrowLeft from '~icons/lucide/arrow-left'
 import PenLine from '~icons/lucide/pen-line'
 import { type ReactNode, useEffect } from 'react'
@@ -9,7 +9,7 @@ import { ApiError } from '@/api'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/contexts/auth'
-import { useMe } from '@/services/auth/queries'
+import { useMe } from '@/services/me/queries'
 import { usePostQuery } from '@/services/posts/queries'
 
 import { PostContent } from '../components/post-content'
@@ -46,7 +46,7 @@ export default function PostDetail() {
   }
   else if (isError || !post) {
     const isMissing = postQuery.error instanceof ApiError
-      && postQuery.error.code === PostErrorCode.NotFound
+      && postQuery.error.code === ApiErrorCode.NotFound
 
     content = (
       <div className="pt-6">

@@ -14,8 +14,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
-import { errorKey } from '@/libs/error-key'
-import { useCompleteProfileSetupMutation } from '@/services/auth/mutations'
+import { useCompleteProfileSetupMutation } from '@/services/me/mutations'
 
 import {
   AVATAR_EXPORT_QUALITY,
@@ -90,9 +89,9 @@ export function SetupForm({ returnTo }: SetupFormProps) {
       : undefined
 
     mutation.mutate({ avatar, bio: values.bio }, {
-      onError: (error) => {
+      onError: () => {
         setError('root.server', {
-          message: errorKey(error, 'profileSaveFailed'),
+          message: 'profile.profileSaveFailed',
         })
       },
       onSuccess: () => {

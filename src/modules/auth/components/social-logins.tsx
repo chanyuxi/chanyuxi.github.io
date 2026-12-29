@@ -27,7 +27,7 @@ export function SocialLogins() {
           aria-label={t(`auth.${label}`)}
           className={cn('bg-muted ring-2 ring-background', hover)}
           key={label}
-          onClick={() => toast('inDevelopment', { immediately: true })}
+          onClick={() => toast('auth.inDevelopment', { immediately: true })}
           size="icon-sm"
           type="button"
           variant="muted"

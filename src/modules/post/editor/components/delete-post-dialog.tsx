@@ -35,7 +35,7 @@ export function DeletePostDialog({
         </DialogHeader>
         <DialogFooter>
           <Button onClick={() => onOpenChange(false)} variant="outline">
-            {t('editor.cancel')}
+            {t('common.cancel')}
           </Button>
           <Button loading={isDeleting} onClick={onDelete} variant="destructive">
             {t('editor.delete')}

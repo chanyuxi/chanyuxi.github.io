@@ -1,12 +1,14 @@
 import { chatStreamEventSchema } from '@chanyuxi/blog-contracts/chat'
 
-import { ApiError, ApiErrorKind } from '@/api'
+import { ApiError, ApiErrorKind } from '@/api/error'
 
 /** NDJSON chunks can split both UTF-8 characters and event boundaries. */
 export async function* readChatStream(
   body: ReadableStream<Uint8Array>,
   requestId?: string,
+  status?: number,
 ) {
+  const details = { requestId, status }
   const reader = body.getReader()
   const decoder = new TextDecoder()
   let buffer = ''
@@ -21,15 +23,13 @@ export async function* readChatStream(
 
       for (const line of lines) {
         if (!line.trim()) continue // Heartbeat
-        const event = parseEvent(line, requestId)
+        const event = parseEvent(line, details)
         if (event.type === 'error') {
-          throw new ApiError('Chat stream failed', ApiErrorKind.Stream, {
-            requestId,
-          })
+          throw new ApiError('Chat stream failed', ApiErrorKind.Stream, details)
         }
         if (event.type === 'done') {
           if (!hasText)
-            throw ApiError.contract('Empty chat reply', { requestId })
+            throw new ApiError('Empty chat reply', ApiErrorKind.Contract, details)
           return
         }
 
@@ -38,30 +38,27 @@ export async function* readChatStream(
       }
 
       if (done)
-        throw new ApiError(
-          'Chat stream ended before completion',
-          ApiErrorKind.Stream,
-          { requestId },
-        )
+        throw new ApiError('Chat stream ended before completion', ApiErrorKind.Stream, details)
     }
   }
   finally {
-    await reader.cancel().catch(() => {})
+    void reader.cancel().catch(() => {})
     reader.releaseLock()
   }
 }
 
-function parseEvent(line: string, requestId?: string) {
+function parseEvent(line: string, details: { requestId?: string, status?: number }) {
   let value: unknown
   try {
     value = JSON.parse(line)
   }
-  catch {
-    throw ApiError.contract('Invalid chat event JSON', { requestId })
+  catch (cause) {
+    throw new ApiError('Invalid chat event JSON', ApiErrorKind.Contract, { ...details, cause })
   }
 
   const result = chatStreamEventSchema.safeParse(value)
-  if (!result.success)
-    throw ApiError.contract('Invalid chat event', { requestId })
+  if (!result.success) {
+    throw new ApiError('Invalid chat event', ApiErrorKind.Contract, { ...details, cause: result.error })
+  }
   return result.data
 }

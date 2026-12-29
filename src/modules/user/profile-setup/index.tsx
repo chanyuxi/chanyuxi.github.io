@@ -1,8 +1,8 @@
 import { useLocation } from 'react-router'
 
-import { getReturnTo } from '@/libs/return-location'
 import { AuthRedirect, AuthRouteLoading } from '@/router/components/auth-route'
-import { useMeQuery } from '@/services/auth/queries'
+import { getReturnTo } from '@/router/return-location'
+import { useMeQuery } from '@/services/me/queries'
 
 import { SetupForm } from './components/setup-form'
 

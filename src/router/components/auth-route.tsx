@@ -5,7 +5,7 @@ import { use, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 
 import { useAuth } from '@/contexts/auth'
-import { getReturnTo } from '@/libs/return-location'
+import { getReturnTo } from '@/router/return-location'
 
 import { ProfileBlockedContext } from './profile-gate'
 

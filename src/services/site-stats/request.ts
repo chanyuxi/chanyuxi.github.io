@@ -7,10 +7,8 @@ import {
 
 import { get, post } from '@/api'
 
-const SITE_LIKES_ENDPOINT = '/api/site/likes'
-
 export function requestIncrementSiteLikes(increment: number) {
-  return post(SITE_LIKES_ENDPOINT, { increment }, {
+  return post('/api/site/likes', { increment }, {
     keepalive: true,
     requestSchema: incrementSiteLikesRequestSchema,
     responseSchema: siteLikesSchema,
@@ -22,7 +20,7 @@ export function requestRecordSiteVisit() {
 }
 
 export function requestSiteLikes(signal?: AbortSignal) {
-  return get(SITE_LIKES_ENDPOINT, { responseSchema: siteLikesSchema, signal })
+  return get('/api/site/likes', { responseSchema: siteLikesSchema, signal })
 }
 
 export function requestSiteStats(signal?: AbortSignal) {

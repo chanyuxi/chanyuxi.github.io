@@ -1,4 +1,4 @@
-import { useMeQuery } from '@/services/auth/queries'
+import { useMeQuery } from '@/services/me/queries'
 
 import { ActivitySection } from './components/activity-section'
 import { ErrorState } from './components/error-state'

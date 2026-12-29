@@ -18,7 +18,7 @@ export function useIncrementSiteLikesMutation() {
 
 export function useRecordSiteVisit() {
   const { data, mutate } = useMutation({
-    meta: { silent: true },
+    meta: { skipGlobalHandler: true },
     mutationFn: recordVisitIfDue,
     retry: false,
   })

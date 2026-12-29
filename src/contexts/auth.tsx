@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react'
 
-import { authQueryKeys } from '@/services/auth/key'
+import { meQueryKeys } from '@/services/me/key'
 
 interface AuthContextType {
   isSigningOut: boolean
@@ -38,6 +38,16 @@ interface SignUpCredentials {
 // Returned when sign-up succeeds but the service issues no session, which
 // happens when email verification is enforced for new accounts.
 type SignUpOutcome = 'authenticated' | 'verification-pending'
+
+export class AuthError extends Error {
+  constructor(
+    readonly key: 'auth.sessionFailed' | 'auth.signInFailed' | 'auth.signUpFailed',
+    cause?: unknown,
+  ) {
+    super(key, { cause })
+    this.name = 'AuthError'
+  }
+}
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
@@ -77,13 +87,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const { error } = await authClient.signIn.email(credentials)
 
     if (error) {
-      throw new Error(error.message || 'signInFailed')
+      throw new AuthError('auth.signInFailed', error)
     }
 
     const sessionUser = await loadSessionUser()
 
     if (!sessionUser) {
-      throw new Error('sessionFailed')
+      throw new AuthError('auth.sessionFailed')
     }
 
     setUser(sessionUser)
@@ -97,7 +107,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const { error } = await authClient.signUp.email(credentials)
 
     if (error) {
-      throw new Error(error.message || 'signUpFailed')
+      throw new AuthError('auth.signUpFailed', error)
     }
 
     // Email verification may be enforced, in which case no session is issued.
@@ -119,8 +129,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
     try {
       const { authClient } = await import('@/libs/auth')
 
-      await authClient.signOut()
-      queryClient.removeQueries({ queryKey: authQueryKeys.all })
+      const { error } = await authClient.signOut()
+      if (error) throw error
+      queryClient.removeQueries({ queryKey: meQueryKeys.all })
       setUser(null)
       setStatus('anonymous')
     }
@@ -153,7 +164,8 @@ export function useAuth() {
 
 async function loadSessionUser(): Promise<null | VerifiedUser> {
   const { authClient } = await import('@/libs/auth')
-  const { data } = await authClient.getSession()
+  const { data, error } = await authClient.getSession()
+  if (error) throw new AuthError('auth.sessionFailed', error)
 
   return data
     ? {

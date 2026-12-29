@@ -49,14 +49,10 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
           setCompiledSource(contentMd)
           setError(null)
         })
-        .catch((reason: unknown) => {
+        .catch(() => {
           if (!current) return
 
-          setError(
-            reason instanceof Error
-              ? reason.message
-              : 'previewFailed',
-          )
+          setError('editor.previewFailed')
         })
         .finally(() => {
           if (current) setIsCompiling(false)

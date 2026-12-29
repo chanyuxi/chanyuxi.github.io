@@ -5,10 +5,10 @@ export const bioFormSchema = z.object({
   bio: z
     .string()
     .trim()
-    .min(1, 'bioRequired')
+    .min(1, 'profile.bioRequired')
     .max(
       MAX_PROFILE_BIO_LENGTH,
-      'bioLength',
+      'profile.bioLength',
     ),
 })
 

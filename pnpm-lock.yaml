@@ -170,8 +170,8 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@chanyuxi/blog-contracts':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.0
+        version: 0.2.0
       '@codemirror/lang-markdown':
         specifier: ^6.5.2
         version: 6.5.2
@@ -713,8 +713,8 @@ packages:
     resolution: {integrity: sha512-q/ThtP9gcnEP6xlv7LrY26C2mHqdGBti/MmOVngt/M/oIGYkssmQGxPK9WzBNt2juVcH/vml2WQ+ra8LXYOTaA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@chanyuxi/blog-contracts@0.1.0':
-    resolution: {integrity: sha512-3IWe5NGGq6ZR1DUeQqvHyzRKwZy1oVWpSQWQETLniKucpOlthMdP4gkGNz2Rkzub2D9dM9Og/F3CUUK1GUnnnA==, tarball: http://127.0.0.1:4873/@chanyuxi/blog-contracts/-/blog-contracts-0.1.0.tgz}
+  '@chanyuxi/blog-contracts@0.2.0':
+    resolution: {integrity: sha512-SG+bHOqz8DU4Q7eU3xuRpA17AZS2C5VoYinDrVBC25QTbKGWhVEepn7e4DgwXy00N35oJ/SLd5gCsIB2I26S0w==, tarball: http://127.0.0.1:4873/@chanyuxi/blog-contracts/-/blog-contracts-0.2.0.tgz}
 
   '@chanyuxi/eslint-waltz@1.4.0':
     resolution: {integrity: sha512-Vm7eWn07uVcvlmasSV4RTXncuZ0XIGkoxziRNF8lfRgTXMFyXNiclAF+g0TzFpYmQWXav5zt8as5qxAoWIx3Gw==, tarball: http://127.0.0.1:4873/@chanyuxi/eslint-waltz/-/eslint-waltz-1.4.0.tgz}
@@ -5747,7 +5747,7 @@ snapshots:
       '@changesets/types': 7.0.0
       human-id: 4.2.1
 
-  '@chanyuxi/blog-contracts@0.1.0':
+  '@chanyuxi/blog-contracts@0.2.0':
     dependencies:
       zod: 4.6.7
 

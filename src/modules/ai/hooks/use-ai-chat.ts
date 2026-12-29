@@ -1,10 +1,10 @@
 import type { ChatMessage } from '../type'
 
+import { ApiErrorCode } from '@chanyuxi/blog-contracts/api'
 import { MAX_CHAT_MESSAGE_LENGTH } from '@chanyuxi/blog-contracts/chat'
 import { type SubmitEvent, useEffect, useRef, useState } from 'react'
 
-import { ApiError, ApiErrorKind } from '@/api'
-import { errorKey } from '@/libs/error-key'
+import { ApiError, ApiErrorKind } from '@/api/error'
 import { requestStreamChat } from '@/services/chat/request'
 
 // Stream deltas are batched into ~16 state updates per second so the token
@@ -20,7 +20,12 @@ export function useAIChat() {
   const requestRef = useRef<AbortController | null>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
-  useEffect(() => () => requestRef.current?.abort(), [])
+  const handleStop = () => requestRef.current?.abort()
+
+  useEffect(() => () => {
+    requestRef.current?.abort()
+    requestRef.current = null
+  }, [])
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -31,7 +36,7 @@ export function useAIChat() {
 
     const message = input.trim()
     if (!message || input.length > MAX_CHAT_MESSAGE_LENGTH) {
-      setError('chatLength')
+      setError('chat.chatLength')
       return
     }
 
@@ -57,20 +62,15 @@ export function useAIChat() {
 
     // Deltas accumulate in `reply`; flushes apply the latest text at a
     // fixed interval instead of once per token.
-    const cancelFlush = () => {
-      if (flushTimer !== undefined) {
-        clearTimeout(flushTimer)
-        flushTimer = undefined
-      }
-    }
-
     const flushReply = () => {
       flushTimer = undefined
+      if (controller.signal.aborted) return
       setMessages(current => current.map(message =>
         message.id === replyId ? { ...message, content: reply } : message,
       ))
     }
 
+    let status: ChatMessage['status'] = 'complete'
     try {
       const history = messages.filter(message => message.status === 'complete')
       for await (const delta of requestStreamChat(history, message, controller.signal)) {
@@ -79,51 +79,37 @@ export function useAIChat() {
           flushTimer = setTimeout(flushReply, STREAM_FLUSH_INTERVAL_MS)
         }
       }
-
-      // Commit any tail the throttle has not flushed yet, then finalize.
-      cancelFlush()
-
-      setMessages(current => current.map(message =>
-        message.id === replyId
-          ? { ...message, content: reply, status: 'complete' }
-          : message.id === userId
-            ? { ...message, status: 'complete' }
-            : message,
-      ))
-      setInput('')
     }
     catch (error) {
-      cancelFlush()
-
-      if (!controller.signal.aborted) {
-        setMessages(current => current.map(message =>
-          message.id === replyId
-            ? { ...message, content: reply, status: 'failed' }
-            : message.id === userId
-              ? { ...message, status: 'failed' }
-              : message,
-        ))
-        if (!reply.trim()) {
-          setMessages(current => current.filter(message => message.id !== replyId))
-        }
-        if (error instanceof ApiError && error.kind === ApiErrorKind.Http) {
-          setError(errorKey(error, 'AI_UPSTREAM_FAILED'))
-        }
-        else {
-          setError(reply.trim() ? 'replyInterrupted' : 'replyFailed')
-        }
+      if (error instanceof ApiError && error.kind === ApiErrorKind.Canceled) {
+        status = 'canceled'
       }
-      controller.abort()
+      else {
+        status = 'failed'
+        setError(chatErrorMessage(error, Boolean(reply.trim())))
+      }
     }
     finally {
-      requestRef.current = null
-      setLoading(false)
-      inputRef.current?.focus()
+      clearTimeout(flushTimer)
     }
+
+    if (requestRef.current !== controller) return
+
+    // Commit the unflushed tail, but never keep an empty assistant bubble.
+    setMessages(current => current.flatMap<ChatMessage>((item) => {
+      if (item.id === userId) return { ...item, status }
+      if (item.id !== replyId) return item
+      return reply.trim() ? { ...item, content: reply, status } : []
+    }))
+    if (status === 'complete') setInput('')
+    requestRef.current = null
+    setLoading(false)
+    inputRef.current?.focus()
   }
 
   return {
     error,
+    handleStop,
     handleSubmit,
     input,
     inputRef,
@@ -131,4 +117,17 @@ export function useAIChat() {
     messages,
     setInput,
   }
+}
+
+function chatErrorMessage(error: unknown, hasReply: boolean) {
+  if (hasReply) return 'chat.replyInterrupted'
+  if (error instanceof ApiError) {
+    if (error.code === ApiErrorCode.InvalidRequest) return 'chat.invalidChatRequest'
+    if (
+      error.kind === ApiErrorKind.Timeout
+      || error.code === ApiErrorCode.ServiceUnavailable
+      || error.code === ApiErrorCode.RateLimited
+    ) return 'chat.chatUnavailable'
+  }
+  return 'chat.replyFailed'
 }

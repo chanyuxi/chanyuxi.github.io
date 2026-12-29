@@ -2,8 +2,8 @@ import { createContext } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 
 import { useAuth } from '@/contexts/auth'
-import { type AuthLocationState } from '@/libs/return-location'
-import { useMeQuery } from '@/services/auth/queries'
+import { type AuthLocationState } from '@/router/return-location'
+import { useMeQuery } from '@/services/me/queries'
 
 const PROFILE_SETUP_PATH = '/profile-setup'
 

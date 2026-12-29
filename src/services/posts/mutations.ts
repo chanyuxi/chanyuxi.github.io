@@ -22,6 +22,7 @@ export function useCreatePostMutation() {
   const { user } = useAuth()
 
   return useMutation({
+    meta: { skipGlobalHandler: true },
     mutationFn: (data: CreatePostRequest) => requestCreatePost(data),
     mutationKey: postMutationKeys.create(),
     onSuccess: (post) => {
@@ -38,6 +39,7 @@ export function useDeletePostMutation(id: string) {
   const { user } = useAuth()
 
   return useMutation({
+    meta: { skipGlobalHandler: true },
     mutationFn: () => requestDeletePost(id),
     mutationKey: postMutationKeys.delete(id),
     onSuccess: () => {
@@ -61,6 +63,7 @@ export function usePublishPostMutation() {
   const { user } = useAuth()
 
   return useMutation({
+    meta: { skipGlobalHandler: true },
     mutationFn: ({ id, version }: { id: string, version: number }) =>
       requestPublishPost(id, version),
     mutationKey: postMutationKeys.publish(),
@@ -82,6 +85,7 @@ export function useUpdatePostMutation(id: string) {
   const { user } = useAuth()
 
   return useMutation({
+    meta: { skipGlobalHandler: true },
     mutationFn: (data: UpdatePostRequest) => requestUpdatePost(id, data),
     mutationKey: postMutationKeys.update(id),
     onSuccess: (post) => {

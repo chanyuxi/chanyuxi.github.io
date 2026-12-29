@@ -6,8 +6,7 @@ import type {
   UpdatePostRequest,
 } from '@chanyuxi/blog-contracts/posts'
 
-import { toPostSlug } from '@/libs/post-slug'
-
+import { toPostSlug } from './lib/post-slug'
 import {
   draftFromPost,
   EMPTY_DRAFT,

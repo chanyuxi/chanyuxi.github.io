@@ -9,6 +9,7 @@
   ],
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "noEmit": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
     "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],

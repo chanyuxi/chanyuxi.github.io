@@ -10,14 +10,9 @@ import en from '@/locales/en.json'
 import zh from '@/locales/zh.json'
 import { MIN_PASSWORD_LENGTH } from '@/modules/auth/config'
 
-// Chinese has only the "other" plural category.
-type ChineseMessages = {
-  [Group in keyof typeof en.translation]: Omit<typeof en.translation[Group], `${string}_one`>
-}
-
 const resources = {
   en,
-  zh: zh satisfies { errors: typeof en.errors, translation: ChineseMessages },
+  zh,
 }
 
 export const supportedLanguages = Object.keys(resources)
@@ -47,7 +42,7 @@ const options = {
 
 const detector = new LanguageDetector()
 export const i18n: I18n = createInstance().use(detector).use(initReactI18next)
-void i18n.init({
+i18n.init({
   ...options,
   detection: {
     caches: [],
@@ -62,4 +57,4 @@ i18n.on('languageChanged', language => detector.cacheUserLanguage(language, ['lo
 
 // Poetry shares the resources, but never reads or overwrites the visitor's preference.
 export const poetryI18n: I18n = createInstance()
-void poetryI18n.init({ ...options, lng: 'zh' })
+poetryI18n.init({ ...options, lng: 'zh' })
