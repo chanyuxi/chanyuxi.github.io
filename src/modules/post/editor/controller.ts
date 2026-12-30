@@ -1,13 +1,12 @@
 import type { PostDraft } from './types'
 import type { PostEditor } from '@chanyuxi/blog-contracts/posts'
 
-import { PostErrorCode } from '@chanyuxi/blog-contracts/posts'
+import { ApiErrorCode } from '@chanyuxi/blog-contracts/api'
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useBlocker, useNavigate, useParams } from 'react-router'
 
 import { ApiError } from '@/api'
 import { useAuth } from '@/contexts/auth'
-import { errorKey } from '@/libs/error-key'
 import {
   useCreatePostMutation,
   useDeletePostMutation,
@@ -101,8 +100,17 @@ export function usePostEditorController() {
     dispatch({ type: 'change-title', value })
   }
 
-  function updateSlug(value: string) {
-    dispatch({ type: 'change-slug', value })
+  function handleWriteError(error: unknown, fallback: 'editor.publishFailed' | 'editor.saveFailed') {
+    const code = error instanceof ApiError ? error.code : null
+
+    setPublishOpen(false)
+    dispatch({
+      conflict: code === ApiErrorCode.VersionConflict,
+      message: code === ApiErrorCode.VersionConflict
+        ? 'editor.versionConflict'
+        : fallback,
+      type: 'set-error',
+    })
   }
 
   async function saveDraft(): Promise<null | PostEditor> {
@@ -110,9 +118,10 @@ export function usePostEditorController() {
 
     if (!draft.title.trim()) {
       dispatch({
-        message: 'titleRequired',
+        message: 'editor.titleRequired',
         type: 'set-error',
       })
+
       return null
     }
 
@@ -139,12 +148,8 @@ export function usePostEditorController() {
       return saved
     }
     catch (error) {
-      dispatch({
-        conflict: error instanceof ApiError
-          && error.code === PostErrorCode.Conflict,
-        message: errorKey(error, 'saveFailed'),
-        type: 'set-error',
-      })
+      handleWriteError(error, 'editor.saveFailed')
+
       return null
     }
   }
@@ -166,16 +171,13 @@ export function usePostEditorController() {
       dispatch({ status: published.status, type: 'publish-succeeded' })
       setPublishOpen(false)
       bypassBlockerRef.current = true
-      navigate(`/post/${published.slug}`)
+      navigate(`/post/${published.id}`)
       window.setTimeout(() => {
         bypassBlockerRef.current = false
       }, 0)
     }
     catch (error) {
-      dispatch({
-        message: errorKey(error, 'publishFailed'),
-        type: 'set-error',
-      })
+      handleWriteError(error, 'editor.publishFailed')
     }
     finally {
       setIsPublishing(false)
@@ -199,9 +201,10 @@ export function usePostEditorController() {
         bypassBlockerRef.current = false
       }, 0)
     }
-    catch (error) {
+    catch {
+      setDeleteOpen(false)
       dispatch({
-        message: errorKey(error, 'deleteFailed'),
+        message: 'editor.deleteFailed',
         type: 'set-error',
       })
     }
@@ -219,7 +222,7 @@ export function usePostEditorController() {
       // Keep the local draft and the conflict notice; stale cached data
       // must not masquerade as "the latest" after a failed refresh.
       dispatch({
-        message: 'reloadFailed',
+        message: 'editor.reloadFailed',
         type: 'set-error',
       })
     }
@@ -251,7 +254,6 @@ export function usePostEditorController() {
     setPublishOpen,
     status,
     updateDraft,
-    updateSlug,
     updateTitle,
   }
 }

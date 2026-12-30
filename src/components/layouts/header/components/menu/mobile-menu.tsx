@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-import LanguagePicker from '@/components/common/language-picker'
 import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
@@ -24,23 +23,29 @@ export default function MobileMenu({ items }: MobileMenuProps) {
 
   // Open after mount so the drawer plays its enter animation on lazy load.
   useEffect(() => {
+    // eslint-disable-next-line @eslint-react/hooks-extra/no-direct-set-state-in-use-effect
     setOpen(true)
   }, [])
 
   return (
-    <Sheet onOpenChange={setOpen} open={open}>
-      <SheetTrigger
-        render={(
-          <Button
-            aria-label={t('nav.menu')}
-            className="lg:hidden"
-            shape="full"
-            size="icon"
-            variant="ghost"
-          />
-        )}
+    <Sheet
+      onOpenChange={setOpen}
+      open={open}
+    >
+      <SheetTrigger render={(
+        <Button
+          aria-label={t('nav.menu')}
+          className="lg:hidden"
+          shape="full"
+          size="icon"
+          variant="ghost"
+        />
+      )}
       >
-        <MenuIcon aria-hidden="true" className="size-4" />
+        <MenuIcon
+          aria-hidden="true"
+          className="size-4"
+        />
       </SheetTrigger>
 
       <SheetContent className="w-72">
@@ -69,7 +74,6 @@ export default function MobileMenu({ items }: MobileMenuProps) {
               {item.name}
             </SheetClose>
           ))}
-          <LanguagePicker placement="menu" />
         </div>
       </SheetContent>
     </Sheet>

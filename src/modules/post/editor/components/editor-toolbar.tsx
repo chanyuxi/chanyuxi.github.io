@@ -54,7 +54,10 @@ export function EditorToolbar({ disabled, onCommand }: EditorToolbarProps) {
           type="button"
           variant="ghost"
         >
-          <Icon aria-hidden="true" className="size-4" />
+          <Icon
+            aria-hidden="true"
+            className="size-4"
+          />
         </Button>
       ))}
     </div>

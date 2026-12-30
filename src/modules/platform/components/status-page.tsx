@@ -30,7 +30,10 @@ export function StatusPage(props: StatusPageProps) {
             {description}
           </p>
           <div className="mt-8 flex justify-center">
-            <Link className={buttonVariants({ size: 'lg' })} to="/">
+            <Link
+              className={buttonVariants({ size: 'lg' })}
+              to="/"
+            >
               <ArrowLeft data-icon="inline-start" />
               {t('status.home')}
             </Link>

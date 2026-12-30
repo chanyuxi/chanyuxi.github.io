@@ -31,7 +31,10 @@ export function EditorStats({ className, contentMd }: EditorStatsProps) {
   ]
 
   return (
-    <aside aria-label={t('stats.label')} className={className}>
+    <aside
+      aria-label={t('stats.label')}
+      className={className}
+    >
       <Card>
         <CardHeader>
           <h2 className="text-base font-medium text-ink dark:text-stone-50">{t('stats.title')}</h2>
@@ -39,7 +42,10 @@ export function EditorStats({ className, contentMd }: EditorStatsProps) {
         <CardContent>
           <dl className="space-y-4">
             {metrics.map(metric => (
-              <div className="flex items-baseline justify-between gap-4" key={metric.label}>
+              <div
+                className="flex items-baseline justify-between gap-4"
+                key={metric.label}
+              >
                 <dt className="text-sm text-foreground/80">{metric.label}</dt>
                 <dd className="font-medium text-ink tabular-nums dark:text-stone-50">{metric.value}</dd>
               </div>

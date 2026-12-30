@@ -22,15 +22,18 @@ declare module '*.md' {
 
 declare module '*.md?raw' {
   const content: string
+
   export default content
 }
 
 declare module '*.md?content' {
   const content: import('./components/common/compiled-markdown').CompiledMarkdownNode[]
+
   export default content
 }
 
 declare module '*.md?frontmatter' {
   const frontmatter: Record<string, unknown>
+
   export default frontmatter
 }

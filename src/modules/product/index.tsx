@@ -15,15 +15,24 @@ export default function ProductIndex() {
         </div>
       </section>
 
-      <section aria-labelledby="professional-work-heading" className="bg-canvas-soft section-spacing dark:bg-dark-elevated">
+      <section
+        aria-labelledby="professional-work-heading"
+        className="bg-canvas-soft section-spacing dark:bg-dark-elevated"
+      >
         <div className="base-container">
-          <h2 className="font-serif text-3xl leading-tight font-normal tracking-section text-ink sm:text-4xl dark:text-stone-50" id="professional-work-heading">
+          <h2
+            className="font-serif text-3xl leading-tight font-normal tracking-section text-ink sm:text-4xl dark:text-stone-50"
+            id="professional-work-heading"
+          >
             {t('product.professionalWork')}
           </h2>
 
           <div className="mt-8">
             {featuredProjects.map(project => (
-              <article className="py-7 sm:py-8" key={project.slug}>
+              <article
+                className="py-7 sm:py-8"
+                key={project.slug}
+              >
                 <h3 className="font-serif text-2xl leading-tight font-normal tracking-section text-ink sm:text-3xl dark:text-stone-50">
                   {t(project.name)}
                 </h3>

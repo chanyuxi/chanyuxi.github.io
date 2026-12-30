@@ -71,6 +71,7 @@ function insertLink(view: EditorView, image: boolean, placeholder: string) {
       head: urlStart + 'https://'.length,
     },
   })
+
   view.focus()
 }
 
@@ -147,5 +148,6 @@ function wrapSelection(
       head: from + before.length + selected.length,
     },
   })
+
   view.focus()
 }

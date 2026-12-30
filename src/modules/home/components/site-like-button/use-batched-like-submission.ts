@@ -67,6 +67,7 @@ export function useBatchedLikeSubmission() {
         queryClient.setQueryData<SiteLikes>(siteLikesQueryKeys.count(), {
           likes: siteLikes.likes + remainingIncrement,
         })
+
         commitPendingIncrement(remainingIncrement)
       },
       () => {
@@ -82,6 +83,7 @@ export function useBatchedLikeSubmission() {
         queryClient.setQueryData<SiteLikes>(siteLikesQueryKeys.count(), {
           likes: Math.max(0, currentCount - batch.increment),
         })
+
         commitPendingIncrement(remainingIncrement)
       },
     )

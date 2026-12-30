@@ -1,51 +1,43 @@
 import { useTranslation } from 'react-i18next'
 
-const skillGroups = [
-  {
-    items: [
-      { name: 'React / TypeScript', years: 4 },
-      { name: 'Vue', years: 4 },
-      { name: 'JavaScript / jQuery' },
-    ],
-    title: 'skills.web',
-  },
-  {
-    items: [
-      { name: 'React Native / Expo', years: 1 },
-      { name: 'Kotlin' },
-      { name: 'UniApp / Electron' },
-    ],
-    title: 'skills.crossPlatform',
-  },
-  {
-    items: [
-      { name: 'TanStack Table' },
-      { name: 'TanStack Query' },
-      { nameKey: 'skills.validation' },
-    ],
-    title: 'skills.data',
-  },
-] as const
+import { skillGroups } from '../config'
+
+const orderedSkillGroups = skillGroups.toSorted((a, b) => b.items.length - a.items.length)
 
 export function SkillsSection() {
   const { t } = useTranslation()
 
   return (
-    <section aria-labelledby="skills-heading" className="bg-surface section-spacing dark:bg-dark-surface">
+    <section
+      aria-labelledby="skills-heading"
+      className="bg-surface pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-24 dark:bg-dark-surface"
+    >
       <div className="base-container grid gap-8">
-        <h2 className="font-serif text-3xl font-normal tracking-section sm:text-4xl" id="skills-heading">
+        <h2
+          className="font-serif text-3xl font-normal tracking-section sm:text-4xl"
+          id="skills-heading"
+        >
           {t('skills.title')}
         </h2>
-        <div className="grid gap-8 md:grid-cols-3">
-          {skillGroups.map(group => (
-            <div className="pt-4" key={group.title}>
-              <h3 className="text-sm font-medium text-muted-foreground">{t(group.title)}</h3>
-              <ul className="mt-4 grid gap-2 text-base text-ink dark:text-stone-100">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          {orderedSkillGroups.map(group => (
+            <div
+              className="min-w-0"
+              key={group.title}
+            >
+              <h3 className="text-lg font-medium text-skill-label sm:text-xl">{t(group.title)}</h3>
+              <ul
+                className="mt-2 grid gap-1 text-sm leading-6 text-foreground sm:text-base"
+                role="list"
+              >
                 {group.items.map(skill => (
-                  <li className="flex flex-wrap items-baseline gap-x-2" key={'name' in skill ? skill.name : skill.nameKey}>
-                    {'name' in skill ? skill.name : t(skill.nameKey)}
+                  <li
+                    className="flex flex-wrap items-baseline gap-x-1.5"
+                    key={skill.name}
+                  >
+                    <span>{skill.name}</span>
                     {'years' in skill && (
-                      <span className="text-sm text-muted-foreground tabular-nums">
+                      <span className="text-sm whitespace-nowrap text-primary/70 tabular-nums">
                         {t('skills.years', { count: skill.years })}
                       </span>
                     )}

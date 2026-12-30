@@ -57,14 +57,29 @@ export function PostEditorWorkspace({
           if (nextMode !== 'write' && nextMode !== 'preview') return
 
           setMode(nextMode)
+
           if (nextMode === 'preview') setPreviewOpened(true)
         }}
         value={mode}
       >
         <div className="sticky top-18 z-1 flex flex-wrap items-center gap-x-5 bg-background">
-          <Tabs.List activateOnFocus aria-label={t('editor.viewMode')} className="flex shrink-0 items-center gap-4">
-            <Tabs.Tab className={tabClass} value="write">{t('editor.write')}</Tabs.Tab>
-            <Tabs.Tab className={tabClass} value="preview">{t('editor.preview')}</Tabs.Tab>
+          <Tabs.List
+            activateOnFocus
+            aria-label={t('editor.viewMode')}
+            className="flex shrink-0 items-center gap-4"
+          >
+            <Tabs.Tab
+              className={tabClass}
+              value="write"
+            >
+              {t('editor.write')}
+            </Tabs.Tab>
+            <Tabs.Tab
+              className={tabClass}
+              value="preview"
+            >
+              {t('editor.preview')}
+            </Tabs.Tab>
           </Tabs.List>
 
           {mode === 'write' && (
@@ -76,12 +91,21 @@ export function PostEditorWorkspace({
             />
           )}
 
-          <Button aria-haspopup="dialog" className="ml-auto" onClick={onOpenSave} size="sm">
+          <Button
+            aria-haspopup="dialog"
+            className="ml-auto"
+            onClick={onOpenSave}
+            size="sm"
+          >
             {t('editor.openSave')}
           </Button>
         </div>
 
-        <Tabs.Panel className="min-w-0 focus-visible:outline-2 focus-visible:outline-muted-foreground" keepMounted value="write">
+        <Tabs.Panel
+          className="min-w-0 focus-visible:outline-2 focus-visible:outline-muted-foreground"
+          keepMounted
+          value="write"
+        >
           <MarkdownEditor
             onChange={onChange}
             onReady={setEditorView}
@@ -96,7 +120,10 @@ export function PostEditorWorkspace({
         >
           {previewOpened && (
             <Suspense fallback={<PreviewLoading />}>
-              <MarkdownPreview active={mode === 'preview'} contentMd={value} />
+              <MarkdownPreview
+                active={mode === 'preview'}
+                contentMd={value}
+              />
             </Suspense>
           )}
         </Tabs.Panel>
@@ -107,7 +134,10 @@ export function PostEditorWorkspace({
 
 function PreviewLoading() {
   return (
-    <div aria-hidden="true" className="space-y-4">
+    <div
+      aria-hidden="true"
+      className="space-y-4"
+    >
       <Skeleton className="h-8 w-2/3" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-11/12" />

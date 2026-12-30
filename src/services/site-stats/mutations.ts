@@ -18,7 +18,7 @@ export function useIncrementSiteLikesMutation() {
 
 export function useRecordSiteVisit() {
   const { data, mutate } = useMutation({
-    meta: { silent: true },
+    meta: { skipGlobalHandler: true },
     mutationFn: recordVisitIfDue,
     retry: false,
   })
@@ -33,8 +33,10 @@ export function useRecordSiteVisit() {
 // Reuse the view total across quick remounts, including an in-flight write.
 function recordVisitIfDue() {
   const now = Date.now()
+
   if (!lastVisit || now - lastVisit.at >= VISIT_INTERVAL_MS) {
     lastVisit = { at: now, result: requestRecordSiteVisit() }
   }
+
   return lastVisit.result
 }

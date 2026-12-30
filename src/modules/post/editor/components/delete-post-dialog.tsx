@@ -24,8 +24,12 @@ export function DeletePostDialog({
   open,
 }: DeletePostDialogProps) {
   const { t } = useTranslation()
+
   return (
-    <Dialog onOpenChange={onOpenChange} open={open}>
+    <Dialog
+      onOpenChange={onOpenChange}
+      open={open}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('editor.confirmDelete')}</DialogTitle>
@@ -34,10 +38,17 @@ export function DeletePostDialog({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button onClick={() => onOpenChange(false)} variant="outline">
-            {t('editor.cancel')}
+          <Button
+            onClick={() => onOpenChange(false)}
+            variant="outline"
+          >
+            {t('common.cancel')}
           </Button>
-          <Button loading={isDeleting} onClick={onDelete} variant="destructive">
+          <Button
+            loading={isDeleting}
+            onClick={onDelete}
+            variant="destructive"
+          >
             {t('editor.delete')}
           </Button>
         </DialogFooter>

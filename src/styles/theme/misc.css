@@ -1,0 +1,28 @@
+@theme inline {
+  --animate-notice-marquee: notice-marquee 42s linear infinite;
+}
+
+@theme {
+  --font-zh-fallback: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC';
+  --font-zh: var(--zeoseven-body), var(--font-zh-fallback);
+  --font-sans: 'Google Sans', Arial, var(--font-zh), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--zeoseven-title), Georgia, 'Times New Roman', var(--font-zh), serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, var(--font-zh), monospace;
+  --font-lyrics: 'Google Sans', var(--zeoseven-lyrics), var(--font-zh-fallback), serif;
+  --font-poetry: var(--zeoseven-poetry), var(--font-zh), serif;
+
+  --transition-property-collapsible: height, opacity;
+}
+
+:root {
+  --record-shell-background:
+    radial-gradient(circle at 30% 24%, #ffffff 0%, rgb(255 255 255 / 0%) 48%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 56%, #f4f3f1 100%);
+}
+
+.dark {
+  --record-shell-background:
+    radial-gradient(circle at 30% 24%, rgb(255 255 255 / 22%), transparent 42%),
+    radial-gradient(circle at 72% 90%, rgb(255 255 255 / 10%), transparent 40%),
+    linear-gradient(145deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 3%) 48%, rgb(255 255 255 / 8%));
+}

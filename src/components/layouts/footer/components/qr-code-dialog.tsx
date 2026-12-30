@@ -20,13 +20,12 @@ export interface QrCodeDialogProps {
 export function QrCodeDialog({ label, value }: QrCodeDialogProps) {
   return (
     <Dialog>
-      <DialogTrigger
-        render={(
-          <Button
-            type="button"
-            variant="quiet"
-          />
-        )}
+      <DialogTrigger render={(
+        <Button
+          type="button"
+          variant="quiet"
+        />
+      )}
       >
         {label}
       </DialogTrigger>

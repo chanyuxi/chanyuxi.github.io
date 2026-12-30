@@ -8,6 +8,7 @@ import { MyPostArchive } from '../components/my-post-archive'
 
 export default function MyPosts() {
   const { t } = useTranslation()
+
   return (
     <section className="min-h-page section-spacing">
       <div className="base-container">
@@ -16,8 +17,14 @@ export default function MyPosts() {
             <h1 className="font-serif text-4xl leading-tight tracking-section text-ink sm:text-5xl dark:text-stone-50">
               {t('posts.mine')}
             </h1>
-            <Link className={buttonVariants()} to="/post/editor">
-              <Plus aria-hidden="true" className="size-4" />
+            <Link
+              className={buttonVariants()}
+              to="/post/editor"
+            >
+              <Plus
+                aria-hidden="true"
+                className="size-4"
+              />
               {t('posts.write')}
             </Link>
           </header>

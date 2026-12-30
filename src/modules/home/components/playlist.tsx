@@ -1,7 +1,5 @@
 import type { Song } from '../config'
 
-import Play from '~icons/lucide/play'
-
 import { cn } from '@/libs/utils'
 
 import { HomeSection } from './home-section'
@@ -21,7 +19,10 @@ const equalizerBars = [
 
 export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProps) {
   return (
-    <HomeSection headingId="playlist-heading" title="愿你决定">
+    <HomeSection
+      headingId="playlist-heading"
+      title="愿你决定"
+    >
       <div className="flex flex-col gap-1.5 md:grid md:grid-cols-3 md:gap-6">
         {songs.map((song, index) => {
           const isActive = index === activeIndex
@@ -56,13 +57,12 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
               </span>
 
               <span className="flex min-w-0 flex-1 flex-col justify-center text-left md:py-2 md:pl-5">
-                <span
-                  className={cn(
-                    'truncate font-serif text-[17px] leading-tight transition-colors duration-300 md:text-xl',
-                    isActive
-                      ? 'text-ink dark:text-cream'
-                      : 'text-playlist-title group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
-                  )}
+                <span className={cn(
+                  'truncate font-serif text-[17px] leading-tight transition-colors duration-300 md:text-xl',
+                  isActive
+                    ? 'text-ink dark:text-cream'
+                    : 'text-playlist-title group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
+                )}
                 >
                   {song.title}
                 </span>
@@ -71,43 +71,36 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
                 </span>
               </span>
 
-              <span
-                className={cn(
-                  'flex size-9 shrink-0 items-center justify-center self-center transition-colors duration-300 md:mr-4',
-                  !isActive && 'text-playlist-snippet group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
-                )}
+              <span className={cn(
+                'flex size-9 shrink-0 items-center justify-center self-center transition-colors duration-300 md:mr-4',
+                !isActive && 'text-playlist-snippet group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
+              )}
               >
                 {isActive
-                  ? (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-3.5 items-end gap-0.75"
-                      >
-                        {equalizerBars.map(bar => (
-                          <span
-                            className={cn(
-                              'w-0.75 rounded-none motion-safe:animate-[equalizer-bar_900ms_ease-in-out_infinite]',
-                              bar.height,
-                              playing
-                                ? 'bg-playlist-accent'
-                                : 'bg-playlist-accent-muted',
-                            )}
-                            key={bar.id}
-                            style={{
-                              animationDelay: bar.delay,
-                              animationDuration: bar.duration,
-                              animationPlayState: playing ? 'running' : 'paused',
-                            }}
-                          />
-                        ))}
-                      </span>
-                    )
-                  : (
-                      <Play
-                        aria-hidden="true"
-                        className="size-3.5 translate-x-px fill-current opacity-80"
-                      />
-                    )}
+                  && (
+                    <span
+                      aria-hidden="true"
+                      className="flex h-3.5 items-end gap-0.75"
+                    >
+                      {equalizerBars.map(bar => (
+                        <span
+                          className={cn(
+                            'w-0.75 rounded-none motion-safe:animate-[equalizer-bar_900ms_ease-in-out_infinite]',
+                            bar.height,
+                            playing
+                              ? 'bg-playlist-accent'
+                              : 'bg-playlist-accent-muted',
+                          )}
+                          key={bar.id}
+                          style={{
+                            animationDelay: bar.delay,
+                            animationDuration: bar.duration,
+                            animationPlayState: playing ? 'running' : 'paused',
+                          }}
+                        />
+                      ))}
+                    </span>
+                  )}
               </span>
             </button>
           )

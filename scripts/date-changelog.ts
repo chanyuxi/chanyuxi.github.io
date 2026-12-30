@@ -79,6 +79,7 @@ for (const line of lines) {
       heading: line,
       version: heading[1]!,
     }
+
     releases.push(current)
     continue
   }

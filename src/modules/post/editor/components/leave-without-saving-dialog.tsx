@@ -19,6 +19,7 @@ interface LeaveWithoutSavingDialogProps {
 /** Confirmation shown when a navigation would discard unsaved edits. */
 export function LeaveWithoutSavingDialog({ blocker }: LeaveWithoutSavingDialogProps) {
   const { t } = useTranslation()
+
   return (
     <Dialog
       onOpenChange={(open) => {

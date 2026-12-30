@@ -71,7 +71,12 @@ function Button({
       nativeButton={nativeButton ?? !props.render}
       {...props}
     >
-      {loading && <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />}
+      {loading && (
+        <LoaderCircle
+          aria-hidden="true"
+          className="size-4 motion-safe:animate-spin"
+        />
+      )}
       {children}
     </ButtonPrimitive>
   )

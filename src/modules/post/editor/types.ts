@@ -8,7 +8,6 @@ import {
 export interface PostDraft {
   contentMd: string
   description: string
-  slug: string
   tags: string
   title: string
 }
@@ -16,7 +15,6 @@ export interface PostDraft {
 export const EMPTY_DRAFT: PostDraft = {
   contentMd: '',
   description: '',
-  slug: '',
   tags: '',
   title: '',
 }
@@ -25,7 +23,6 @@ export function draftFromPost(post: PostEditor): PostDraft {
   return {
     contentMd: post.contentMd,
     description: post.description ?? '',
-    slug: post.slug,
     tags: post.tags.join(', '),
     title: post.title,
   }
@@ -34,7 +31,6 @@ export function draftFromPost(post: PostEditor): PostDraft {
 export function isSameDraft(left: PostDraft, right: PostDraft) {
   return left.contentMd === right.contentMd
     && left.description === right.description
-    && left.slug === right.slug
     && left.tags === right.tags
     && left.title === right.title
 }
@@ -56,7 +52,6 @@ export function mergeDraftAfterSave(
   return {
     contentMd: pick('contentMd'),
     description: pick('description'),
-    slug: pick('slug'),
     tags: pick('tags'),
     title: pick('title'),
   }

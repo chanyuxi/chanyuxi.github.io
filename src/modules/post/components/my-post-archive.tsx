@@ -21,8 +21,16 @@ export function MyPostArchive({
   if (posts.isPending) {
     return (
       <>
-        <p className="sr-only" role="status">{t('posts.mineLoading')}</p>
-        <PostArchiveSkeleton count={2} showStatus />
+        <p
+          className="sr-only"
+          role="status"
+        >
+          {t('posts.mineLoading')}
+        </p>
+        <PostArchiveSkeleton
+          count={2}
+          showStatus
+        />
       </>
     )
   }
@@ -40,12 +48,20 @@ export function MyPostArchive({
         </div>
         {posts.isError
           ? (
-              <Button loading={posts.isFetching} onClick={() => posts.refetch()} size="sm" variant="outline">
+              <Button
+                loading={posts.isFetching}
+                onClick={() => posts.refetch()}
+                size="sm"
+                variant="outline"
+              >
                 {t('common.retry')}
               </Button>
             )
           : showWriteAction && (
-            <Link className={buttonVariants({ size: 'sm', variant: 'outline' })} to="/post/editor">
+            <Link
+              className={buttonVariants({ size: 'sm', variant: 'outline' })}
+              to="/post/editor"
+            >
               {t('posts.first')}
             </Link>
           )}
@@ -55,7 +71,11 @@ export function MyPostArchive({
 
   return (
     <>
-      <PostArchive posts={items} showStatus truncateDescriptions={truncateDescriptions} />
+      <PostArchive
+        posts={items}
+        showStatus
+        truncateDescriptions={truncateDescriptions}
+      />
       <InfiniteScrollTrigger
         errorMessage={t('posts.moreFailed')}
         hasNextPage={Boolean(posts.hasNextPage)}

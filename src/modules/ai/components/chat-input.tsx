@@ -2,6 +2,7 @@ import type { RefObject, SubmitEvent } from 'react'
 
 import { MAX_CHAT_MESSAGE_LENGTH } from '@chanyuxi/blog-contracts/chat'
 import ArrowUp from '~icons/lucide/arrow-up'
+import Square from '~icons/lucide/square'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -12,15 +13,24 @@ type ChatInputProps = {
   inputRef: RefObject<HTMLTextAreaElement | null>
   loading: boolean
   onChange: (value: string) => void
+  onStop: () => void
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
 }
 
-export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: ChatInputProps) {
+export function ChatInput({
+  input, inputRef, loading, onChange, onStop, onSubmit,
+}: ChatInputProps) {
   const { t } = useTranslation()
+  const ActionIcon = loading ? Square : ArrowUp
+  const actionLabel = loading ? t('common.cancel') : t('chat.send')
+
   useAutoResizeTextarea(inputRef, input)
 
   return (
-    <form className="mt-6 space-y-3" onSubmit={onSubmit}>
+    <form
+      className="mt-6 space-y-3"
+      onSubmit={onSubmit}
+    >
       <div className="relative">
         <textarea
           aria-describedby="ai-input-hint"
@@ -37,7 +47,8 @@ export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: Chat
               && event.nativeEvent.keyCode !== 229
             ) {
               event.preventDefault()
-              event.currentTarget.form?.requestSubmit()
+
+              if (!loading) event.currentTarget.form?.requestSubmit()
             }
           }}
           placeholder={t('chat.placeholder')}
@@ -47,13 +58,23 @@ export function ChatInput({ input, inputRef, loading, onChange, onSubmit }: Chat
           value={input}
         />
         <Button
-          aria-label={t('chat.send')}
+          aria-label={actionLabel}
           className="absolute right-2.5 bottom-2.5"
-          disabled={!input.trim() || loading}
+          disabled={!loading && !input.trim()}
+          onClick={(event) => {
+            if (!loading) return
+            // Aborting can switch this button back to submit before the click finishes.
+            event.preventDefault()
+            onStop()
+          }}
           size="icon"
-          type="submit"
+          title={actionLabel}
+          type={loading ? 'button' : 'submit'}
         >
-          <ArrowUp aria-hidden="true" className="size-5" />
+          <ActionIcon
+            aria-hidden="true"
+            className="size-5"
+          />
         </Button>
       </div>
     </form>

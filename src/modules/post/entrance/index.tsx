@@ -63,7 +63,11 @@ export default function PostEntrance() {
               {t('posts.title')}
             </h1>
 
-            <div aria-label={t('posts.title')} className="relative sm:w-68" role="search">
+            <div
+              aria-label={t('posts.title')}
+              className="relative sm:w-68"
+              role="search"
+            >
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -94,12 +98,19 @@ export default function PostEntrance() {
             </div>
           </header>
 
-          <p className={showListMessage ? 'pt-6 text-sm text-foreground' : 'sr-only'} role="status">
+          <p
+            className={showListMessage ? 'pt-6 text-sm text-foreground' : 'sr-only'}
+            role="status"
+          >
             {message}
           </p>
 
           {showListMessage && posts.isError && (
-            <Button className="mt-4" onClick={() => posts.refetch()} variant="outline">
+            <Button
+              className="mt-4"
+              onClick={() => posts.refetch()}
+              variant="outline"
+            >
               {t('common.retry')}
             </Button>
           )}

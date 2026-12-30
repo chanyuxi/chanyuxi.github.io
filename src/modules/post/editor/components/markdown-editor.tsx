@@ -90,7 +90,6 @@ export function MarkdownEditor({ onChange, onReady, value }: MarkdownEditorProps
           'spellcheck': 'false',
         }),
         placeholder(t('editor.placeholder')),
-        EditorState.phrases.of(t('codemirror', { returnObjects: true })),
       ]),
     })
   }, [languageCompartment, t])

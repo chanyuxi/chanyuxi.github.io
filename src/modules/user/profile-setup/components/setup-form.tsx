@@ -14,8 +14,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
-import { errorKey } from '@/libs/error-key'
-import { useCompleteProfileSetupMutation } from '@/services/auth/mutations'
+import { useCompleteProfileSetupMutation } from '@/services/me/mutations'
 
 import {
   AVATAR_EXPORT_QUALITY,
@@ -90,9 +89,9 @@ export function SetupForm({ returnTo }: SetupFormProps) {
       : undefined
 
     mutation.mutate({ avatar, bio: values.bio }, {
-      onError: (error) => {
+      onError: () => {
         setError('root.server', {
-          message: errorKey(error, 'profileSaveFailed'),
+          message: 'profile.profileSaveFailed',
         })
       },
       onSuccess: () => {
@@ -102,7 +101,10 @@ export function SetupForm({ returnTo }: SetupFormProps) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div className="flex flex-col gap-8">
         <AvatarField
           editorRef={editor.ref}
@@ -116,7 +118,12 @@ export function SetupForm({ returnTo }: SetupFormProps) {
 
         <FieldGroup>
           <Field data-invalid={Boolean(errors.bio)}>
-            <FieldLabel className="text-center" htmlFor="setup-bio">{t('profile.bio')}</FieldLabel>
+            <FieldLabel
+              className="text-center"
+              htmlFor="setup-bio"
+            >
+              {t('profile.bio')}
+            </FieldLabel>
             <Textarea
               {...register('bio')}
               aria-describedby={errors.bio ? 'setup-bio-error' : undefined}

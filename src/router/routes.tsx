@@ -1,7 +1,5 @@
 import type { ComponentType } from 'react'
-import type { RouteObject } from 'react-router'
-
-import { Navigate } from 'react-router'
+import type { LoaderFunction, RouteObject } from 'react-router'
 
 import Home from '@/modules/home'
 
@@ -9,15 +7,17 @@ import { PublicOnlyRoute, RequireAuth } from './components/auth-route'
 import { ProfileGate } from './components/profile-gate'
 import { RootLayout } from './components/root-layout'
 import { routeMetadata } from './metadata'
+import { redirectTo } from './redirect'
 
 type RouteModule = {
   default: ComponentType
+  loader?: LoaderFunction
 }
 
 const lazyRoute = (load: () => Promise<RouteModule>) => async () => {
-  const { default: Component } = await load()
+  const { default: Component, loader } = await load()
 
-  return { Component }
+  return { Component, loader }
 }
 
 export const routes = [
@@ -106,7 +106,7 @@ export const routes = [
               {
                 handle: routeMetadata.posts,
                 lazy: lazyRoute(() => import('@/modules/post/detail')),
-                path: ':slug',
+                path: ':id',
               },
             ],
             handle: routeMetadata.posts,
@@ -114,15 +114,15 @@ export const routes = [
             path: 'post',
           },
           {
-            element: <Navigate replace to="/post" />,
+            loader: ({ request }) => redirectTo(request, '/post'),
             path: 'post/entrance',
           },
           {
-            element: <Navigate replace to="/under-development" />,
+            loader: ({ request }) => redirectTo(request, '/under-development'),
             path: 'life',
           },
           {
-            element: <Navigate replace to="/under-development" />,
+            loader: ({ request }) => redirectTo(request, '/under-development'),
             path: 'cooperation',
           },
           {
@@ -142,11 +142,7 @@ export const routes = [
                 path: 'entrance',
               },
               {
-                lazy: async () => {
-                  const { default: Component, loader } = await import('../modules/poetries/detail')
-
-                  return { Component, loader }
-                },
+                lazy: lazyRoute(() => import('../modules/poetries/detail')),
                 path: ':catalog/:slug',
               },
               {
@@ -159,7 +155,7 @@ export const routes = [
             path: 'poetries',
           },
           {
-            element: <Navigate replace to="/404" />,
+            loader: ({ request }) => redirectTo(request, '/404'),
             path: '*',
           },
         ],

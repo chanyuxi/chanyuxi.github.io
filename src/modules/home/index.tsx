@@ -1,5 +1,6 @@
 import { Hero } from './components/hero'
 import { Monologue } from './components/monologue'
+import NoticeBanner from './components/notice-banner'
 import { Playlist } from './components/playlist'
 import { songs } from './config'
 import { useHome } from './hooks/use-home'
@@ -18,6 +19,8 @@ export default function Home() {
 
   return (
     <>
+      <NoticeBanner />
+
       <Hero
         activeSong={activeSong}
         heroRef={heroRef}

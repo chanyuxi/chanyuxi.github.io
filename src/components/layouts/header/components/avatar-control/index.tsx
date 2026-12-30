@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/popover'
 import { useAuth } from '@/contexts/auth'
 import { toast } from '@/libs/toast'
-import { useMeQuery } from '@/services/auth/queries'
+import { useMeQuery } from '@/services/me/queries'
 
 export default function AvatarControl() {
   const { t } = useTranslation()
@@ -35,7 +35,7 @@ export default function AvatarControl() {
       await signOut()
     }
     catch {
-      toast('signOutFailed', { immediately: true })
+      toast('auth.signOutFailed', { immediately: true })
     }
   }
 
@@ -44,14 +44,20 @@ export default function AvatarControl() {
   }
 
   return (
-    <Popover onOpenChange={setOpen} open={open}>
+    <Popover
+      onOpenChange={setOpen}
+      open={open}
+    >
       <PopoverTrigger
         aria-label={t('nav.account')}
         className="rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
       >
-        <Avatar size="lg">
+        <Avatar size="default">
           {avatarUrl && (
-            <AvatarImage alt="" src={avatarUrl} />
+            <AvatarImage
+              alt=""
+              src={avatarUrl}
+            />
           )}
           <AvatarFallback className="bg-secondary/70 font-medium text-secondary-foreground backdrop-blur-md dark:bg-secondary/50">
             {(displayName || user.email).charAt(0).toUpperCase()}
@@ -70,7 +76,12 @@ export default function AvatarControl() {
         <div className="p-5 pb-4">
           <div className="flex items-start gap-4">
             <Avatar size="2xl">
-              {avatarUrl && <AvatarImage alt="" src={avatarUrl} />}
+              {avatarUrl && (
+                <AvatarImage
+                  alt=""
+                  src={avatarUrl}
+                />
+              )}
               <AvatarFallback className="bg-secondary/80 text-lg font-medium text-secondary-foreground dark:bg-secondary/50">
                 {(displayName || user.email).charAt(0).toUpperCase()}
               </AvatarFallback>
@@ -102,7 +113,10 @@ export default function AvatarControl() {
             >
               {t('nav.profile')}
             </MenuItem>
-            <span aria-hidden="true" className="h-6 w-px bg-hairline" />
+            <span
+              aria-hidden="true"
+              className="h-6 w-px bg-hairline"
+            />
             <MenuItem
               disabled
               icon={<Settings aria-hidden="true" />}
@@ -111,7 +125,10 @@ export default function AvatarControl() {
             >
               {t('nav.settings')}
             </MenuItem>
-            <span aria-hidden="true" className="h-6 w-px bg-hairline" />
+            <span
+              aria-hidden="true"
+              className="h-6 w-px bg-hairline"
+            />
             <MenuItem
               destructive
               disabled={isSigningOut}

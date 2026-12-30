@@ -20,6 +20,7 @@ const providers = [
 // reserves a quiet spot under the primary action's lower-left corner.
 export function SocialLogins() {
   const { t } = useTranslation()
+
   return (
     <div className="mt-3 flex -space-x-2">
       {providers.map(({ hover, icon: Icon, label }) => (
@@ -27,7 +28,7 @@ export function SocialLogins() {
           aria-label={t(`auth.${label}`)}
           className={cn('bg-muted ring-2 ring-background', hover)}
           key={label}
-          onClick={() => toast('inDevelopment', { immediately: true })}
+          onClick={() => toast('auth.inDevelopment', { immediately: true })}
           size="icon-sm"
           type="button"
           variant="muted"
