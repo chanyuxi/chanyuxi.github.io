@@ -1,7 +1,11 @@
 import { Input as InputPrimitive } from '@base-ui/react/input'
+import Eye from '~icons/lucide/eye'
+import EyeOff from '~icons/lucide/eye-off'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 
+import { Button } from '@/components/ui/button'
 import { cn } from '@/libs/utils'
 
 const inputVariants = cva(
@@ -34,5 +38,40 @@ function Input({
     />
   )
 }
+
+function PasswordInput({
+  className,
+  disabled,
+  ...props
+}: Omit<React.ComponentProps<'input'>, 'type'>) {
+  const { t } = useTranslation()
+  const [visible, setVisible] = React.useState(false)
+
+  return (
+    <div className="relative">
+      <Input
+        {...props}
+        className={cn('pr-12 [&::-ms-reveal]:hidden', className)}
+        disabled={disabled}
+        type={visible ? 'text' : 'password'}
+      />
+      <Button
+        aria-controls={props.id}
+        aria-label={visible ? t('common.hidePassword') : t('common.showPassword')}
+        className="absolute inset-y-0 right-0.5 my-auto"
+        disabled={disabled}
+        onClick={() => setVisible(value => !value)}
+        onMouseDown={event => event.preventDefault()}
+        size="icon"
+        type="button"
+        variant="muted"
+      >
+        {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+      </Button>
+    </div>
+  )
+}
+
+Input.Password = PasswordInput
 
 export { Input }

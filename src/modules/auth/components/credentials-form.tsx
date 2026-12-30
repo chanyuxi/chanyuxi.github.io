@@ -147,15 +147,15 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
 
         <Field data-invalid={Boolean(errors.password)}>
           <FieldLabel htmlFor="auth-password">{t('auth.password')}</FieldLabel>
-          <Input
+          <Input.Password
             {...register('password')}
             aria-describedby={errors.password ? 'auth-password-error' : undefined}
             aria-invalid={Boolean(errors.password)}
             autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
             disabled={busy}
             id="auth-password"
+            key={mode}
             placeholder={t('auth.minLength', { min: MIN_PASSWORD_LENGTH })}
-            type="password"
           />
           <FieldError
             errors={[errors.password]}

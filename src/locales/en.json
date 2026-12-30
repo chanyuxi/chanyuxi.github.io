@@ -91,11 +91,13 @@
       "connection": "Check your connection and try again.",
       "dark": "Switch to dark mode",
       "dismiss": "Dismiss notification",
+      "hidePassword": "Hide password",
       "light": "Switch to light mode",
       "loadingMore": "Loading more…",
       "loadMoreError": "Couldn't load more right now.",
       "requestFailed": "That request didn't go through. Try again in a moment.",
       "retry": "Try again",
+      "showPassword": "Show password",
       "table": "Scrollable table"
     },
     "descriptions": {
