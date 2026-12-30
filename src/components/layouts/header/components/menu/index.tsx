@@ -33,21 +33,23 @@ export default function Menu({ items }: MenuProps) {
 
         {mobileMenuRequested
           ? (
-              <Suspense
-                fallback={(
-                  <Button
-                    aria-busy="true"
-                    aria-haspopup="dialog"
-                    aria-label={t('nav.loading')}
-                    className="lg:hidden"
-                    disabled
-                    shape="full"
-                    size="icon"
-                    variant="ghost"
-                  >
-                    <MenuIcon aria-hidden="true" className="size-4" />
-                  </Button>
-                )}
+              <Suspense fallback={(
+                <Button
+                  aria-busy="true"
+                  aria-haspopup="dialog"
+                  aria-label={t('nav.loading')}
+                  className="lg:hidden"
+                  disabled
+                  shape="full"
+                  size="icon"
+                  variant="ghost"
+                >
+                  <MenuIcon
+                    aria-hidden="true"
+                    className="size-4"
+                  />
+                </Button>
+              )}
               >
                 <MobileMenu items={items} />
               </Suspense>
@@ -62,7 +64,10 @@ export default function Menu({ items }: MenuProps) {
                 size="icon"
                 variant="ghost"
               >
-                <MenuIcon aria-hidden="true" className="size-4" />
+                <MenuIcon
+                  aria-hidden="true"
+                  className="size-4"
+                />
               </Button>
             )}
       </div>

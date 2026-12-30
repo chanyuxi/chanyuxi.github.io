@@ -15,7 +15,12 @@ export function HomeSection({ children, headingId, title }: HomeSectionProps) {
           id={headingId}
           lang="zh-CN"
         >
-          <span aria-hidden="true" className="text-[0.75em] text-playlist-accent">#</span>
+          <span
+            aria-hidden="true"
+            className="text-[0.75em] text-playlist-accent"
+          >
+            #
+          </span>
           <span>{title}</span>
         </h2>
         {children}

@@ -29,7 +29,10 @@ export function Hero({
   shouldReduceMotion,
 }: HeroProps) {
   return (
-    <section className="scroll-mt-18 py-20" ref={heroRef}>
+    <section
+      className="scroll-mt-18 py-20"
+      ref={heroRef}
+    >
       <div className="base-container grid grid-cols-1 items-center gap-y-8 md:min-h-100 md:grid-cols-[1.1fr_0.9fr]">
         <div className="flex min-w-0 flex-col items-center gap-5 md:order-2">
           <RecordButton
@@ -41,7 +44,10 @@ export function Hero({
           <SiteLikeButton />
         </div>
 
-        <AnimatePresence initial={false} mode="wait">
+        <AnimatePresence
+          initial={false}
+          mode="wait"
+        >
           <motion.div
             animate={{ opacity: 1 }}
             className="min-w-0 md:order-1"
@@ -50,7 +56,10 @@ export function Hero({
             key={activeSong.id}
             transition={{ duration: shouldReduceMotion ? 0 : 0.28 }}
           >
-            <Lyrics currentIndex={lyricIndex} lyrics={activeSong.lyrics} />
+            <Lyrics
+              currentIndex={lyricIndex}
+              lyrics={activeSong.lyrics}
+            />
           </motion.div>
         </AnimatePresence>
       </div>

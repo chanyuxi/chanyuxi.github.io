@@ -135,6 +135,7 @@ function FieldError({
 
     if (uniqueErrors.length === 1) {
       const message = uniqueErrors[0]?.message
+
       return message && <ErrorMessage message={message} />
     }
 

@@ -87,7 +87,11 @@ export default function PostEditorPage() {
                   : t('common.connection')}
               </p>
               {!isUnavailable && (
-                <Button className="mt-5" onClick={() => postQuery.refetch()} variant="outline">
+                <Button
+                  className="mt-5"
+                  onClick={() => postQuery.refetch()}
+                  variant="outline"
+                >
                   {t('common.retry')}
                 </Button>
               )}
@@ -108,7 +112,10 @@ export default function PostEditorPage() {
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <MyPostsLink />
                   <div className="ml-auto flex items-center gap-2">
-                    <p className="text-sm text-foreground/80" role="status">
+                    <p
+                      className="text-sm text-foreground/80"
+                      role="status"
+                    >
                       {dirty ? t('editor.unsaved') : status === 'published' ? t('posts.published') : t('posts.draft')}
                     </p>
                     <PostDetailsPopover
@@ -149,7 +156,11 @@ export default function PostEditorPage() {
                 <Alert className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <span><ErrorMessage message={errorMessage} /></span>
                   {hasConflict && (
-                    <Button onClick={() => loadLatest()} size="sm" variant="outline">
+                    <Button
+                      onClick={() => loadLatest()}
+                      size="sm"
+                      variant="outline"
+                    >
                       {t('editor.reload')}
                     </Button>
                   )}
@@ -166,7 +177,10 @@ export default function PostEditorPage() {
             </div>
             {showStats && (
               <Suspense fallback={<Skeleton className="sticky top-24 h-76 self-start rounded-none" />}>
-                <EditorStats className="sticky top-24 self-start" contentMd={draft.contentMd} />
+                <EditorStats
+                  className="sticky top-24 self-start"
+                  contentMd={draft.contentMd}
+                />
               </Suspense>
             )}
           </div>
@@ -197,10 +211,14 @@ export default function PostEditorPage() {
 
 function EditorLoading() {
   const { t } = useTranslation()
+
   return (
     <section className={editorFrame}>
       <div className="base-container">
-        <div aria-hidden="true" className={editorColumns}>
+        <div
+          aria-hidden="true"
+          className={editorColumns}
+        >
           <div className="max-w-3xl min-w-0">
             <div className="flex h-10 items-center justify-between">
               <Skeleton className="h-4 w-20" />
@@ -218,7 +236,12 @@ function EditorLoading() {
           </div>
           <Skeleton className="hidden h-76 self-start rounded-none lg:block" />
         </div>
-        <p className="sr-only" role="status">{t('editor.loading')}</p>
+        <p
+          className="sr-only"
+          role="status"
+        >
+          {t('editor.loading')}
+        </p>
       </div>
     </section>
   )
@@ -226,12 +249,16 @@ function EditorLoading() {
 
 function MyPostsLink() {
   const { t } = useTranslation()
+
   return (
     <Link
       className="inline-flex min-h-10 items-center gap-2 text-sm whitespace-nowrap text-foreground/80 underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-muted-foreground"
       to="/post/mine"
     >
-      <ArrowLeft aria-hidden="true" className="size-4" />
+      <ArrowLeft
+        aria-hidden="true"
+        className="size-4"
+      />
       {t('posts.mine')}
     </Link>
   )

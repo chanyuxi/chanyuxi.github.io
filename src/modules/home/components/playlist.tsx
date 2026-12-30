@@ -19,7 +19,10 @@ const equalizerBars = [
 
 export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProps) {
   return (
-    <HomeSection headingId="playlist-heading" title="愿你决定">
+    <HomeSection
+      headingId="playlist-heading"
+      title="愿你决定"
+    >
       <div className="flex flex-col gap-1.5 md:grid md:grid-cols-3 md:gap-6">
         {songs.map((song, index) => {
           const isActive = index === activeIndex
@@ -54,13 +57,12 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
               </span>
 
               <span className="flex min-w-0 flex-1 flex-col justify-center text-left md:py-2 md:pl-5">
-                <span
-                  className={cn(
-                    'truncate font-serif text-[17px] leading-tight transition-colors duration-300 md:text-xl',
-                    isActive
-                      ? 'text-ink dark:text-cream'
-                      : 'text-playlist-title group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
-                  )}
+                <span className={cn(
+                  'truncate font-serif text-[17px] leading-tight transition-colors duration-300 md:text-xl',
+                  isActive
+                    ? 'text-ink dark:text-cream'
+                    : 'text-playlist-title group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
+                )}
                 >
                   {song.title}
                 </span>
@@ -69,11 +71,10 @@ export function Playlist({ activeIndex, onSelect, playing, songs }: PlaylistProp
                 </span>
               </span>
 
-              <span
-                className={cn(
-                  'flex size-9 shrink-0 items-center justify-center self-center transition-colors duration-300 md:mr-4',
-                  !isActive && 'text-playlist-snippet group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
-                )}
+              <span className={cn(
+                'flex size-9 shrink-0 items-center justify-center self-center transition-colors duration-300 md:mr-4',
+                !isActive && 'text-playlist-snippet group-hover:text-ink group-focus-visible:text-ink dark:group-hover:text-cream dark:group-focus-visible:text-cream',
+              )}
               >
                 {isActive
                   && (

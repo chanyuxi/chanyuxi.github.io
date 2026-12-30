@@ -45,7 +45,7 @@ export default function PoetryEntrance() {
                 >
                   <motion.img
                     alt=""
-                    className={`absolute inset-0 size-full object-cover saturate-[0.8] transition-[scale,filter] duration-600 ease-[ease] motion-safe:group-hover:scale-[1.03] group-hover:saturate-100 ${imagePositions[catalog.slug] ?? 'object-center'}`}
+                    className={`absolute inset-0 size-full object-cover saturate-80 transition-[scale,filter] duration-600 ease-[ease] group-hover:saturate-100 motion-safe:group-hover:scale-103 ${imagePositions[catalog.slug] ?? 'object-center'}`}
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     loading={index === 0 ? 'eager' : 'lazy'}
@@ -58,7 +58,7 @@ export default function PoetryEntrance() {
                   <div className="absolute inset-0 bg-white/0 transition duration-700 group-hover:bg-white/5" />
 
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-white">
-                    <h2 className="font-poetry text-4xl leading-none tracking-wide text-white sm:text-5xl md:text-6xl lg:text-[4.5rem]">
+                    <h2 className="font-poetry text-4xl leading-none tracking-wide text-white sm:text-5xl md:text-6xl lg:text-7xl">
                       {catalog.title}
                     </h2>
                   </div>

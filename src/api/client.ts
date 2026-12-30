@@ -57,6 +57,7 @@ apiClient.interceptors.response.use(
     if (axios.isAxiosError(error)) {
       if (error.response) {
         const { data, headers, status } = error.response
+
         throw ApiError.fromResponse(status, data, headers['x-request-id'], error)
       }
 

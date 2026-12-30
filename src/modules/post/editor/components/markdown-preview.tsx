@@ -84,14 +84,20 @@ export function MarkdownPreview({ active, contentMd }: MarkdownPreviewProps) {
       {isCompiling && content.length > 0
         ? (
             // Slim progress hint while an already rendered preview recompiles.
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden"
+            >
               <div className="size-full bg-hairline-strong motion-safe:animate-pulse" />
             </div>
           )
         : null}
       {showSkeleton
         ? (
-            <div aria-hidden="true" className="space-y-4">
+            <div
+              aria-hidden="true"
+              className="space-y-4"
+            >
               <Skeleton className="h-8 w-2/3" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-11/12" />

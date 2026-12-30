@@ -13,7 +13,11 @@ export function AuthRedirect({ state, to }: Pick<NavigateProps, 'state' | 'to'>)
   return (
     <>
       <AuthRouteLoading />
-      <Navigate replace state={state} to={to} />
+      <Navigate
+        replace
+        state={state}
+        to={to}
+      />
     </>
   )
 }
@@ -25,7 +29,10 @@ export function AuthRouteLoading() {
       className="flex min-h-page items-center justify-center"
       role="status"
     >
-      <LoaderCircle aria-hidden="true" className="size-5 text-muted-foreground motion-safe:animate-spin" />
+      <LoaderCircle
+        aria-hidden="true"
+        className="size-5 text-muted-foreground motion-safe:animate-spin"
+      />
     </section>
   )
 }
@@ -46,7 +53,10 @@ export function PublicOnlyRoute() {
     <>
       {hasShownForm ? <Outlet /> : <AuthRouteLoading />}
       {status === 'authenticated' && !profileBlocked && (
-        <Navigate replace to={getReturnTo(location.state)} />
+        <Navigate
+          replace
+          to={getReturnTo(location.state)}
+        />
       )}
     </>
   )

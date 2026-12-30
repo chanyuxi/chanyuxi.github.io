@@ -46,7 +46,11 @@ export function InfiniteScrollTrigger({
     return (
       <div className="flex flex-wrap items-center justify-center gap-3 py-8">
         <p className="text-sm text-muted-foreground">{errorMessage ?? t('common.loadMoreError')}</p>
-        <Button onClick={onLoadMore} size="sm" variant="outline">
+        <Button
+          onClick={onLoadMore}
+          size="sm"
+          variant="outline"
+        >
           {t('common.retry')}
         </Button>
       </div>
@@ -62,7 +66,10 @@ export function InfiniteScrollTrigger({
     >
       {isFetching
         ? (
-            <div aria-label={t('common.loadingMore')} role="status">
+            <div
+              aria-label={t('common.loadingMore')}
+              role="status"
+            >
               <LoaderCircle
                 aria-hidden="true"
                 className="size-5 text-muted-foreground motion-safe:animate-spin"

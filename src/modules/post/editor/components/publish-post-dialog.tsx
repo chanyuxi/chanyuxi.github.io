@@ -39,7 +39,10 @@ export function PublishPostDialog({
   const saveLabel = published ? t('editor.save') : t('editor.saveDraft')
 
   return (
-    <Dialog onOpenChange={onOpenChange} open={open}>
+    <Dialog
+      onOpenChange={onOpenChange}
+      open={open}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{published ? t('editor.confirmUpdate') : t('editor.confirmPublish')}</DialogTitle>

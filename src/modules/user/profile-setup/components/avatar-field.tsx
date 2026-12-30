@@ -135,7 +135,10 @@ export function AvatarField({
                   type="button"
                   variant="outline"
                 >
-                  <ImagePlus aria-hidden="true" data-icon="inline-start" />
+                  <ImagePlus
+                    aria-hidden="true"
+                    data-icon="inline-start"
+                  />
                   {t('profile.replace')}
                 </Button>
                 <Button
@@ -174,7 +177,10 @@ export function AvatarField({
               type="button"
               variant="outline"
             >
-              <Camera aria-hidden="true" data-icon="inline-start" />
+              <Camera
+                aria-hidden="true"
+                data-icon="inline-start"
+              />
               {t('profile.upload')}
             </Button>
           )}

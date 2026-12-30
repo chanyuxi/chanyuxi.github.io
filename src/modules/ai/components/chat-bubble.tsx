@@ -13,16 +13,14 @@ type ChatBubbleProps = {
 // object changed; completed messages keep a stable reference.
 export const ChatBubble = memo(function ChatBubble({ message, streaming }: ChatBubbleProps) {
   const { t } = useTranslation()
+
   return (
-    <div
-      className={`flex animate-in duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-    >
-      <div
-        className={
-          message.role === 'user'
-            ? 'relative max-w-[85%] rounded-none bg-chat-bubble p-4 text-white sm:max-w-[75%]'
-            : 'relative max-w-[85%] rounded-none bg-card p-4 text-foreground sm:max-w-[75%]'
-        }
+    <div className={`flex animate-in duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+      <div className={
+        message.role === 'user'
+          ? 'relative max-w-[85%] rounded-none bg-chat-bubble p-4 text-white sm:max-w-[75%]'
+          : 'relative max-w-[85%] rounded-none bg-card p-4 text-foreground sm:max-w-[75%]'
+      }
       >
         <svg
           aria-hidden="true"
@@ -39,13 +37,23 @@ export const ChatBubble = memo(function ChatBubble({ message, streaming }: ChatB
               <p className="text-base leading-6 wrap-anywhere whitespace-pre-wrap">
                 {message.content}
                 {streaming && (
-                  <span aria-hidden="true" className="ml-1 inline-block h-4 w-0.5 bg-current align-middle motion-safe:animate-pulse" />
+                  <span
+                    aria-hidden="true"
+                    className="ml-1 inline-block h-4 w-0.5 bg-current align-middle motion-safe:animate-pulse"
+                  />
                 )}
               </p>
             )
           : (
-              <div aria-label={t('chat.waiting')} className="flex h-6 items-center gap-2 text-muted-foreground" role="status">
-                <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+              <div
+                aria-label={t('chat.waiting')}
+                className="flex h-6 items-center gap-2 text-muted-foreground"
+                role="status"
+              >
+                <LoaderCircle
+                  aria-hidden="true"
+                  className="size-4 motion-safe:animate-spin"
+                />
                 <span className="text-sm leading-6">{t('chat.thinking')}</span>
               </div>
             )}

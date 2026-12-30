@@ -15,7 +15,12 @@ export default function UserProfile() {
           {isPending
             ? <LoadingState />
             : !user
-                ? <ErrorState isFetching={isFetching} onRetry={() => refetch()} />
+                ? (
+                    <ErrorState
+                      isFetching={isFetching}
+                      onRetry={() => refetch()}
+                    />
+                  )
                 : (
                     <>
                       <ProfileHeader user={user} />

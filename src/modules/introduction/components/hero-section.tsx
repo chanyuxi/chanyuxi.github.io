@@ -45,7 +45,10 @@ export function HeroSection() {
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link className={buttonVariants({ size: 'lg' })} to="/product">
+            <Link
+              className={buttonVariants({ size: 'lg' })}
+              to="/product"
+            >
               {t('product.browseWork')}
               <ArrowUpRight data-icon="inline-end" />
             </Link>

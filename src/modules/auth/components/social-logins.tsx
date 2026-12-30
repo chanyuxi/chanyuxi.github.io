@@ -20,6 +20,7 @@ const providers = [
 // reserves a quiet spot under the primary action's lower-left corner.
 export function SocialLogins() {
   const { t } = useTranslation()
+
   return (
     <div className="mt-3 flex -space-x-2">
       {providers.map(({ hover, icon: Icon, label }) => (

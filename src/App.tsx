@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
+import { HelmetProvider } from 'react-helmet-async'
 
 import ZeoSevenFont from '@/components/common/zeoseven-font'
 import { AuthProvider } from '@/contexts/auth'
@@ -10,7 +11,7 @@ import { TooltipProvider } from './components/ui/tooltip'
 
 export default function App() {
   return (
-    <>
+    <HelmetProvider>
       <ZeoSevenFont name="body" />
       <ZeoSevenFont name="title" />
 
@@ -28,6 +29,6 @@ export default function App() {
           <SpeedInsights />
         </>
       )}
-    </>
+    </HelmetProvider>
   )
 }

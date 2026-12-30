@@ -36,6 +36,7 @@ export function ThemeProvider(props: PropsWithChildren) {
 
   useLayoutEffect(() => {
     const root = document.documentElement
+
     root.classList.toggle('dark', theme === 'dark')
     root.classList.toggle('light', theme === 'light')
     root.style.colorScheme = theme
@@ -47,22 +48,27 @@ export function ThemeProvider(props: PropsWithChildren) {
 
 export function useTheme() {
   const context = use(ThemeContext)
+
   if (context === undefined) {
     throw new Error('useTheme must be used within a ThemeProvider')
   }
+
   return context
 }
 
 function getInitialTheme(): Theme {
   const root = document.documentElement
+
   if (root.classList.contains('dark')) {
     return 'dark'
   }
+
   if (root.classList.contains('light')) {
     return 'light'
   }
 
   const saved = localStorage.getItem(THEME_STORAGE_KEY)
+
   if (isTheme(saved)) {
     return saved
   }

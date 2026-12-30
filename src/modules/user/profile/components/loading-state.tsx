@@ -5,9 +5,15 @@ import { PostArchiveSkeleton } from '@/modules/post/components/post-archive'
 
 export function LoadingState() {
   const { t } = useTranslation()
+
   return (
     <>
-      <p className="sr-only" role="status">{t('profile.loading')}</p>
+      <p
+        className="sr-only"
+        role="status"
+      >
+        {t('profile.loading')}
+      </p>
       <div aria-hidden="true">
         <div className="flex items-start justify-between gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">
@@ -22,7 +28,10 @@ export function LoadingState() {
           <Skeleton className="h-4 w-16" />
           <Skeleton className="h-4 w-18" />
         </div>
-        <PostArchiveSkeleton count={2} showStatus />
+        <PostArchiveSkeleton
+          count={2}
+          showStatus
+        />
       </div>
     </>
   )

@@ -20,8 +20,17 @@ export function ProfileHeader({ user }: { user: Me }) {
           {user.profile.bio?.trim() || t('profile.noBio')}
         </p>
       </div>
-      <Avatar aria-hidden="true" className="mt-1 sm:mt-2" size="lg">
-        {user.profile.avatarUrl && <AvatarImage alt="" src={user.profile.avatarUrl} />}
+      <Avatar
+        aria-hidden="true"
+        className="mt-1 sm:mt-2"
+        size="lg"
+      >
+        {user.profile.avatarUrl && (
+          <AvatarImage
+            alt=""
+            src={user.profile.avatarUrl}
+          />
+        )}
         <AvatarFallback className="font-medium text-secondary-foreground">{initials}</AvatarFallback>
       </Avatar>
     </header>

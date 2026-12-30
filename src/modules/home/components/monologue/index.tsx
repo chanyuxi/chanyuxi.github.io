@@ -7,7 +7,10 @@ import { SiteStatistics } from './site-statistics'
 
 export function Monologue() {
   return (
-    <HomeSection headingId="monologue-heading" title="风继续吹">
+    <HomeSection
+      headingId="monologue-heading"
+      title="风继续吹"
+    >
       <div className="flex min-w-0 flex-col items-end text-right">
         <SiteStatistics />
 

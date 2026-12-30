@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { useMatches } from 'react-router'
 
@@ -14,10 +14,6 @@ export function RouteMetadata() {
   const { i18n, t } = useTranslation()
   const language = i18n.resolvedLanguage ?? i18n.language
 
-  useLayoutEffect(() => {
-    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language
-  }, [language])
-
   const matches = useMatches()
   let metadata: PageMetadata | undefined
 
@@ -30,16 +26,22 @@ export function RouteMetadata() {
     }
   }
 
-  useEffect(() => {
-    if (!metadata) return
+  const title = metadata ? t(`titles.${metadata.page}`) : undefined
+  const description = metadata ? t(`descriptions.${metadata.page}`) : undefined
+  const lang = language === 'zh' ? 'zh-CN' : language
 
-    document.title = t(`titles.${metadata.page}`)
-    document
-      .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute('content', t(`descriptions.${metadata.page}`))
-  }, [metadata, t])
-
-  return null
+  return (
+    <Helmet>
+      <html lang={lang} />
+      {title !== undefined && <title>{title}</title>}
+      {description !== undefined && (
+        <meta
+          content={description}
+          name="description"
+        />
+      )}
+    </Helmet>
+  )
 }
 
 /** True when the active route chain declares `hideFooter` on any route handle. */

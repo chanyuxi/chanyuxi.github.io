@@ -141,6 +141,7 @@ export default function RainBackground({
         speed,
         width,
       })
+
       ripples = []
 
       drawScene({
@@ -180,6 +181,7 @@ export default function RainBackground({
             speed,
             width,
           })
+
           drawScene({
             colors,
             context,
@@ -395,6 +397,7 @@ function drawDrops(
     const isNear = drop.pierce || drop.depth >= NEAR_SPLIT
 
     if (isNear !== near) continue
+
     if (drop.elapsed < 0 || drop.elapsed >= drop.duration) continue
 
     const progress = drop.elapsed / drop.duration
@@ -434,6 +437,7 @@ function drawRipples(
 
   for (const ripple of ripples) {
     if ((ripple.depth >= NEAR_SPLIT) !== near) continue
+
     if (ripple.age < 0) continue
 
     const progress = clamp(ripple.age / ripple.duration, 0, 1)
@@ -451,6 +455,7 @@ function drawRipples(
       0,
       TAU,
     )
+
     context.stroke()
 
     if (ripple.flash && ripple.age < FLASH_DURATION) {
@@ -476,7 +481,9 @@ function drawScene(options: {
   sway: number
   width: number
 }) {
-  const { colors, context, drops, height, ripples, sway, width } = options
+  const {
+    colors, context, drops, height, ripples, sway, width,
+  } = options
 
   context.clearRect(0, 0, width, height)
   drawRipples(context, ripples, colors, false)
@@ -522,7 +529,9 @@ function updateScene(options: {
   speed: number
   width: number
 }) {
-  const { colors, context, delta, drops, gust, height, ripples, scale, speed, width } = options
+  const {
+    colors, context, delta, drops, gust, height, ripples, scale, speed, width,
+  } = options
   const spawnOptions: DropSpawnOptions = {
     colors,
     context,

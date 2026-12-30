@@ -101,7 +101,10 @@ export function SetupForm({ returnTo }: SetupFormProps) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div className="flex flex-col gap-8">
         <AvatarField
           editorRef={editor.ref}
@@ -115,7 +118,12 @@ export function SetupForm({ returnTo }: SetupFormProps) {
 
         <FieldGroup>
           <Field data-invalid={Boolean(errors.bio)}>
-            <FieldLabel className="text-center" htmlFor="setup-bio">{t('profile.bio')}</FieldLabel>
+            <FieldLabel
+              className="text-center"
+              htmlFor="setup-bio"
+            >
+              {t('profile.bio')}
+            </FieldLabel>
             <Textarea
               {...register('bio')}
               aria-describedby={errors.bio ? 'setup-bio-error' : undefined}

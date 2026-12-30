@@ -25,7 +25,10 @@ export default function NoticeBanner() {
                 key={copy}
               >
                 <span className="text-xs font-medium tracking-wide whitespace-nowrap">{message}</span>
-                <span aria-hidden="true" className="w-[calc(100cqi*2/3)] shrink-0" />
+                <span
+                  aria-hidden="true"
+                  className="w-[calc(100cqi*2/3)] shrink-0"
+                />
               </div>
             ))}
           </div>

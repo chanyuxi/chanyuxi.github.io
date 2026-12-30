@@ -130,6 +130,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       const { authClient } = await import('@/libs/auth')
 
       const { error } = await authClient.signOut()
+
       if (error) throw error
       queryClient.removeQueries({ queryKey: meQueryKeys.all })
       setUser(null)
@@ -165,6 +166,7 @@ export function useAuth() {
 async function loadSessionUser(): Promise<null | VerifiedUser> {
   const { authClient } = await import('@/libs/auth')
   const { data, error } = await authClient.getSession()
+
   if (error) throw new AuthError('auth.sessionFailed', error)
 
   return data

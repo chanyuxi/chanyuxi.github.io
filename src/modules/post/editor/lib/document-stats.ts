@@ -16,6 +16,7 @@ export function getDocumentStats(contentMd: string) {
 
   function collectDefinitions(node: Nodes) {
     if (node.type === 'definition') definitions.add(node.identifier)
+
     if ('children' in node) node.children.forEach(collectDefinitions)
   }
 
@@ -24,11 +25,13 @@ export function getDocumentStats(contentMd: string) {
   function textOf(node: Nodes): string {
     if (node.type === 'image') {
       images += 1
+
       return ''
     }
 
     if (node.type === 'imageReference') {
       if (definitions.has(node.identifier)) images += 1
+
       return ''
     }
 

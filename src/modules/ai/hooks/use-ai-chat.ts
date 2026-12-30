@@ -29,14 +29,17 @@ export function useAIChat() {
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+
     // The ref also blocks two submits before React renders the loading state.
     if (loading || requestRef.current) {
       return
     }
 
     const message = input.trim()
+
     if (!message || input.length > MAX_CHAT_MESSAGE_LENGTH) {
       setError('chat.chatLength')
+
       return
     }
 
@@ -45,6 +48,7 @@ export function useAIChat() {
     const replyId = crypto.randomUUID()
     let reply = ''
     let flushTimer: ReturnType<typeof setTimeout> | undefined
+
     requestRef.current = controller
     setLoading(true)
     setError(null)
@@ -64,6 +68,7 @@ export function useAIChat() {
     // fixed interval instead of once per token.
     const flushReply = () => {
       flushTimer = undefined
+
       if (controller.signal.aborted) return
       setMessages(current => current.map(message =>
         message.id === replyId ? { ...message, content: reply } : message,
@@ -71,10 +76,13 @@ export function useAIChat() {
     }
 
     let status: ChatMessage['status'] = 'complete'
+
     try {
       const history = messages.filter(message => message.status === 'complete')
+
       for await (const delta of requestStreamChat(history, message, controller.signal)) {
         reply += delta
+
         if (flushTimer === undefined) {
           flushTimer = setTimeout(flushReply, STREAM_FLUSH_INTERVAL_MS)
         }
@@ -98,9 +106,12 @@ export function useAIChat() {
     // Commit the unflushed tail, but never keep an empty assistant bubble.
     setMessages(current => current.flatMap<ChatMessage>((item) => {
       if (item.id === userId) return { ...item, status }
+
       if (item.id !== replyId) return item
+
       return reply.trim() ? { ...item, content: reply, status } : []
     }))
+
     if (status === 'complete') setInput('')
     requestRef.current = null
     setLoading(false)
@@ -121,13 +132,16 @@ export function useAIChat() {
 
 function chatErrorMessage(error: unknown, hasReply: boolean) {
   if (hasReply) return 'chat.replyInterrupted'
+
   if (error instanceof ApiError) {
     if (error.code === ApiErrorCode.InvalidRequest) return 'chat.invalidChatRequest'
+
     if (
       error.kind === ApiErrorKind.Timeout
       || error.code === ApiErrorCode.ServiceUnavailable
       || error.code === ApiErrorCode.RateLimited
     ) return 'chat.chatUnavailable'
   }
+
   return 'chat.replyFailed'
 }

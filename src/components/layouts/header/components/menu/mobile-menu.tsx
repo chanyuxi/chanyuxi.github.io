@@ -28,19 +28,24 @@ export default function MobileMenu({ items }: MobileMenuProps) {
   }, [])
 
   return (
-    <Sheet onOpenChange={setOpen} open={open}>
-      <SheetTrigger
-        render={(
-          <Button
-            aria-label={t('nav.menu')}
-            className="lg:hidden"
-            shape="full"
-            size="icon"
-            variant="ghost"
-          />
-        )}
+    <Sheet
+      onOpenChange={setOpen}
+      open={open}
+    >
+      <SheetTrigger render={(
+        <Button
+          aria-label={t('nav.menu')}
+          className="lg:hidden"
+          shape="full"
+          size="icon"
+          variant="ghost"
+        />
+      )}
       >
-        <MenuIcon aria-hidden="true" className="size-4" />
+        <MenuIcon
+          aria-hidden="true"
+          className="size-4"
+        />
       </SheetTrigger>
 
       <SheetContent className="w-72">

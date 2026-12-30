@@ -32,7 +32,10 @@ export function FooterNav() {
             className="mt-1.5 flex flex-col items-start"
           >
             {group.items.map(item => (
-              <li className="flex" key={item.label}>
+              <li
+                className="flex"
+                key={item.label}
+              >
                 <FooterLink item={item} />
               </li>
             ))}
@@ -48,7 +51,10 @@ function FooterLink({ item }: { item: FooterItem }) {
 
   if ('qrcode' in item) {
     return (
-      <QrCodeDialog label={label} value={EXTERNAL_LINKS.qrCodes[item.qrcode]} />
+      <QrCodeDialog
+        label={label}
+        value={EXTERNAL_LINKS.qrCodes[item.qrcode]}
+      />
     )
   }
 
@@ -66,7 +72,10 @@ function FooterLink({ item }: { item: FooterItem }) {
   }
 
   return (
-    <Link className="quiet-link" to={item.link}>
+    <Link
+      className="quiet-link"
+      to={item.link}
+    >
       {label}
     </Link>
   )

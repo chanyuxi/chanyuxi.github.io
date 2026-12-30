@@ -43,16 +43,19 @@ export function PostDetailsPopover({
   tags,
 }: PostDetailsPopoverProps) {
   const { t } = useTranslation()
+
   return (
-    <Popover onOpenChange={onOpenChange} open={open}>
-      <PopoverTrigger
-        render={(
-          <Button
-            shape="compact"
-            size="sm"
-            variant="ghost"
-          />
-        )}
+    <Popover
+      onOpenChange={onOpenChange}
+      open={open}
+    >
+      <PopoverTrigger render={(
+        <Button
+          shape="compact"
+          size="sm"
+          variant="ghost"
+        />
+      )}
       >
         {t('editor.details')}
       </PopoverTrigger>

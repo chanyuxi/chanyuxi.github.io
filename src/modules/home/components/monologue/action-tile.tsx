@@ -13,19 +13,34 @@ export function ActionTile({ action }: { action: MonologueAction }) {
   switch (action.kind) {
     case 'external':
       return (
-        <a aria-label={action.label} className={linkClass} href={action.href} rel="noreferrer" target="_blank">
+        <a
+          aria-label={action.label}
+          className={linkClass}
+          href={action.href}
+          rel="noreferrer"
+          target="_blank"
+        >
           {artwork}
         </a>
       )
     case 'internal':
       return (
-        <Link aria-label={action.label} className={linkClass} to={action.href}>
+        <Link
+          aria-label={action.label}
+          className={linkClass}
+          to={action.href}
+        >
           {artwork}
         </Link>
       )
     case 'unavailable':
       return (
-        <button aria-label={action.label} className={tileClass} disabled type="button">
+        <button
+          aria-label={action.label}
+          className={tileClass}
+          disabled
+          type="button"
+        >
           {artwork}
         </button>
       )

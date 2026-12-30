@@ -39,6 +39,7 @@ const options = {
 }
 
 const detector = new LanguageDetector()
+
 export const i18n: I18n = createInstance().use(detector).use(initReactI18next)
 i18n.init({
   ...options,

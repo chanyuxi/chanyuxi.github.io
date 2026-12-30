@@ -84,7 +84,10 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <AnimatePresence initial={false}>
         {mode === 'sign-up' && (
           <motion.div
@@ -112,7 +115,10 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
                   placeholder={t('auth.yourName')}
                   type="text"
                 />
-                <FieldError errors={[errors.name]} id="auth-name-error" />
+                <FieldError
+                  errors={[errors.name]}
+                  id="auth-name-error"
+                />
               </Field>
             </div>
           </motion.div>
@@ -133,7 +139,10 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
             placeholder="you@example.com"
             type="email"
           />
-          <FieldError errors={[errors.email]} id="auth-email-error" />
+          <FieldError
+            errors={[errors.email]}
+            id="auth-email-error"
+          />
         </Field>
 
         <Field data-invalid={Boolean(errors.password)}>
@@ -148,12 +157,18 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
             placeholder={t('auth.minLength', { min: MIN_PASSWORD_LENGTH })}
             type="password"
           />
-          <FieldError errors={[errors.password]} id="auth-password-error" />
+          <FieldError
+            errors={[errors.password]}
+            id="auth-password-error"
+          />
         </Field>
       </FieldGroup>
 
       {accountCreated && (
-        <p className="mt-4 text-sm leading-6 text-muted-foreground" role="status">
+        <p
+          className="mt-4 text-sm leading-6 text-muted-foreground"
+          role="status"
+        >
           {t('auth.verify')}
         </p>
       )}

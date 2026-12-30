@@ -78,7 +78,10 @@ export function SiteLikeButton() {
       >
         <span className="translate-y-px sm:translate-y-0">{formattedCount}</span>
       </span>
-      <FlyingHearts hearts={hearts} onComplete={removeHeart} />
+      <FlyingHearts
+        hearts={hearts}
+        onComplete={removeHeart}
+      />
     </Button>
   )
 }

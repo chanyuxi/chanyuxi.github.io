@@ -42,6 +42,7 @@ export function createToastStore(duration = TOAST_DURATION_MS) {
     clearTimer()
 
     const [current = null, ...queue] = snapshot.queue
+
     snapshot = { current, queue }
     emit()
 
@@ -63,6 +64,7 @@ export function createToastStore(duration = TOAST_DURATION_MS) {
       snapshot = { current: item, queue: snapshot.queue }
       emit()
       timer = setTimeout(() => dismiss(item.id), duration)
+
       return
     }
 
@@ -70,6 +72,7 @@ export function createToastStore(duration = TOAST_DURATION_MS) {
       current: snapshot.current,
       queue: [...snapshot.queue, item],
     }
+
     emit()
   }
 

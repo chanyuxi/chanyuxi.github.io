@@ -17,7 +17,10 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-1.5 text-xs text-muted-soft tabular-nums md:gap-3 dark:text-muted-foreground/60">
-            <p className="text-balance" lang="en">
+            <p
+              className="text-balance"
+              lang="en"
+            >
               {`© ${currentYear} CHANYUXI · All rights reserved`}
             </p>
             <LanguagePicker placement="footer" />

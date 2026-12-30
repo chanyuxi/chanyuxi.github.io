@@ -7,11 +7,21 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/libs/utils'
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      {...props}
+    />
+  )
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+  return (
+    <DialogPrimitive.Close
+      data-slot="dialog-close"
+      {...props}
+    />
+  )
 }
 
 function DialogContent({
@@ -25,6 +35,7 @@ function DialogContent({
   variant?: 'default' | 'image'
 } & DialogPrimitive.Popup.Props) {
   const { t } = useTranslation()
+
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -84,6 +95,7 @@ function DialogFooter({
   showCloseButton?: boolean
 } & React.ComponentProps<'div'>) {
   const { t } = useTranslation()
+
   return (
     <div
       className={cn(
@@ -130,7 +142,12 @@ function DialogOverlay({
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+  return (
+    <DialogPrimitive.Portal
+      data-slot="dialog-portal"
+      {...props}
+    />
+  )
 }
 
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
@@ -147,7 +164,12 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+  return (
+    <DialogPrimitive.Trigger
+      data-slot="dialog-trigger"
+      {...props}
+    />
+  )
 }
 
 export {

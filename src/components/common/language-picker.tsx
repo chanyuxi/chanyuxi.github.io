@@ -25,7 +25,12 @@ export default function LanguagePicker({ placement }: { placement: keyof typeof 
       onClick={() => nextLanguage && i18n.changeLanguage(nextLanguage)}
       title={label}
     >
-      {placement !== 'footer' && <Languages aria-hidden="true" className="size-4" />}
+      {placement !== 'footer' && (
+        <Languages
+          aria-hidden="true"
+          className="size-4"
+        />
+      )}
       {placement !== 'header' && language}
     </Button>
   )

@@ -67,7 +67,10 @@ function AccountControl() {
   }
 
   return (
-    <Button render={<Link to="/auth" />} variant="outline">
+    <Button
+      render={<Link to="/auth" />}
+      variant="outline"
+    >
       {t('nav.login')}
     </Button>
   )

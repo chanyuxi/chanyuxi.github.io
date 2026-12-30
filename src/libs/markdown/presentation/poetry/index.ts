@@ -57,6 +57,7 @@ function expandPoetryElement(element: Element) {
       'select-none',
     ],
   }
+
   element.children = [
     {
       children: [{ type: 'text', value: title }],
@@ -99,16 +100,19 @@ function rehypePoetry() {
     visit(tree, 'element', (element) => {
       if (element.tagName === 'md-poetry') {
         expandPoetryElement(element)
+
         return
       }
 
       if (element.tagName === 'a') {
         openExternalLink(element)
+
         return
       }
 
       if (element.tagName === 'img') {
         lazyLoadImage(element)
+
         return
       }
 

@@ -14,11 +14,18 @@ export default function AuthPage() {
 
   return (
     <section className="relative isolate flex min-h-page items-center overflow-hidden section-spacing">
-      <RainBackground density={1.06} scale={0.92} speed={1.1} />
+      <RainBackground
+        density={1.06}
+        scale={0.92}
+        speed={1.1}
+      />
 
       <div className="relative z-10 base-container">
         <div className="mx-auto w-full max-w-md">
-          <AnimatePresence initial={false} mode="popLayout">
+          <AnimatePresence
+            initial={false}
+            mode="popLayout"
+          >
             <motion.div
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -4 }}
@@ -36,7 +43,10 @@ export default function AuthPage() {
           </AnimatePresence>
 
           <div className="mt-8">
-            <CredentialsForm mode={mode} onModeChange={setMode} />
+            <CredentialsForm
+              mode={mode}
+              onModeChange={setMode}
+            />
           </div>
         </div>
       </div>

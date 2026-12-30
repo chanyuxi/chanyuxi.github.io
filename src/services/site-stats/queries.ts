@@ -19,8 +19,10 @@ export function useSiteLikesQuery() {
       // Share the homepage read. Revalidation only needs the likes counter.
       if (!client.getQueryData(queryKey)) {
         const summary = await client.fetchQuery(siteStatsOptions).catch(() => null)
+
         if (summary) return { likes: summary.likes }
       }
+
       return requestSiteLikes(signal)
     },
     queryKey: siteLikesQueryKeys.count(),
@@ -34,5 +36,6 @@ export function useSiteStatsQuery() {
 
   // A cached public summary may predate the write, regardless of response order.
   const views = Math.max(data?.views ?? 0, visit?.views ?? 0)
+
   return { data: { ...data, views }, isPending }
 }

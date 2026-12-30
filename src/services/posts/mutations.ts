@@ -67,6 +67,7 @@ export function usePublishPostMutation() {
         queryClient.invalidateQueries({
           queryKey: postQueryKeys.editor(user.id, variables.id),
         })
+
         invalidateMine(queryClient, user.id)
       }
 

@@ -18,6 +18,7 @@ interface CompiledMarkdownProps {
  */
 export default function CompiledMarkdown({ content, scrollableTables = false }: CompiledMarkdownProps) {
   const { t } = useTranslation()
+
   return content.map((node, index) => renderNode(node, index, scrollableTables ? t('common.table') : undefined))
 }
 

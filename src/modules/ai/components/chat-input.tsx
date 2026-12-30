@@ -17,14 +17,20 @@ type ChatInputProps = {
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
 }
 
-export function ChatInput({ input, inputRef, loading, onChange, onStop, onSubmit }: ChatInputProps) {
+export function ChatInput({
+  input, inputRef, loading, onChange, onStop, onSubmit,
+}: ChatInputProps) {
   const { t } = useTranslation()
   const ActionIcon = loading ? Square : ArrowUp
   const actionLabel = loading ? t('common.cancel') : t('chat.send')
+
   useAutoResizeTextarea(inputRef, input)
 
   return (
-    <form className="mt-6 space-y-3" onSubmit={onSubmit}>
+    <form
+      className="mt-6 space-y-3"
+      onSubmit={onSubmit}
+    >
       <div className="relative">
         <textarea
           aria-describedby="ai-input-hint"
@@ -41,6 +47,7 @@ export function ChatInput({ input, inputRef, loading, onChange, onStop, onSubmit
               && event.nativeEvent.keyCode !== 229
             ) {
               event.preventDefault()
+
               if (!loading) event.currentTarget.form?.requestSubmit()
             }
           }}
@@ -64,7 +71,10 @@ export function ChatInput({ input, inputRef, loading, onChange, onStop, onSubmit
           title={actionLabel}
           type={loading ? 'button' : 'submit'}
         >
-          <ActionIcon aria-hidden="true" className="size-5" />
+          <ActionIcon
+            aria-hidden="true"
+            className="size-5"
+          />
         </Button>
       </div>
     </form>

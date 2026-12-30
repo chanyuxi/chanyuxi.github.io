@@ -41,6 +41,7 @@ export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
 
 export function requestPost(id: string, signal?: AbortSignal) {
   const path = encodeURIComponent(parseRequest(postIdSchema, id))
+
   return get(`/api/posts/${path}`, {
     responseSchema: postDetailSchema,
     signal,

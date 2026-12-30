@@ -21,8 +21,10 @@ function retryQuery(failures: number, error: unknown) {
 function showRequestError(error: unknown) {
   if (error instanceof ApiError) {
     if (error.kind === ApiErrorKind.Canceled) return
+
     if (error.kind === ApiErrorKind.Network || error.kind === ApiErrorKind.Timeout) {
       toast('common.connection')
+
       return
     }
   }

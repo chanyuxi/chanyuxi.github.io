@@ -121,6 +121,7 @@ export function usePostEditorController() {
         message: 'editor.titleRequired',
         type: 'set-error',
       })
+
       return null
     }
 
@@ -148,6 +149,7 @@ export function usePostEditorController() {
     }
     catch (error) {
       handleWriteError(error, 'editor.saveFailed')
+
       return null
     }
   }

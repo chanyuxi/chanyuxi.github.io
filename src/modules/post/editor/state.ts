@@ -65,8 +65,11 @@ export function createUpdatePostPayload(
   const title = draft.title.trim()
 
   if (draft.contentMd !== savedDraft.contentMd) payload.contentMd = draft.contentMd
+
   if (description !== savedDescription) payload.description = description
+
   if (!areEqual(tags, savedTags)) payload.tags = tags
+
   if (title !== savedDraft.title) payload.title = title
 
   return payload

@@ -31,6 +31,7 @@ export function useCreateCommentMutation(postId: string) {
       patchCachedPosts(queryClient, postId, post => ({
         commentCount: post.commentCount + 1,
       }))
+
       await queryClient.invalidateQueries({
         queryKey: interactionQueryKeys.comments(postId),
       })
@@ -50,6 +51,7 @@ export function useDeleteCommentMutation(postId: string) {
       patchCachedPosts(queryClient, postId, post => ({
         commentCount: Math.max(0, post.commentCount - variables.removedCount),
       }))
+
       await queryClient.invalidateQueries({
         queryKey: interactionQueryKeys.comments(postId),
       })
@@ -82,6 +84,7 @@ export function useSetPostLikeMutation(postId: string) {
       const likeCount = Math.max(0, (current?.likeCount ?? 0) + (liked ? 1 : -1))
 
       queryClient.setQueryData<LikeState>(queryKey, { likeCount, liked })
+
       return previous
     },
     onSuccess: (state) => {
