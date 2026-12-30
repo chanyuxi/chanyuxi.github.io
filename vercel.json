@@ -1,12 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "VITE_API_BASE_URL=/api pnpm run build",
   "git": {
     "deploymentEnabled": {
       "**": false,
       "prod": true
     }
   },
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://110.40.228.75/api/:path*"
+    },
     {
       "source": "/((?![@_]|api/|.*\\.).*)",
       "destination": "/index.html"
