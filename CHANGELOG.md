@@ -4,67 +4,69 @@
 
 ### Changed
 
-- Production runs from Docker;
+- Production runs in Docker.
 
 ### Fixed
 
-- Posts, profiles, site counters, and chat now speak the same language as the new API.
+- Posts, profiles, counters, and chat work with the new API.
 
 ## 0.12.0 - 2026-12-26
 
 ### Added
 
-- Homepage monologue: quotes, quick links, and a little room to think.
-- Site stats on the homepage: published posts, users, and visits. Every visit counts.
+- A homepage monologue with quotes and quick links.
+- Homepage stats for published posts, users, and visits.
 
 ### Changed
 
-- Header controls, the account popover, and archive hover states got a cleaner look.
+- Cleaner header controls, account menu, and archive hover effects.
 
 ## 0.11.4 - 2026-12-25
 
 ### Added
 
-- A fresh coat of paint across the UI, plus plenty of under-the-hood tidying.
-- Switch between English and Chinese. Poetry stays in Chinese.
+- A fresh look and tidier code.
+- Switch between English and Chinese (poems stay in Chinese).
 
 ## 0.10.1 - 2026-12-04
 
 ### Added
 
-- Writing stats. Every word counts. Literally.
+- Writing stats make every word count.
 
 ### Changed
 
-- Tidier posts, profiles, and editor. More room to write.
+- Tidier posts and profiles.
+- A roomier editor.
 
 ### Fixed
 
-- Search, tables, and profile loading behave now.
+- Search, tables, and profile loading behave again.
 
 ## 0.10.0 - 2026-10-22
 
 ### Added
 
-- Posts: Write first, panic later. Drafts included.
+- Write posts, save drafts, panic later.
 
 ## 0.9.1 - 2026-10-16
 
 ### Added
 
-- Update footer.
+- A footer link to the GitHub repo.
 
 ## 0.9.0 - 2026-10-16
 
 ### Added
 
-- New profile setup. Crop your avatar, write a bio.
-- The auth page got rain, and real login buttons.
+- Crop your avatar and add a bio.
+- A rainy sign-in page with working buttons.
 
 ### Changed
 
-- Tidier profile and auth pages.
-- Snappier AI chat. Faster page loads.
+- Tidier profile and sign-in pages.
+- Smoother AI chat.
+- Faster page loads.
 
 ## 0.8.0 - 2026-10-15
 
@@ -75,13 +77,13 @@
 ### Changed
 
 - Leaner avatar menu.
-- AI chat explains failures better.
+- Clearer errors in AI chat.
 
 ## 0.7.0 - 2026-10-14
 
 ### Added
 
-- Sign up. Log in. Done.
+- Sign up, log in, done.
 
 ## 0.6.0 - 2026-10-13
 
@@ -97,18 +99,18 @@
 
 ### Added
 
-- The site's alive now, no more static page.
+- A live counter for site likes.
 
 ### Changed
 
-- Toasts everywhere, one place for errors.
+- Consistent toast notifications for request errors.
 - Better accessibility, assets, and build checks.
 
 ## 0.4.2 - 2026-09-23
 
 ### Added
 
-- More poems. Still cooking.
+- More poems, still simmering.
 
 ## 0.4.1 - 2026-09-22
 
@@ -118,7 +120,7 @@
 
 ### Changed
 
-- Way faster loading.
+- Pages load much faster.
 
 ## 0.4.0 - 2026-09-21
 
@@ -130,13 +132,13 @@
 
 ### Added
 
-- Poetry section opens.
-- Footer plus a bigger nav.
+- The poetry section opens.
+- A footer and expanded navigation.
 - Vercel deployment and analytics.
 
 ### Fixed
 
-- Cleaner poetry Markdown.
+- Fixed Markdown formatting in poems.
 
 ## 0.2.0 - 2026-02-05
 
@@ -150,5 +152,5 @@
 ### Added
 
 - React routing and core components.
-- Navigation that adapts.
+- Responsive navigation.
 - GitHub workflows and code standards.
