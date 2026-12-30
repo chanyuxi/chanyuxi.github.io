@@ -19,20 +19,20 @@ import {
 import { del, get, parseRequest, patch, post } from '@/api'
 
 export function requestCreatePost(data: CreatePostRequest) {
-  return post('/api/me/posts', data, {
+  return post('/me/posts', data, {
     requestSchema: createPostRequestSchema,
     responseSchema: postEditorSchema,
   })
 }
 
 export function requestDeletePost(id: string) {
-  return del(`/api/me/posts/${parseRequest(postIdSchema, id)}`, {
+  return del(`/me/posts/${parseRequest(postIdSchema, id)}`, {
     responseSchema: deletePostResponseSchema,
   })
 }
 
 export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
-  return get('/api/me/posts', {
+  return get('/me/posts', {
     params: parseRequest(postListQuerySchema, { cursor }),
     responseSchema: postListSchema,
     signal,
@@ -42,14 +42,14 @@ export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
 export function requestPost(id: string, signal?: AbortSignal) {
   const path = encodeURIComponent(parseRequest(postIdSchema, id))
 
-  return get(`/api/posts/${path}`, {
+  return get(`/posts/${path}`, {
     responseSchema: postDetailSchema,
     signal,
   })
 }
 
 export function requestPostEditor(id: string, signal?: AbortSignal) {
-  return get(`/api/me/posts/${parseRequest(postIdSchema, id)}`, {
+  return get(`/me/posts/${parseRequest(postIdSchema, id)}`, {
     responseSchema: postEditorSchema,
     signal,
   })
@@ -60,7 +60,7 @@ export function requestPosts(
   search = '',
   signal?: AbortSignal,
 ) {
-  return get('/api/posts', {
+  return get('/posts', {
     params: parseRequest(postListQuerySchema, { cursor, search }),
     responseSchema: postListSchema,
     signal,
@@ -69,7 +69,7 @@ export function requestPosts(
 
 export function requestPublishPost(id: string, version: number) {
   return post(
-    `/api/me/posts/${parseRequest(postIdSchema, id)}/publish`,
+    `/me/posts/${parseRequest(postIdSchema, id)}/publish`,
     { version },
     {
       requestSchema: publishPostRequestSchema,
@@ -79,7 +79,7 @@ export function requestPublishPost(id: string, version: number) {
 }
 
 export function requestUpdatePost(id: string, data: UpdatePostRequest) {
-  return patch(`/api/me/posts/${parseRequest(postIdSchema, id)}`, data, {
+  return patch(`/me/posts/${parseRequest(postIdSchema, id)}`, data, {
     requestSchema: updatePostRequestSchema,
     responseSchema: postEditorSchema,
   })

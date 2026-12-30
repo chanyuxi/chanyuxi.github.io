@@ -5,12 +5,12 @@ import { meSchema, profileSetupRequestSchema } from '@chanyuxi/blog-contracts/pr
 import { get, put } from '@/api'
 
 export function requestCompleteProfileSetup(data: ProfileSetupRequest) {
-  return put('/api/me/profile', data, {
+  return put('/me/profile', data, {
     requestSchema: profileSetupRequestSchema,
     responseSchema: meSchema,
   })
 }
 
 export function requestMe(signal?: AbortSignal) {
-  return get('/api/me', { responseSchema: meSchema, signal })
+  return get('/me', { responseSchema: meSchema, signal })
 }

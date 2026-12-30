@@ -41,7 +41,7 @@ export async function* requestStreamChat(
     const payload = createChatPayload(history, message)
 
     resetTimeout(RESPONSE_TIMEOUT_MS)
-    response = await fetch(apiUrl('/api/chat'), {
+    response = await fetch(apiUrl('/chat'), {
       body: JSON.stringify(payload),
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },

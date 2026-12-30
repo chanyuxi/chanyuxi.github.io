@@ -8,7 +8,7 @@ import {
 import { get, post } from '@/api'
 
 export function requestIncrementSiteLikes(increment: number) {
-  return post('/api/site/likes', { increment }, {
+  return post('/site/likes', { increment }, {
     keepalive: true,
     requestSchema: incrementSiteLikesRequestSchema,
     responseSchema: siteLikesSchema,
@@ -16,13 +16,13 @@ export function requestIncrementSiteLikes(increment: number) {
 }
 
 export function requestRecordSiteVisit() {
-  return post('/api/site/views', undefined, { responseSchema: siteViewsSchema })
+  return post('/site/views', undefined, { responseSchema: siteViewsSchema })
 }
 
 export function requestSiteLikes(signal?: AbortSignal) {
-  return get('/api/site/likes', { responseSchema: siteLikesSchema, signal })
+  return get('/site/likes', { responseSchema: siteLikesSchema, signal })
 }
 
 export function requestSiteStats(signal?: AbortSignal) {
-  return get('/api/site/stats', { responseSchema: siteStatsSchema, signal })
+  return get('/site/stats', { responseSchema: siteStatsSchema, signal })
 }

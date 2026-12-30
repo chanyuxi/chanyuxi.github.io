@@ -16,7 +16,7 @@ import { del, get, parseRequest, post, put } from '@/api'
 export function requestComments(postId: string, cursor?: string, signal?: AbortSignal) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
 
-  return get(`/api/posts/${path}/comments`, {
+  return get(`/posts/${path}/comments`, {
     params: parseRequest(commentListQuerySchema, { cursor }),
     responseSchema: commentListSchema,
     signal,
@@ -26,7 +26,7 @@ export function requestComments(postId: string, cursor?: string, signal?: AbortS
 export function requestCreateComment(postId: string, data: CreateCommentRequest) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
 
-  return post(`/api/posts/${path}/comments`, data, {
+  return post(`/posts/${path}/comments`, data, {
     requestSchema: createCommentRequestSchema,
     responseSchema: commentSchema,
   })
@@ -36,7 +36,7 @@ export function requestDeleteComment(postId: string, commentId: string) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
   const commentPath = encodeURIComponent(parseRequest(commentIdSchema, commentId))
 
-  return del(`/api/posts/${path}/comments/${commentPath}`, {
+  return del(`/posts/${path}/comments/${commentPath}`, {
     responseSchema: deleteCommentResponseSchema,
   })
 }
@@ -44,7 +44,7 @@ export function requestDeleteComment(postId: string, commentId: string) {
 export function requestLikePost(postId: string) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
 
-  return put(`/api/posts/${path}/like`, undefined, {
+  return put(`/posts/${path}/like`, undefined, {
     responseSchema: likeStateSchema,
   })
 }
@@ -52,7 +52,7 @@ export function requestLikePost(postId: string) {
 export function requestPostLikeState(postId: string, signal?: AbortSignal) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
 
-  return get(`/api/posts/${path}/like`, {
+  return get(`/posts/${path}/like`, {
     responseSchema: likeStateSchema,
     signal,
   })
@@ -61,7 +61,7 @@ export function requestPostLikeState(postId: string, signal?: AbortSignal) {
 export function requestUnlikePost(postId: string) {
   const path = encodeURIComponent(parseRequest(postIdSchema, postId))
 
-  return del(`/api/posts/${path}/like`, {
+  return del(`/posts/${path}/like`, {
     responseSchema: likeStateSchema,
   })
 }
