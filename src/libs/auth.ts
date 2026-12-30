@@ -3,6 +3,7 @@ import { createAuthClient } from 'better-auth/react'
 import { apiBaseUrl } from '@/api/url'
 
 export const authClient = createAuthClient({
-  ...(apiBaseUrl ? { baseURL: apiBaseUrl } : {}),
+  basePath: '/api/auth',
+  baseURL: new URL(apiBaseUrl, window.location.origin).origin,
   fetchOptions: { credentials: 'include' },
 })
