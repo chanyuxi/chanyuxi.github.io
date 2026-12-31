@@ -6,7 +6,7 @@ export function resolveCommentError(error: unknown) {
   if (
     error instanceof ApiError
     && error.code === ApiErrorCode.InvalidRequest
-    && error.meta.fields?.some(field => field.path === 'parentId')
+    && error.meta.fields?.some(field => field.path === 'replyToId')
   ) {
     return 'comments.parentMissing'
   }

@@ -1,20 +1,31 @@
 import type { Comment } from '@chanyuxi/blog-contracts/interactions'
+import type { ReactNode } from 'react'
 
 import ChevronDown from '~icons/lucide/chevron-down'
 import ChevronUp from '~icons/lucide/chevron-up'
+import Heart from '~icons/lucide/heart'
 import Reply from '~icons/lucide/reply'
 import Trash2 from '~icons/lucide/trash-2'
 import { useTranslation } from 'react-i18next'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/contexts/auth'
+import { useCommentLike } from '@/services/interactions/mutations'
 
 import { formatPostDate, getAuthorName } from '../../../utils'
+
+import { CommentComposerTrigger } from './comment-composer-sheet'
 
 const actionClass = 'inline-flex min-h-7 cursor-pointer items-center gap-1 text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-foreground dark:hover:text-stone-50'
 
 interface CommentActionsProps {
+  boosts?: ReactNode
+  canReply: boolean
+  comment: Comment
   onDelete?: () => void
   onReply?: () => void
+  postId: string
   replies?: {
     collapsed: boolean
     count: number
@@ -23,11 +34,7 @@ interface CommentActionsProps {
   }
 }
 
-interface CommentItemProps extends CommentActionsProps {
-  comment: Comment
-}
-
-export function CommentItem({ comment, ...actions }: CommentItemProps) {
+export function CommentItem({ comment, ...actions }: CommentActionsProps) {
   const { i18n, t } = useTranslation()
   const name = getAuthorName(comment.author, t('posts.member'))
 
@@ -58,35 +65,67 @@ export function CommentItem({ comment, ...actions }: CommentItemProps) {
             {formatPostDate(comment.createdAt, i18n.language)}
           </time>
         </div>
+        {comment.rootId && comment.replyTo?.id !== comment.rootId && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {comment.replyTo ? t('comments.replyingTo', { name: getAuthorName(comment.replyTo.author, t('posts.member')) }) : t('comments.replyGone')}
+          </p>
+        )}
         <p className="mt-1 text-sm leading-6 whitespace-pre-line text-foreground">{comment.body}</p>
-        <CommentActions {...actions} />
+        <CommentActions
+          {...actions}
+          comment={comment}
+        />
       </div>
     </article>
   )
 }
 
-function CommentActions({ onDelete, onReply, replies }: CommentActionsProps) {
+function CommentActions({
+  boosts, canReply, comment, onDelete, onReply, postId, replies,
+}: CommentActionsProps) {
   const { t } = useTranslation()
   const hasReplies = replies && replies.count > 0
 
-  if (!onReply && !onDelete && !hasReplies) return null
+  const { user } = useAuth()
+  const like = useCommentLike(postId)
 
   const Chevron = replies?.collapsed ? ChevronDown : ChevronUp
 
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-      {onReply && (
-        <button
-          className={actionClass}
+      {(user || comment.likeCount > 0) && (
+        <Button
+          aria-label={t(comment.liked ? 'postLike.liked' : 'postLike.like')}
+          aria-pressed={comment.liked}
+          disabled={!user || like.isPending}
+          onClick={() => like.mutate({ id: comment.id, liked: !comment.liked, rootId: comment.rootId })}
+          size="sm"
+          variant="quiet"
+        >
+          <Heart
+            aria-hidden="true"
+            className={comment.liked ? 'size-3.5 fill-current' : 'size-3.5'}
+          />
+          {comment.likeCount}
+        </Button>
+      )}
+      {canReply && (
+        <CommentComposerTrigger
           onClick={onReply}
-          type="button"
+          payload={comment}
+          render={(
+            <Button
+              size="xs"
+              variant="quiet"
+            />
+          )}
         >
           <Reply
             aria-hidden="true"
             className="size-3.5"
           />
           {t('comments.reply')}
-        </button>
+        </CommentComposerTrigger>
       )}
       {hasReplies && (
         <button
@@ -118,6 +157,7 @@ function CommentActions({ onDelete, onReply, replies }: CommentActionsProps) {
           {t('comments.delete')}
         </button>
       )}
+      {boosts}
     </div>
   )
 }

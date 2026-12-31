@@ -1,3 +1,13 @@
+import type { PostListQuery } from '@chanyuxi/blog-contracts/posts'
+
+export type PostFilters = Pick<PostListQuery, 'category' | 'hashtag' | 'search'>
+
+export const discoveryKeys = {
+  categories: ['categories'] as const,
+  hashtags: ['hashtags'] as const,
+  suggestions: (search: string) => [...discoveryKeys.hashtags, search] as const,
+}
+
 export const postQueryKeys = {
   all: ['posts'] as const,
   detail: (id: string) => [...postQueryKeys.all, 'detail', id] as const,
@@ -6,7 +16,7 @@ export const postQueryKeys = {
   editor: (userId: string, id: string) =>
     [...postQueryKeys.all, 'editor', userId, id] as const,
   list: () => [...postQueryKeys.all, 'list'] as const,
-  listPages: (search: string) => [...postQueryKeys.list(), 'pages', search] as const,
+  listPages: (filters: PostFilters) => [...postQueryKeys.list(), 'pages', filters] as const,
   minePages: (userId: string) =>
     [...postQueryKeys.all, 'mine', userId, 'pages'] as const,
 }

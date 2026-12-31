@@ -1,5 +1,5 @@
 import type { AuthSession } from '@/hooks/use-auth-session'
-import type { SignInCredentials, SignUpCredentials } from '@/services/auth/request'
+import type { SignInCredentials } from '@/services/auth/request'
 
 import { useQueryClient } from '@tanstack/react-query'
 import {
@@ -12,7 +12,7 @@ import {
 } from 'react'
 
 import { useAuthSession } from '@/hooks/use-auth-session'
-import { requestSignIn, requestSignOut, requestSignUp } from '@/services/auth/request'
+import { requestSignIn, requestSignOut, requestVerifyEmail } from '@/services/auth/request'
 import { meQueryKeys } from '@/services/me/key'
 
 export { AuthError } from '@/services/auth/request'
@@ -21,10 +21,8 @@ interface AuthContextType extends AuthSession {
   isSigningOut: boolean
   signIn: (credentials: SignInCredentials) => Promise<void>
   signOut: () => Promise<void>
-  signUp: (credentials: SignUpCredentials) => Promise<SignUpOutcome>
+  verifyEmail: (email: string, otp: string) => Promise<void>
 }
-
-type SignUpOutcome = 'authenticated' | 'verification-pending'
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
@@ -37,16 +35,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
     setUser(await requestSignIn(credentials))
   }, [setUser])
 
-  const signUp = useCallback(async (
-    credentials: SignUpCredentials,
-  ): Promise<SignUpOutcome> => {
-    const result = await requestSignUp(credentials)
-
-    if (result === 'verification-pending') return result
-
-    setUser(result)
-
-    return 'authenticated'
+  const verifyEmail = useCallback(async (email: string, otp: string) => {
+    setUser(await requestVerifyEmail(email, otp))
   }, [setUser])
 
   const signOut = useCallback(async () => {
@@ -67,8 +57,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
     isSigningOut,
     signIn,
     signOut,
-    signUp,
-  }), [isSigningOut, session, signIn, signOut, signUp])
+    verifyEmail,
+  }), [isSigningOut, session, signIn, signOut, verifyEmail])
 
   return <AuthContext value={contextValue}>{children}</AuthContext>
 }

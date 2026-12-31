@@ -11,7 +11,16 @@ export interface SignUpCredentials extends SignInCredentials {
 
 export class AuthError extends Error {
   constructor(
-    readonly key: 'auth.sessionFailed' | 'auth.signInFailed' | 'auth.signUpFailed',
+    readonly key:
+      | 'auth.codeExpired'
+      | 'auth.codeInvalid'
+      | 'auth.emailNotVerified'
+      | 'auth.rateLimited'
+      | 'auth.resendFailed'
+      | 'auth.sessionFailed'
+      | 'auth.signInFailed'
+      | 'auth.signUpFailed'
+      | 'auth.verifyFailed',
     cause?: unknown,
   ) {
     super(key, { cause })
@@ -36,6 +45,8 @@ export async function requestSignIn(credentials: SignInCredentials) {
   const { authClient } = await import('@/libs/auth')
   const { error } = await authClient.signIn.email(credentials)
 
+  if (error?.code === 'EMAIL_NOT_VERIFIED') throw new AuthError('auth.emailNotVerified', error)
+
   if (error) throw new AuthError('auth.signInFailed', error)
 
   return requireSessionUser()
@@ -48,15 +59,35 @@ export async function requestSignOut() {
   if (error) throw error
 }
 
-export async function requestSignUp(
-  credentials: SignUpCredentials,
-): Promise<'verification-pending' | VerifiedUser> {
+export async function requestSignUp(credentials: SignUpCredentials) {
   const { authClient } = await import('@/libs/auth')
-  const { data, error } = await authClient.signUp.email(credentials)
+  const { error } = await authClient.signUp.email(credentials)
 
   if (error) throw new AuthError('auth.signUpFailed', error)
+}
 
-  if (data?.token === null) return 'verification-pending'
+export async function requestVerificationCode(email: string) {
+  const { authClient } = await import('@/libs/auth')
+  const { error } = await authClient.sendVerificationEmail({ email })
+
+  if (error?.status === 429) throw new AuthError('auth.rateLimited', error)
+
+  if (error) throw new AuthError('auth.resendFailed', error)
+}
+
+export async function requestVerifyEmail(email: string, otp: string) {
+  const { authClient } = await import('@/libs/auth')
+  const { error } = await authClient.emailOtp.verifyEmail({ email, otp })
+
+  if (error?.status === 429) throw new AuthError('auth.rateLimited', error)
+
+  if (error?.code === 'INVALID_OTP') throw new AuthError('auth.codeInvalid', error)
+
+  if (error?.code === 'OTP_EXPIRED' || error?.code === 'TOO_MANY_ATTEMPTS') {
+    throw new AuthError('auth.codeExpired', error)
+  }
+
+  if (error) throw new AuthError('auth.verifyFailed', error)
 
   return requireSessionUser()
 }

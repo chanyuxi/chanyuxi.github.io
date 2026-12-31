@@ -6,10 +6,13 @@ import { PostContent } from '../components/post-content'
 
 import { PostActions } from './components/post-actions'
 import { PostComments } from './components/post-comments'
+import { CommentComposerSheet } from './components/post-comments/comment-composer-sheet'
 import { PostDetailError } from './components/post-detail-error'
 import { PostDetailLoading } from './components/post-detail-loading'
 import { PostHeader } from './components/post-header'
 import { PostNavigation } from './components/post-navigation'
+
+const readingWidth = 'max-w-[70ch]'
 
 export default function PostDetail() {
   const { id = '' } = useParams()
@@ -19,7 +22,7 @@ export default function PostDetail() {
   return (
     <section className="min-h-page section-spacing">
       <div className="base-container">
-        <div className="max-w-[70ch] min-w-0">
+        <div className={`${readingWidth} min-w-0`}>
           <PostNavigation post={post} />
 
           {query.isPending && <PostDetailLoading />}
@@ -31,23 +34,24 @@ export default function PostDetail() {
           )}
 
           {post && (
-            <>
+            <CommentComposerSheet
+              className={readingWidth}
+              key={post.id}
+              postId={post.id}
+            >
               <PostHeader post={post} />
               <PostContent
-                className="mt-7 sm:mt-8"
+                className="mt-8 sm:mt-10"
                 content={post.content}
               />
               <PostActions
                 commentCount={post.commentCount}
                 likeCount={post.likeCount}
                 postId={post.id}
+                preview={post}
               />
-              <PostComments
-                commentCount={post.commentCount}
-                key={post.id}
-                postId={post.id}
-              />
-            </>
+              <PostComments postId={post.id} />
+            </CommentComposerSheet>
           )}
         </div>
       </div>

@@ -1,29 +1,27 @@
 import type { PostEditor } from '@chanyuxi/blog-contracts/posts'
 
-import {
-  MAX_POST_TAG_LENGTH,
-  MAX_POST_TAGS,
-} from '@chanyuxi/blog-contracts/posts'
-
 export interface PostDraft {
+  categoryId: null | string
   contentMd: string
   description: string
-  tags: string
+  hashtags: string[]
   title: string
 }
 
 export const EMPTY_DRAFT: PostDraft = {
+  categoryId: null,
   contentMd: '',
   description: '',
-  tags: '',
+  hashtags: [],
   title: '',
 }
 
 export function draftFromPost(post: PostEditor): PostDraft {
   return {
+    categoryId: post.category?.id ?? null,
     contentMd: post.contentMd,
     description: post.description ?? '',
-    tags: post.tags.join(', '),
+    hashtags: post.hashtags,
     title: post.title,
   }
 }
@@ -31,7 +29,8 @@ export function draftFromPost(post: PostEditor): PostDraft {
 export function isSameDraft(left: PostDraft, right: PostDraft) {
   return left.contentMd === right.contentMd
     && left.description === right.description
-    && left.tags === right.tags
+    && left.categoryId === right.categoryId
+    && sameHashtags(left.hashtags, right.hashtags)
     && left.title === right.title
 }
 
@@ -50,22 +49,14 @@ export function mergeDraftAfterSave(
     current[key] === submitted[key] ? server[key] : current[key]
 
   return {
+    categoryId: pick('categoryId'),
     contentMd: pick('contentMd'),
     description: pick('description'),
-    tags: pick('tags'),
+    hashtags: sameHashtags(current.hashtags, submitted.hashtags) ? server.hashtags : current.hashtags,
     title: pick('title'),
   }
 }
 
-/**
- * Splits the comma-separated tag input, mirroring the server limits so an
- * over-long list is shaped here instead of rejected after a save.
- */
-export function parseTags(value: string) {
-  return [...new Set(
-    value
-      .split(',')
-      .map(tag => tag.trim().slice(0, MAX_POST_TAG_LENGTH))
-      .filter(Boolean),
-  )].slice(0, MAX_POST_TAGS)
+export function sameHashtags(left: string[], right: string[]) {
+  return left.length === right.length && left.every((name, index) => name === right[index])
 }

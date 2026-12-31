@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '@/contexts/auth'
 
-import { postMutationKeys, postQueryKeys } from './key'
+import { discoveryKeys, postMutationKeys, postQueryKeys } from './key'
 import {
   requestCreatePost,
   requestDeletePost,
@@ -106,6 +106,7 @@ function invalidateMine(queryClient: QueryClient, userId: string) {
 }
 
 function invalidatePublished(queryClient: QueryClient, id: string) {
+  void queryClient.invalidateQueries({ queryKey: discoveryKeys.hashtags })
   void queryClient.invalidateQueries({ queryKey: postQueryKeys.list() })
   void queryClient.invalidateQueries({ queryKey: postQueryKeys.detail(id) })
 }

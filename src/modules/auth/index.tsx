@@ -5,12 +5,15 @@ import { useTranslation } from 'react-i18next'
 import RainBackground from '@/components/common/rain-background'
 
 import { CredentialsForm } from './components/credentials-form'
+import { VerificationForm } from './components/verification-form'
 import { type AuthMode } from './schema'
 
 export default function AuthPage() {
   const { t } = useTranslation()
   const [mode, setMode] = useState<AuthMode>('sign-in')
+  const [pendingEmail, setPendingEmail] = useState<string>()
   const shouldReduceMotion = useReducedMotion()
+  const title = pendingEmail ? 'auth.verify' : mode === 'sign-in' ? 'nav.login' : 'auth.create'
 
   return (
     <section className="relative isolate flex min-h-page items-center overflow-hidden section-spacing">
@@ -30,23 +33,33 @@ export default function AuthPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -4 }}
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
-              key={mode}
+              key={title}
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.25,
                 ease: 'easeOut',
               }}
             >
               <h1 className="display-heading">
-                {mode === 'sign-in' ? t('nav.login') : t('auth.create')}
+                {t(title)}
               </h1>
             </motion.div>
           </AnimatePresence>
 
           <div className="mt-8">
-            <CredentialsForm
-              mode={mode}
-              onModeChange={setMode}
-            />
+            {pendingEmail
+              ? (
+                  <VerificationForm
+                    email={pendingEmail}
+                    onBack={() => setPendingEmail(undefined)}
+                  />
+                )
+              : (
+                  <CredentialsForm
+                    mode={mode}
+                    onModeChange={setMode}
+                    onVerify={setPendingEmail}
+                  />
+                )}
           </div>
         </div>
       </div>

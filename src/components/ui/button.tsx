@@ -20,6 +20,7 @@ const buttonVariants = cva(
         none: 'rounded-none bg-clip-padding',
       },
       size: {
+        'action': 'h-10 gap-1.5 text-xs sm:gap-2 sm:text-sm',
         'default': 'h-10 gap-2 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4',
         'icon': 'size-10',
         'icon-lg': 'size-11',
@@ -29,6 +30,7 @@ const buttonVariants = cva(
         'menu': 'h-11 w-full justify-start gap-2.5 px-4',
         'menu-sm': 'h-9 w-full justify-start gap-2.5 px-2.5',
         'sm': 'h-8 gap-1.5 px-3 text-xs [&_svg:not([class*="size-"])]:size-3.5',
+        'tab': 'h-11 px-3 sm:px-5',
         'tile': 'h-14 w-full flex-col gap-1 px-2 text-xs',
         'xs': 'h-7 gap-1 px-2.5 text-xs [&_svg:not([class*="size-"])]:size-3',
       },
@@ -43,6 +45,7 @@ const buttonVariants = cva(
         'outline': 'border-input bg-transparent text-ink hover:bg-muted aria-expanded:bg-muted aria-expanded:text-foreground dark:text-stone-100',
         'quiet': 'border-0 p-0 font-normal transition-colors hover:text-ink dark:hover:text-stone-100',
         'secondary': 'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
+        'tab': 'relative isolate border-0 text-foreground/80 transition-colors hover:text-primary focus-visible:ring-inset aria-pressed:text-secondary-foreground motion-reduce:transition-none',
       },
     },
   },
@@ -59,7 +62,6 @@ function Button({
   variant = 'default',
   ...props
 }: { loading?: boolean } & ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-  // The likes action is the only secondary button and stays circular.
   const resolvedShape = shape ?? (variant === 'secondary' ? 'full' : 'default')
 
   return (

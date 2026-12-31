@@ -1,13 +1,14 @@
-import type { PostStatus } from '@chanyuxi/blog-contracts/posts'
+import type { CategoryFieldProps } from './category-field'
 
 import {
   MAX_POST_DESCRIPTION_LENGTH,
+  MAX_POST_HASHTAGS,
 } from '@chanyuxi/blog-contracts/posts'
+import X from '~icons/lucide/x'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import { Button, buttonVariants } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import {
   Popover,
   PopoverContent,
@@ -16,31 +17,34 @@ import {
 } from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
 
-interface PostDetailsPopoverProps {
+import { HashtagInput } from '../../components/hashtag-input'
+
+import { CategoryField } from './category-field'
+
+interface PostDetailsPopoverProps extends CategoryFieldProps {
   description: string
+  hashtags: string[]
   id: string | undefined
   isNew: boolean
   onDescriptionChange: (value: string) => void
+  onHashtagsChange: (value: string[]) => void
   onOpenChange: (open: boolean) => void
   onRequestDelete: () => void
-  onTagsChange: (value: string) => void
   open: boolean
-  status: PostStatus
-  tags: string
 }
 
-/** The tags / description form, plus view and delete shortcuts. */
 export function PostDetailsPopover({
   description,
+  hashtags,
   id,
   isNew,
   onDescriptionChange,
+  onHashtagsChange,
   onOpenChange,
   onRequestDelete,
-  onTagsChange,
   open,
   status,
-  tags,
+  ...categoryProps
 }: PostDetailsPopoverProps) {
   const { t } = useTranslation()
 
@@ -61,24 +65,55 @@ export function PostDetailsPopover({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-[min(26rem,calc(100vw-2.5rem))] gap-4 p-4"
+        className="max-h-[min(80dvh,var(--available-height))] w-[min(26rem,calc(100vw-2.5rem))] gap-4 overflow-y-auto p-4"
         side="bottom"
         sideOffset={8}
       >
         <PopoverTitle className="sr-only">{t('editor.metadata')}</PopoverTitle>
         <div className="grid gap-3">
-          <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-foreground">
-              {t('editor.tags')}
-            </span>
-            <Input
-              aria-label={t('editor.postTags')}
-              autoComplete="off"
-              onChange={event => onTagsChange(event.target.value)}
-              placeholder={t('editor.separate')}
-              value={tags}
-            />
-          </label>
+          <CategoryField
+            {...categoryProps}
+            status={status}
+          />
+          <div className="grid min-w-0 gap-2">
+            <p className="flex items-baseline justify-between text-sm font-medium">
+              {t('topics.title')}
+              <span className="font-normal text-muted-foreground tabular-nums">
+                {hashtags.length}
+                /
+                {MAX_POST_HASHTAGS}
+              </span>
+            </p>
+            {hashtags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {hashtags.map(name => (
+                  <Button
+                    aria-label={t('topics.remove', { name })}
+                    className="max-w-full"
+                    key={name}
+                    onClick={() => onHashtagsChange(hashtags.filter(item => item !== name))}
+                    shape="full"
+                    size="sm"
+                    type="button"
+                    variant="secondary"
+                  >
+                    <span className="truncate">
+                      #
+                      {name}
+                    </span>
+                    <X aria-hidden="true" />
+                  </Button>
+                ))}
+              </div>
+            )}
+            {hashtags.length < MAX_POST_HASHTAGS && (
+              <HashtagInput
+                action={t('topics.add')}
+                exclude={hashtags}
+                onSelect={name => onHashtagsChange([...hashtags, name])}
+              />
+            )}
+          </div>
 
           <label className="grid gap-1.5">
             <span className="flex items-baseline justify-between text-sm font-medium text-foreground">

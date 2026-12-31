@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -13,6 +12,7 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { AuthError, useAuth } from '@/contexts/auth'
+import { requestSignUp } from '@/services/auth/request'
 
 import { MIN_PASSWORD_LENGTH } from '../config'
 import {
@@ -27,13 +27,13 @@ import { SocialLogins } from './social-logins'
 interface CredentialsFormProps {
   mode: AuthMode
   onModeChange: (mode: AuthMode) => void
+  onVerify: (email: string) => void
 }
 
-export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
+export function CredentialsForm({ mode, onModeChange, onVerify }: CredentialsFormProps) {
   const { t } = useTranslation()
-  const { signIn, signUp, status } = useAuth()
+  const { signIn, status } = useAuth()
   const shouldReduceMotion = useReducedMotion()
-  const [accountCreated, setAccountCreated] = useState(false)
   const {
     clearErrors,
     formState: { errors, isSubmitting },
@@ -56,21 +56,23 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
 
   async function onSubmit(values: CredentialsFormValues) {
     clearErrors('root.server')
-    setAccountCreated(false)
 
     try {
       if (mode === 'sign-up') {
-        const outcome = await signUp(values)
-
-        if (outcome === 'verification-pending') {
-          setAccountCreated(true)
-        }
+        await requestSignUp(values)
+        onVerify(values.email)
       }
       else {
         await signIn({ email: values.email, password: values.password })
       }
     }
     catch (error) {
+      if (error instanceof AuthError && error.key === 'auth.emailNotVerified') {
+        onVerify(values.email)
+
+        return
+      }
+
       setError('root.server', {
         message: error instanceof AuthError ? error.key : 'auth.authUnavailable',
       })
@@ -79,7 +81,6 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
 
   function handleToggleMode() {
     clearErrors()
-    setAccountCreated(false)
     onModeChange(mode === 'sign-up' ? 'sign-in' : 'sign-up')
   }
 
@@ -163,15 +164,6 @@ export function CredentialsForm({ mode, onModeChange }: CredentialsFormProps) {
           />
         </Field>
       </FieldGroup>
-
-      {accountCreated && (
-        <p
-          className="mt-4 text-sm leading-6 text-muted-foreground"
-          role="status"
-        >
-          {t('auth.verify')}
-        </p>
-      )}
 
       <FieldError
         className="mt-4 leading-5"

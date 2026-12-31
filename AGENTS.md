@@ -5,6 +5,10 @@
 - Always edit this file in English.
 - Always use English for text within the project.
 - The README.md file can never be edited.
+- Always check `src/components/ui` and the shadcn/ui registry before building UI.
+  If shadcn/ui provides the component, reuse the local version or install it with
+  `pnpm exec shadcn add <component>`. Never hand-write a replacement. Adapt the
+  installed component to the project's design tokens and Iconify conventions.
 
 - Style requirements should prioritize the capabilities provided by Tailwind CSS, and 
   only fall back to alternative implementations if necessary.

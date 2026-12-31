@@ -10,7 +10,7 @@ import {
   draftFromPost,
   EMPTY_DRAFT,
   mergeDraftAfterSave,
-  parseTags,
+  sameHashtags,
 } from './types'
 
 export interface PostEditorState {
@@ -45,9 +45,10 @@ type PostEditorAction
 
 export function createPostPayload(draft: PostDraft): CreatePostRequest {
   return {
+    categoryId: draft.categoryId,
     contentMd: draft.contentMd,
     description: draft.description.trim() || undefined,
-    tags: parseTags(draft.tags),
+    hashtags: draft.hashtags,
     title: draft.title.trim(),
   }
 }
@@ -60,15 +61,15 @@ export function createUpdatePostPayload(
   const payload: UpdatePostRequest = { version }
   const description = draft.description.trim() || null
   const savedDescription = savedDraft.description.trim() || null
-  const tags = parseTags(draft.tags)
-  const savedTags = parseTags(savedDraft.tags)
   const title = draft.title.trim()
 
   if (draft.contentMd !== savedDraft.contentMd) payload.contentMd = draft.contentMd
 
   if (description !== savedDescription) payload.description = description
 
-  if (!areEqual(tags, savedTags)) payload.tags = tags
+  if (draft.categoryId !== savedDraft.categoryId) payload.categoryId = draft.categoryId
+
+  if (!sameHashtags(draft.hashtags, savedDraft.hashtags)) payload.hashtags = draft.hashtags
 
   if (title !== savedDraft.title) payload.title = title
 
@@ -128,9 +129,4 @@ export function postEditorReducer(
         hasConflict: action.conflict ?? state.hasConflict,
       }
   }
-}
-
-function areEqual(left: string[], right: string[]) {
-  return left.length === right.length
-    && left.every((value, index) => value === right[index])
 }

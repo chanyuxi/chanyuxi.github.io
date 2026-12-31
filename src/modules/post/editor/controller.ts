@@ -13,7 +13,7 @@ import {
   usePublishPostMutation,
   useUpdatePostMutation,
 } from '@/services/posts/mutations'
-import { usePostEditorQuery } from '@/services/posts/queries'
+import { useCategoriesQuery, usePostEditorQuery } from '@/services/posts/queries'
 
 import {
   createPostPayload,
@@ -34,6 +34,7 @@ export function usePostEditorController() {
   const { status: authStatus } = useAuth()
 
   const postQuery = usePostEditorQuery(id ?? '')
+  const categories = useCategoriesQuery()
   const createMutation = useCreatePostMutation()
   const updateMutation = useUpdatePostMutation(id ?? '')
   const deleteMutation = useDeletePostMutation(id ?? '')
@@ -104,6 +105,15 @@ export function usePostEditorController() {
     const code = error instanceof ApiError ? error.code : null
 
     setPublishOpen(false)
+
+    if (error instanceof ApiError && error.meta.fields?.some(field => field.path === 'categoryId')) {
+      dispatch({ message: 'editor.categoryRequired', type: 'set-error' })
+      void categories.refetch()
+      setDetailsOpen(true)
+
+      return
+    }
+
     dispatch({
       conflict: code === ApiErrorCode.VersionConflict,
       message: code === ApiErrorCode.VersionConflict
@@ -163,10 +173,9 @@ export function usePostEditorController() {
 
       if (!saved) return
 
-      const published = await publishMutation.mutateAsync({
-        id: saved.id,
-        version: saved.version,
-      })
+      const published = saved.status === 'published'
+        ? saved
+        : await publishMutation.mutateAsync({ id: saved.id, version: saved.version })
 
       dispatch({ status: published.status, type: 'publish-succeeded' })
       setPublishOpen(false)
@@ -231,6 +240,7 @@ export function usePostEditorController() {
   return {
     authStatus,
     blocker,
+    categories,
     deleteOpen,
     detailsOpen,
     dirty,

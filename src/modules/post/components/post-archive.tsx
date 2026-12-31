@@ -9,7 +9,9 @@ import { cn } from '@/libs/utils'
 
 import { formatPostDate, getAuthorName } from '../utils'
 
-const rowClass = 'grid -mx-3 gap-y-2 px-3 py-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
+import { PostTopics } from './post-topics'
+
+const rowClass = 'grid -mx-3 gap-y-3 px-3 py-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_8rem] lg:gap-x-8'
 
 export function PostArchive({
   posts,
@@ -68,25 +70,25 @@ function PostArchiveItem({
   const statusId = `${titleId}-status`
   const isPublished = post.status === 'published'
   const date = post.publishedAt ?? post.createdAt
-  const visibleTags = post.tags.slice(0, 3)
-  const remainingTags = post.tags.length - visibleTags.length
 
   return (
-    <Link
-      aria-describedby={showStatus ? statusId : undefined}
-      aria-labelledby={titleId}
-      className={cn(
-        rowClass,
-        'group min-w-0 rounded-sm wrap-anywhere transition-colors duration-300 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted-foreground motion-reduce:transition-none',
-      )}
-      to={isPublished ? `/post/${post.id}` : `/post/editor/${post.id}`}
+    <article className={cn(
+      rowClass,
+      'relative min-w-0 rounded-sm wrap-anywhere transition-colors duration-300 focus-within:bg-foreground/5 hover:bg-foreground/5 motion-reduce:transition-none',
+    )}
     >
       <div className="min-w-0 lg:col-start-1 lg:row-start-1">
         <h2
           className="font-serif text-2xl leading-tight tracking-section text-ink sm:text-3xl dark:text-stone-50"
           id={titleId}
         >
-          {post.title}
+          <Link
+            aria-describedby={showStatus ? statusId : undefined}
+            className="after:absolute after:inset-0 after:rounded-sm focus-visible:outline-2"
+            to={isPublished ? `/post/${post.id}` : `/post/editor/${post.id}`}
+          >
+            {post.title}
+          </Link>
         </h2>
         {post.description && (
           <p className={cn(
@@ -96,6 +98,11 @@ function PostArchiveItem({
           >
             {post.description}
           </p>
+        )}
+        {(post.category || post.hashtags.length > 0) && (
+          <div className="mt-3">
+            <PostTopics post={post} />
+          </div>
         )}
       </div>
       <div className={cn(
@@ -126,12 +133,6 @@ function PostArchiveItem({
         </time>
         {!showStatus && <span>{getAuthorName(post.author, t('posts.member'))}</span>}
       </div>
-      {visibleTags.length > 0 && (
-        <p className="text-sm text-foreground/80 lg:col-start-1">
-          {visibleTags.join(' · ')}
-          {remainingTags > 0 && t('posts.moreTags', { count: remainingTags })}
-        </p>
-      )}
-    </Link>
+    </article>
   )
 }

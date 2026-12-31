@@ -1,11 +1,16 @@
+import type { PostFilters } from './key'
 import type {
   CreatePostRequest,
   UpdatePostRequest,
 } from '@chanyuxi/blog-contracts/posts'
 
 import {
+  authorPostListQuerySchema,
+  categoryListSchema,
   createPostRequestSchema,
   deletePostResponseSchema,
+  hashtagListQuerySchema,
+  hashtagListSchema,
   postDetailSchema,
   postEditorSchema,
   postIdSchema,
@@ -17,6 +22,10 @@ import {
 } from '@chanyuxi/blog-contracts/posts'
 
 import { del, get, parseRequest, patch, post } from '@/api'
+
+export function requestCategories(signal?: AbortSignal) {
+  return get('/categories', { responseSchema: categoryListSchema, signal })
+}
 
 export function requestCreatePost(data: CreatePostRequest) {
   return post('/me/posts', data, {
@@ -31,9 +40,17 @@ export function requestDeletePost(id: string) {
   })
 }
 
+export function requestHashtags(search: string, signal?: AbortSignal) {
+  return get('/hashtags', {
+    params: parseRequest(hashtagListQuerySchema, { search }),
+    responseSchema: hashtagListSchema,
+    signal,
+  })
+}
+
 export function requestMyPosts(cursor?: string, signal?: AbortSignal) {
   return get('/me/posts', {
-    params: parseRequest(postListQuerySchema, { cursor }),
+    params: parseRequest(authorPostListQuerySchema, { cursor }),
     responseSchema: postListSchema,
     signal,
   })
@@ -56,12 +73,12 @@ export function requestPostEditor(id: string, signal?: AbortSignal) {
 }
 
 export function requestPosts(
+  filters: PostFilters,
   cursor?: string,
-  search = '',
   signal?: AbortSignal,
 ) {
   return get('/posts', {
-    params: parseRequest(postListQuerySchema, { cursor, search }),
+    params: parseRequest(postListQuerySchema, { ...filters, cursor }),
     responseSchema: postListSchema,
     signal,
   })

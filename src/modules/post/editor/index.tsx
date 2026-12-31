@@ -62,6 +62,13 @@ export default function PostEditorPage() {
     updateTitle,
   } = controller
 
+  const categoryProps = {
+    categories: controller.categories,
+    categoryId: draft.categoryId,
+    onCategoryChange: (categoryId: null | string) => updateDraft({ categoryId }),
+    savedCategory: postQuery.data?.category,
+  }
+
   if (authStatus === 'loading' || (id && (postQuery.isPending || isHydrating))) {
     return <EditorLoading />
   }
@@ -119,19 +126,20 @@ export default function PostEditorPage() {
                       {dirty ? t('editor.unsaved') : status === 'published' ? t('posts.published') : t('posts.draft')}
                     </p>
                     <PostDetailsPopover
+                      {...categoryProps}
                       description={draft.description}
+                      hashtags={draft.hashtags}
                       id={id}
                       isNew={isNew}
                       onDescriptionChange={value => updateDraft({ description: value })}
+                      onHashtagsChange={hashtags => updateDraft({ hashtags })}
                       onOpenChange={setDetailsOpen}
                       onRequestDelete={() => {
                         setDetailsOpen(false)
                         setDeleteOpen(true)
                       }}
-                      onTagsChange={value => updateDraft({ tags: value })}
                       open={detailsOpen}
                       status={status}
-                      tags={draft.tags}
                     />
                   </div>
                 </div>
@@ -195,6 +203,7 @@ export default function PostEditorPage() {
       />
 
       <PublishPostDialog
+        {...categoryProps}
         isPublishing={isPublishing}
         isSaving={isSaving}
         onOpenChange={setPublishOpen}

@@ -170,8 +170,8 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@chanyuxi/blog-contracts':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@codemirror/lang-markdown':
         specifier: ^6.5.2
         version: 6.5.2
@@ -223,6 +223,9 @@ importers:
       i18next-browser-languagedetector:
         specifier: ^8.3.2
         version: 8.3.2
+      input-otp:
+        specifier: ^1.5.0
+        version: 1.5.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       motion:
         specifier: ^12.30.1
         version: 12.43.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -725,8 +728,8 @@ packages:
     resolution: {integrity: sha512-q/ThtP9gcnEP6xlv7LrY26C2mHqdGBti/MmOVngt/M/oIGYkssmQGxPK9WzBNt2juVcH/vml2WQ+ra8LXYOTaA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@chanyuxi/blog-contracts@0.3.0':
-    resolution: {integrity: sha512-Brma1aWrBweNycN8GS26ZSr9q+60IjuBo6R0GDNqw9tuWaVgOiaWEQGnwgbmKifzIce3U81Yu33YjRKrX8EV6g==}
+  '@chanyuxi/blog-contracts@0.4.0':
+    resolution: {integrity: sha512-RLecFSb9V+jW8p1Il3cHanKAcdLWhWIedd+xQ2HM9G/Cu7yqchHW6WRJ8gCmOHjEc0UArf38tZkptmO+9D2AZg==}
 
   '@chanyuxi/eslint-waltz@1.6.1':
     resolution: {integrity: sha512-4KQo0LldWUlj+KvD5TZOiLtsCSzZkOLL2Pm/V3yaaMu+vwb4OdsqP/JR/8NAkqcruvceZaiQhwEp7N72gJUJLw==}
@@ -3851,6 +3854,12 @@ packages:
     resolution: {integrity: sha512-QQnnxNyfvmHFIsj7gkPcYymR8Jdw/o7mp5ZFihxn6h8Ci6fh3Dx4E1gPjpQEpIuPo9XVNY/ZUwh4BPMjGyL01g==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
+  input-otp@1.5.0:
+    resolution: {integrity: sha512-3AcfdW1sNG0FmSA5hHMBXG7jNW5CdcdKs8ln8JOmn6S2SRkoXoJx+2UwC+ZvjflfnOdHJx0SfQ9/YjlxVYLtGQ==}
+    peerDependencies:
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc
+
   ip-address@10.7.2:
     resolution: {integrity: sha512-7H/2gFSIitxc0hG3nOI1glS8QLo/EHBFFLk8vEUjXY/xu0AdL8jZ9U1IzO2PUm0d2D/ofQcAifb0g6OBkt8U7w==}
     engines: {node: '>= 12'}
@@ -5894,7 +5903,7 @@ snapshots:
       '@changesets/types': 7.0.0
       human-id: 4.2.1
 
-  '@chanyuxi/blog-contracts@0.3.0':
+  '@chanyuxi/blog-contracts@0.4.0':
     dependencies:
       zod: 4.6.7
 
@@ -8725,6 +8734,11 @@ snapshots:
   inherits@2.0.4: {}
 
   ini@4.1.1: {}
+
+  input-otp@1.5.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
 
   ip-address@10.7.2: {}
 

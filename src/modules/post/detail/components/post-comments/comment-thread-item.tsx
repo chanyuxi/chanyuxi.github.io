@@ -1,36 +1,49 @@
 import type { Comment, CommentThread } from '@chanyuxi/blog-contracts/interactions'
-import type { ReactNode } from 'react'
 
 import { useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { Button } from '@/components/ui/button'
+import { useRepliesQuery } from '@/services/interactions/queries'
+
+import { Boosts } from '../boosts'
 
 import { CommentItem } from './comment-item'
 
 interface CommentThreadItemProps {
-  children?: ReactNode
+  canReply: boolean
   getDeleteHandler: (comment: Comment, removedCount?: number) => (() => void) | undefined
-  onReply?: () => void
+  postId: string
   thread: CommentThread
 }
 
-export function CommentThreadItem({ children, getDeleteHandler, onReply, thread }: CommentThreadItemProps) {
+export function CommentThreadItem({ canReply, getDeleteHandler, postId, thread }: CommentThreadItemProps) {
   const repliesId = useId()
   const [collapsed, setCollapsed] = useState(false)
-  const { replies } = thread
-
-  function startReply() {
-    setCollapsed(false)
-    onReply?.()
-  }
+  const { t } = useTranslation()
+  const [expanded, setExpanded] = useState(false)
+  const pages = useRepliesQuery(postId, thread.id, thread.repliesNextCursor, expanded)
+  const replies = [...thread.replies, ...pages.data?.pages.flatMap(page => page.items) ?? []]
 
   return (
     <li>
       <CommentItem
+        boosts={(
+          <Boosts
+            commentId={thread.id}
+            postId={postId}
+            preview={thread}
+            viewerBoost={thread.viewerBoost}
+          />
+        )}
+        canReply={canReply}
         comment={thread}
-        onDelete={getDeleteHandler(thread, 1 + replies.length)}
-        onReply={onReply ? startReply : undefined}
+        onDelete={getDeleteHandler(thread, 1 + thread.replyCount)}
+        onReply={() => setCollapsed(false)}
+        postId={postId}
         replies={{
           collapsed,
-          count: replies.length,
+          count: thread.replyCount,
           id: repliesId,
           onToggle: () => setCollapsed(value => !value),
         }}
@@ -44,20 +57,30 @@ export function CommentThreadItem({ children, getDeleteHandler, onReply, thread 
           {replies.map(reply => (
             <li key={reply.id}>
               <CommentItem
+                canReply={canReply}
                 comment={reply}
                 onDelete={getDeleteHandler(reply)}
+                postId={postId}
               />
             </li>
           ))}
+          {thread.repliesNextCursor && (!pages.data || pages.hasNextPage) && (
+            <li>
+              <Button
+                loading={pages.isFetching}
+                onClick={() => {
+                  if (!expanded) setExpanded(true)
+                  else if (pages.data) void pages.fetchNextPage()
+                  else void pages.refetch()
+                }}
+                size="sm"
+                variant="ghost"
+              >
+                {pages.isError ? t('common.retry') : t('comments.moreReplies')}
+              </Button>
+            </li>
+          )}
         </ol>
-      )}
-      {children && (
-        <div
-          className="mt-3"
-          hidden={collapsed}
-        >
-          {children}
-        </div>
       )}
     </li>
   )

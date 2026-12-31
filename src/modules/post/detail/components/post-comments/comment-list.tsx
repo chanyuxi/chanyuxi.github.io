@@ -9,7 +9,6 @@ import { useCommentsInfiniteQuery } from '@/services/interactions'
 
 import { usePostPermissions } from '../../use-post-permissions'
 
-import { CommentComposer } from './comment-composer'
 import { CommentThreadItem } from './comment-thread-item'
 import { CommentsSkeleton } from './comments-skeleton'
 import { DeleteCommentDialog, type DeleteCommentTarget } from './delete-comment-dialog'
@@ -68,7 +67,6 @@ export function CommentList({ postId }: { postId: string }) {
 
 function CommentThreads({ postId, threads }: { postId: string, threads: CommentThread[] }) {
   const { canManage, canReply } = usePostPermissions()
-  const [replyId, setReplyId] = useState<null | string>(null)
   const [deleteTarget, setDeleteTarget] = useState<DeleteCommentTarget | null>(null)
 
   function getDeleteHandler(comment: Comment, removedCount = 1) {
@@ -82,19 +80,12 @@ function CommentThreads({ postId, threads }: { postId: string, threads: CommentT
       <ol className="mt-6 space-y-6">
         {threads.map(thread => (
           <CommentThreadItem
+            canReply={canReply}
             getDeleteHandler={getDeleteHandler}
             key={thread.id}
-            onReply={canReply ? () => setReplyId(thread.id) : undefined}
+            postId={postId}
             thread={thread}
-          >
-            {canReply && replyId === thread.id && (
-              <CommentComposer
-                onClose={() => setReplyId(null)}
-                postId={postId}
-                replyTo={thread}
-              />
-            )}
-          </CommentThreadItem>
+          />
         ))}
       </ol>
       <DeleteCommentDialog

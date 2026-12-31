@@ -12,6 +12,7 @@ const badgeVariants = cva(
     },
     variants: {
       variant: {
+        category: 'border-transparent bg-secondary text-secondary-foreground data-[category=chat]:bg-warning/10 data-[category=chat]:text-warning data-[category=news]:bg-info/10 data-[category=news]:text-info data-[category=tech]:bg-success/10 data-[category=tech]:text-success',
         current: 'border-transparent bg-success/10 text-success',
         default: 'border-transparent bg-primary text-primary-foreground',
         destructive: 'border-transparent bg-destructive text-white',

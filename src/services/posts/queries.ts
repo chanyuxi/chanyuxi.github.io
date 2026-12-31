@@ -1,16 +1,38 @@
+import type { PostFilters } from './key'
 import type { PostList } from '@chanyuxi/blog-contracts/posts'
 
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 
 import { useAuth } from '@/contexts/auth'
 
-import { postQueryKeys } from './key'
+import { discoveryKeys, postQueryKeys } from './key'
 import {
+  requestCategories,
+  requestHashtags,
   requestMyPosts,
   requestPost,
   requestPostEditor,
   requestPosts,
 } from './request'
+
+export function useCategoriesQuery() {
+  return useQuery({
+    meta: { skipGlobalHandler: true },
+    queryFn: ({ signal }) => requestCategories(signal),
+    queryKey: discoveryKeys.categories,
+    staleTime: 60_000,
+  })
+}
+
+export function useHashtagsQuery(search: string) {
+  return useQuery({
+    enabled: Boolean(search),
+    meta: { skipGlobalHandler: true },
+    queryFn: ({ signal }) => requestHashtags(search, signal),
+    queryKey: discoveryKeys.suggestions(search),
+    staleTime: 30_000,
+  })
+}
 
 /** Paginated variant of "my posts" for the shared infinite-scroll trigger. */
 export function useMyPostsInfiniteQuery() {
@@ -48,15 +70,13 @@ export function usePostQuery(id: string) {
   })
 }
 
-export function usePostsInfiniteQuery(search = '') {
-  const term = search.trim()
-
+export function usePostsInfiniteQuery(filters: PostFilters) {
   return useInfiniteQuery<PostList>({
     getNextPageParam: lastPage => lastPage.nextCursor,
     initialPageParam: undefined as string | undefined,
     meta: { skipGlobalHandler: true },
-    queryFn: ({ pageParam, signal }) => requestPosts(pageParam as string | undefined, term, signal),
-    queryKey: postQueryKeys.listPages(term),
+    queryFn: ({ pageParam, signal }) => requestPosts(filters, pageParam as string | undefined, signal),
+    queryKey: postQueryKeys.listPages(filters),
     staleTime: 30_000,
   })
 }

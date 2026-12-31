@@ -1,44 +1,42 @@
 import type { Comment } from '@chanyuxi/blog-contracts/interactions'
 
 import { MAX_COMMENT_BODY_LENGTH } from '@chanyuxi/blog-contracts/interactions'
-import { useIsMutating } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorMessage } from '@/components/common/error-message'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { SheetClose } from '@/components/ui/sheet'
 import { Textarea } from '@/components/ui/textarea'
 import { useCreateCommentMutation } from '@/services/interactions'
-import { interactionMutationKeys } from '@/services/interactions/key'
 
 import { getAuthorName } from '../../../utils'
 
 import { resolveCommentError } from './utils'
 
 interface CommentComposerProps {
-  onClose?: () => void
+  busy: boolean
+  onClose: () => void
   postId: string
   replyTo?: Comment
 }
 
-export function CommentComposer({ onClose, postId, replyTo }: CommentComposerProps) {
+export function CommentComposer({ busy, onClose, postId, replyTo }: CommentComposerProps) {
   const { t } = useTranslation()
   const [body, setBody] = useState('')
   const createComment = useCreateCommentMutation(postId)
 
-  // Keep both forms disabled while either one is submitting for this post.
-  const busy = useIsMutating({ mutationKey: interactionMutationKeys.createComment(postId) }) > 0
   const placeholder = replyTo ? t('comments.replyPlaceholder') : t('comments.placeholder')
   const text = body.trim()
 
   function submit() {
     if (!text || busy) return
 
-    createComment.mutate({ body: text, parentId: replyTo?.id }, {
+    createComment.mutate({ body: text, replyToId: replyTo?.id }, {
       onSuccess: () => {
         setBody('')
-        onClose?.()
+        onClose()
       },
     })
   }
@@ -56,8 +54,6 @@ export function CommentComposer({ onClose, postId, replyTo }: CommentComposerPro
       )}
       <Textarea
         aria-label={placeholder}
-        autoFocus={Boolean(replyTo)}
-        className="min-h-20"
         disabled={busy}
         maxLength={MAX_COMMENT_BODY_LENGTH}
         onChange={event => setBody(event.target.value)}
@@ -72,17 +68,17 @@ export function CommentComposer({ onClose, postId, replyTo }: CommentComposerPro
           {MAX_COMMENT_BODY_LENGTH}
         </span>
         <div className="flex items-center gap-2">
-          {onClose && (
-            <Button
-              disabled={busy}
-              onClick={onClose}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              {t('comments.cancel')}
-            </Button>
-          )}
+          <SheetClose
+            disabled={busy}
+            render={(
+              <Button
+                size="sm"
+                variant="ghost"
+              />
+            )}
+          >
+            {t('comments.cancel')}
+          </SheetClose>
           <Button
             disabled={!text}
             loading={busy}

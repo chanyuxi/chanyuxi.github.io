@@ -1,4 +1,4 @@
-import type { PostStatus } from '@chanyuxi/blog-contracts/posts'
+import type { CategoryFieldProps } from './category-field'
 
 import Save from '~icons/lucide/save'
 import Send from '~icons/lucide/send'
@@ -14,14 +14,15 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 
-interface PublishPostDialogProps {
+import { CategoryField } from './category-field'
+
+interface PublishPostDialogProps extends CategoryFieldProps {
   isPublishing: boolean
   isSaving: boolean
   onOpenChange: (open: boolean) => void
   onPublish: () => void
   onSave: () => void
   open: boolean
-  status: PostStatus
 }
 
 export function PublishPostDialog({
@@ -32,15 +33,19 @@ export function PublishPostDialog({
   onSave,
   open,
   status,
+  ...categoryProps
 }: PublishPostDialogProps) {
   const { t } = useTranslation()
   const published = status === 'published'
+  const { categories, categoryId, savedCategory } = categoryProps
+  const canPublish = (published && categoryId === savedCategory?.id)
+    || categories.data?.some(item => item.id === categoryId)
   const publishLabel = published ? t('editor.update') : t('editor.publish')
   const saveLabel = published ? t('editor.save') : t('editor.saveDraft')
 
   return (
     <Dialog
-      onOpenChange={onOpenChange}
+      onOpenChange={(next) => { if (!isPublishing && !isSaving) onOpenChange(next) }}
       open={open}
     >
       <DialogContent>
@@ -52,6 +57,13 @@ export function PublishPostDialog({
               : t('editor.publishHint')}
           </DialogDescription>
         </DialogHeader>
+        <div className="mt-4 px-6">
+          <CategoryField
+            {...categoryProps}
+            busy={isPublishing || isSaving}
+            status={status}
+          />
+        </div>
         <DialogFooter>
           <Button
             disabled={isPublishing}
@@ -63,7 +75,7 @@ export function PublishPostDialog({
             {saveLabel}
           </Button>
           <Button
-            disabled={isSaving}
+            disabled={isSaving || !canPublish}
             loading={isPublishing}
             onClick={onPublish}
           >
