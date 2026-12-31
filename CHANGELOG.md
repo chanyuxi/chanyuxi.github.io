@@ -1,6 +1,24 @@
 # Changelog
 
-## 0.13.0
+## 0.14.0 - 2026-12-31
+
+### Added
+
+- Leave a short Boost on a post or top-level comment.
+- Choose a category, add hashtags and filter the post archive.
+- Verify your email with a six-digit code when you sign up.
+
+### Changed
+
+- Add a more visible shadow to Boost badges.
+- Open comments and replies in a floating panel aligned with the article.
+- Simplify post Likes and Boosts to icon buttons.
+
+### Fixed
+
+- Show both rounded corners on selected post categories.
+
+## 0.13.0 - 2026-12-31
 
 ### Added
 
