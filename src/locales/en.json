@@ -197,13 +197,12 @@
     },
     "intro": {
       "name": "Mr. Chen",
-      "bio": "I'm a full-stack engineer with four years of experience across Guangzhou and Shenzhen. My fundamentals are solid and I learn quickly. When I build a feature, I care less about whether it merely runs and more about clean code and sensible design. I wrap shared packages when they need wrapping, maintain them when they need maintaining, chase bugs to the end, and sand down rough performance bit by bit. On a team, I like to speak plainly and build things solidly.",
+      "bio": "I'm a full-stack engineer who has built things in Guangzhou and Shenzhen, with four years of coding behind me.\n\nI like tinkering with new tech and have a bit of a cleanliness streak when it comes to code. When I hit a bug, I dig until I find the root cause — sometimes fixing one small issue turns up three more along the way. 🐛\n\nMost of what I've built over the years is all kinds of management systems, along with plenty of mobile apps and mini-programs. I've worked across rental, payments, on-chain currency, and personnel management, so I'd say I'm a fairly broad-minded programmer.\n\nIf you have an interesting idea, or just need someone to write the code, come say hi. ☕",
       "contributions": "Key contributions",
       "degree": "Computer Science & Technology · Class of 2023",
       "education": "Major",
       "email": "Email me",
       "experience": "Work experience",
-      "focus": "Most of my work has been building management systems of every stripe, with a fair share of mobile apps and mini-programs thrown in. I've worked across rental, payments, on-chain currency, and people management. If you need a hand, don't be a stranger.",
       "portrait": "A photo of my idol...",
       "school": "Guangdong Pharmaceutical University",
       "university": "Alma mater"

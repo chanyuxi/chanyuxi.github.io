@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { useAuth } from '@/contexts/auth'
+import { validateImageFile } from '@/libs/image'
 import { toast } from '@/libs/toast'
 
 import {
@@ -18,14 +19,15 @@ import {
   AVATAR_EDITOR_SIZE,
   AVATAR_MAX_SCALE,
   AVATAR_MIN_SCALE,
-  AVATAR_SOURCE_MIME_TYPES,
-  MAX_AVATAR_SOURCE_BYTES,
+  AVATAR_SOURCE_LIMITS,
 } from '../config'
 
 interface AvatarFieldProps {
+  disabled: boolean
   editorRef: React.RefObject<AvatarEditorRef | null>
   image: null | string
   onImageChange: (image: null | string) => void
+  onImageReady: () => void
   onRotateChange: (rotate: number) => void
   onScaleChange: (scale: number) => void
   rotate: number
@@ -33,9 +35,11 @@ interface AvatarFieldProps {
 }
 
 export function AvatarField({
+  disabled,
   editorRef,
   image,
   onImageChange,
+  onImageReady,
   onRotateChange,
   onScaleChange,
   rotate,
@@ -50,6 +54,11 @@ export function AvatarField({
   const editorBorderColor = readColorToken('--color-white', 0.7)
   const editorBackdropColor = readColorToken('--dark-elevated', 0.6)
 
+  function handleLoadFailure() {
+    onImageChange(null)
+    toast('profile.avatarLoadFailed', { immediately: true })
+  }
+
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
 
@@ -60,14 +69,10 @@ export function AvatarField({
       return
     }
 
-    if (!AVATAR_SOURCE_MIME_TYPES.includes(file.type as typeof AVATAR_SOURCE_MIME_TYPES[number])) {
-      toast('profile.avatarFormat', { immediately: true })
+    const error = validateImageFile(file, AVATAR_SOURCE_LIMITS)
 
-      return
-    }
-
-    if (file.size > MAX_AVATAR_SOURCE_BYTES) {
-      toast('profile.avatarTooLarge', { immediately: true })
+    if (error) {
+      toast(error === 'size' ? 'profile.avatarTooLarge' : 'profile.avatarFormat', { immediately: true })
 
       return
     }
@@ -76,7 +81,10 @@ export function AvatarField({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div
+      className="flex flex-col items-center gap-4"
+      inert={disabled}
+    >
       {image
         ? (
             <AvatarEditor
@@ -86,9 +94,16 @@ export function AvatarField({
               color={editorBackdropColor}
               height={AVATAR_EDITOR_SIZE}
               image={image}
-              onLoadFailure={() => {
-                onImageChange(null)
-                toast('profile.avatarLoadFailed', { immediately: true })
+              key={image}
+              onLoadFailure={handleLoadFailure}
+              onLoadSuccess={({ resource }) => {
+                if (!resource || resource.naturalWidth * resource.naturalHeight > AVATAR_SOURCE_LIMITS.maxPixels) {
+                  handleLoadFailure()
+
+                  return
+                }
+
+                onImageReady()
               }}
               ref={editorRef}
               rotate={rotate}
@@ -105,7 +120,7 @@ export function AvatarField({
           )}
 
       <input
-        accept={AVATAR_SOURCE_MIME_TYPES.join(',')}
+        accept={AVATAR_SOURCE_LIMITS.mimeTypes.join(',')}
         aria-label={t('profile.photo')}
         className="hidden"
         id="avatar-source"

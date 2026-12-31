@@ -14,23 +14,17 @@ import {
   FieldLabel,
 } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
+import { canvasToImageDataUrl } from '@/libs/image'
 import { useCompleteProfileSetupMutation } from '@/services/me/mutations'
 
 import {
-  AVATAR_EXPORT_QUALITY,
+  AVATAR_EXPORT,
   AVATAR_MAX_SCALE,
   AVATAR_MIN_SCALE,
 } from '../config'
 import { bioFormSchema, type BioFormValues } from '../schema'
 
 import { AvatarField } from './avatar-field'
-
-// Browsers that cannot encode WebP fall back to PNG transparently.
-const EXPORT_MIME_TYPE = document.createElement('canvas')
-  .toDataURL('image/webp')
-  .startsWith('data:image/webp')
-  ? 'image/webp'
-  : 'image/png'
 
 interface SetupFormProps {
   returnTo: string
@@ -42,12 +36,13 @@ export function SetupForm({ returnTo }: SetupFormProps) {
   const navigate = useNavigate()
   const mutation = useCompleteProfileSetupMutation()
   const [image, setImage] = useState<null | string>(null)
+  const [isLoadingImage, setIsLoadingImage] = useState(false)
   const [rotate, setRotate] = useState(0)
   const [scale, setScale] = useState(1)
 
   const {
     clearErrors,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     handleSubmit,
     register,
     setError,
@@ -56,6 +51,8 @@ export function SetupForm({ returnTo }: SetupFormProps) {
     mode: 'onBlur',
     resolver: zodResolver(bioFormSchema),
   })
+
+  const busy = isSubmitting || mutation.isPending
 
   // Revoke the previous object URL whenever the source image is replaced
   // or unmounted.
@@ -68,7 +65,9 @@ export function SetupForm({ returnTo }: SetupFormProps) {
   }, [image])
 
   function handleImageChange(nextImage: null | string) {
+    clearErrors('root.server')
     setImage(nextImage)
+    setIsLoadingImage(nextImage !== null)
     setRotate(0)
     setScale(1)
   }
@@ -81,12 +80,26 @@ export function SetupForm({ returnTo }: SetupFormProps) {
     setRotate(((nextRotate % 360) + 360) % 360)
   }
 
-  function onSubmit(values: BioFormValues) {
+  async function onSubmit(values: BioFormValues) {
+    if (isLoadingImage || busy) return
+
     clearErrors('root.server')
 
-    const avatar = image
-      ? editor.getImageScaledToCanvas()?.toDataURL(EXPORT_MIME_TYPE, AVATAR_EXPORT_QUALITY)
-      : undefined
+    let avatar: string | undefined
+
+    if (image) {
+      try {
+        const canvas = editor.getImageScaledToCanvas()
+
+        if (!canvas) throw new Error('The avatar is not ready')
+        avatar = await canvasToImageDataUrl(canvas, AVATAR_EXPORT)
+      }
+      catch {
+        setError('root.server', { message: 'profile.avatarLoadFailed' })
+
+        return
+      }
+    }
 
     mutation.mutate({ avatar, bio: values.bio }, {
       onError: () => {
@@ -107,9 +120,11 @@ export function SetupForm({ returnTo }: SetupFormProps) {
     >
       <div className="flex flex-col gap-8">
         <AvatarField
+          disabled={busy || isLoadingImage}
           editorRef={editor.ref}
           image={image}
           onImageChange={handleImageChange}
+          onImageReady={() => setIsLoadingImage(false)}
           onRotateChange={handleRotateChange}
           onScaleChange={handleScaleChange}
           rotate={rotate}
@@ -128,7 +143,7 @@ export function SetupForm({ returnTo }: SetupFormProps) {
               {...register('bio')}
               aria-describedby={errors.bio ? 'setup-bio-error' : undefined}
               aria-invalid={Boolean(errors.bio)}
-              disabled={mutation.isPending}
+              disabled={busy}
               id="setup-bio"
               maxLength={MAX_PROFILE_BIO_LENGTH}
               placeholder={t('profile.bioHint')}
@@ -148,7 +163,8 @@ export function SetupForm({ returnTo }: SetupFormProps) {
 
         <Button
           className="w-full"
-          loading={mutation.isPending}
+          disabled={isLoadingImage}
+          loading={busy}
           size="lg"
           type="submit"
         >

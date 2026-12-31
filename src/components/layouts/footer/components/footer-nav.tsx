@@ -81,6 +81,7 @@ function FooterLink({ item }: { item: FooterItem }) {
   )
 }
 
+// TODO: 迁移到 src\components\layouts\footer\config.ts
 function getFooterGroups(t: TFunction): FooterGroup[] {
   return [
     {
@@ -112,8 +113,9 @@ function getFooterGroups(t: TFunction): FooterGroup[] {
     },
     {
       items: [
-        { label: 'WhatsApp', qrcode: 'whatsapp' },
-        { label: 'Telegram', link: EXTERNAL_LINKS.social.telegram },
+        // Currently unavailable for public access (pending registration/filing).
+        // { label: 'WhatsApp', qrcode: 'whatsapp' },
+        // { label: 'Telegram', link: EXTERNAL_LINKS.social.telegram },
         { label: t('footer.wechat'), qrcode: 'wechat' },
         { label: 'QQ', qrcode: 'qq' },
       ],

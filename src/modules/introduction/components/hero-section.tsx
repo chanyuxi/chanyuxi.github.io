@@ -26,12 +26,16 @@ export function HeroSection() {
           <h1 className="font-serif text-3xl font-normal tracking-section sm:text-6xl">
             {t('intro.name')}
           </h1>
-          <p className="section-body mt-6 max-w-2xl text-lg">
-            {t('intro.bio')}
-          </p>
-          <p className="section-body mt-3 max-w-2xl text-lg">
-            {t('intro.focus')}
-          </p>
+          {t('intro.bio').split('\n\n').map((paragraph, index) => (
+            <p
+              className={index === 0
+                ? 'section-body mt-6 max-w-2xl text-lg'
+                : 'section-body mt-4 max-w-2xl text-lg'}
+              key={paragraph}
+            >
+              {paragraph}
+            </p>
+          ))}
 
           <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <div className="flex items-baseline gap-2">
