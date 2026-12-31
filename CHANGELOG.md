@@ -1,21 +1,38 @@
 # Changelog
 
-## 0.12.1 - 2026-12-27
+## 0.13.0
+
+### Added
+
+- A scrolling notice banner on the home page.
+- Likes, one-level comments, and comment moderation on posts.
+- A show/hide password toggle for sign-in and sign-up.
 
 ### Changed
 
-- Production runs in Docker.
+- Post links use stable IDs; the editor drops link suffixes and the post limit.
+- Profile setup checks photo dimensions and upload size before cropping.
 
 ### Fixed
 
-- Posts, profiles, counters, and chat work with the new API.
+- Sign-in and session checks work with relative API URLs.
+- Stale drafts show the right recovery action.
+- Stop AI replies and recover from stalled requests.
+- Pages stay steady during redirects and sign-in.
+- Users stay signed in after registering or logging in on Vercel.
+
+## 0.12.1 - 2026-12-27
+
+### Fixed
+
+- Posts, profiles, counters, and chat work again with the new API.
 
 ## 0.12.0 - 2026-12-26
 
 ### Added
 
 - A homepage monologue with quotes and quick links.
-- Homepage stats for published posts, users, and visits.
+- Homepage stats for posts, users, and visits.
 
 ### Changed
 
@@ -25,7 +42,7 @@
 
 ### Added
 
-- A fresh look and tidier code.
+- A fresh look.
 - Switch between English and Chinese (poems stay in Chinese).
 
 ## 0.10.1 - 2026-12-04
@@ -60,7 +77,7 @@
 ### Added
 
 - Crop your avatar and add a bio.
-- A rainy sign-in page with working buttons.
+- A rainy sign-in page that works.
 
 ### Changed
 
@@ -104,7 +121,7 @@
 ### Changed
 
 - Consistent toast notifications for request errors.
-- Better accessibility, assets, and build checks.
+- Better accessibility.
 
 ## 0.4.2 - 2026-09-23
 
@@ -126,7 +143,7 @@
 
 ### Changed
 
-- Shared ESLint rules.
+- No user-visible changes.
 
 ## 0.3.0 - 2026-05-21
 
@@ -134,23 +151,19 @@
 
 - The poetry section opens.
 - A footer and expanded navigation.
-- Vercel deployment and analytics.
 
 ### Fixed
 
-- Fixed Markdown formatting in poems.
+- Poems render their Markdown properly.
 
 ## 0.2.0 - 2026-02-05
 
 ### Changed
 
-- Tailwind CSS takes over.
-- Fresh site structure and homepage.
+- A fresh homepage.
 
 ## 0.1.0 - 2025-08-03
 
 ### Added
 
-- React routing and core components.
 - Responsive navigation.
-- GitHub workflows and code standards.
