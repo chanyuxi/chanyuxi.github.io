@@ -30,13 +30,13 @@ export function PostHeader({ post }: { post: PostSummary }) {
         )}
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-foreground/80">
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="font-medium text-foreground">{getAuthorName(post.author, t('posts.member'))}</span>
-          <time
-            className="tabular-nums"
-            dateTime={date}
-          >
-            {formatPostDate(date, i18n.language)}
-          </time>
+            <span className="font-medium text-foreground">{getAuthorName(post.author, t('posts.member'))}</span>
+            <time
+              className="tabular-nums"
+              dateTime={date}
+            >
+              {formatPostDate(date, i18n.language)}
+            </time>
           </p>
           <PostTopics post={post} />
         </div>

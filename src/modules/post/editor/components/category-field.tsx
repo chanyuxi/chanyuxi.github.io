@@ -15,7 +15,9 @@ export interface CategoryFieldProps {
   status: PostStatus
 }
 
-export function CategoryField({ busy, categories, categoryId, onCategoryChange, savedCategory, status }: CategoryFieldProps) {
+export function CategoryField({
+  busy, categories, categoryId, onCategoryChange, savedCategory, status,
+}: CategoryFieldProps) {
   const { t } = useTranslation()
   const unavailable = categoryId && !categories.data?.some(item => item.id === categoryId)
   const retired = unavailable && categories.isSuccess
